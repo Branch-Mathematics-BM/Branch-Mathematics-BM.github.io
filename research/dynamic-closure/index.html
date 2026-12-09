@@ -385,6 +385,25 @@
   <article class="article">
     <div class="read">
 
+      <section id="two-bit-predictor" aria-labelledby="two-bit-predictor-title">
+        <span class="eyebrow">Worked example · 9 December 2026</span>
+        <h2 id="two-bit-predictor-title">A streaming predictor with two bits of memory</h2>
+        <p>Suppose a device reads one event at a time and estimates a normalized quantity <em>x</em> between 0 and 1. Think of wet and dry events as a toy sensor model. A dry event applies <code>x ← 0.660x</code>; a wet event applies <code>x ← 0.663 + 0.337x</code>. The goal is to estimate the current value, not to reconstruct the event history.</p>
+        <p>After using the starting value to choose a containing state, the device keeps just one of four state labels. It uses the table to update the label and reports the midpoint of that state's interval. At a tie, either containing state works.</p>
+        <ul>
+          <li><strong>A:</strong> interval [0, 0.337], estimate 0.1685. Dry → A; wet → D.</li>
+          <li><strong>B:</strong> interval [0.10058, 0.43758], estimate 0.26908. Dry → A; wet → D.</li>
+          <li><strong>C:</strong> interval [0.326, 0.663], estimate 0.4945. Dry → B; wet → D.</li>
+          <li><strong>D:</strong> interval [0.663, 1], estimate 0.8315. Dry → C; wet → D.</li>
+        </ul>
+        <p>The intervals cover [0, 1]. Each update sends the entire current interval into the listed successor interval, so the device never loses track of which interval contains the true value. The exact optimal worst-case absolute error is <strong>0.1685</strong> for this model with four deterministic states, even over arbitrary event sequences. The two bits count the changing state label; the fixed transition and output table is stored separately.</p>
+        <details>
+          <summary>Exact formula and verification</summary>
+          <p>For dry and wet rates <em>a</em> and <em>b</em>, the plant maps are <code>f(x)=ax</code> and <code>g(x)=1−b+bx</code>. On the closed rectangle <code>0.619 ≤ a ≤ 0.687</code>, <code>0.325 ≤ b ≤ 0.381</code>, the exact four-state error is <code>½ min{b, a²(1−b)/(1−a²b)}</code>. The two terms come from different state designs. The upper bounds follow from explicit interval constructions. The lower bound combines endpoint inequalities for the exceptional tables with exact integer checks excluding 130,557 other table-and-cover-length cases.</p>
+          <p><a href="/downloads/bm-2026-12-09/four-state-prediction.md">Read the proof</a> · <a href="/downloads/bm-2026-12-09/verify-four-state-prediction.js">Download the standalone Node.js verifier</a>. This is a dated, internally verified research result for the stated model, separate from frozen V1. It does not cover all sensor dynamics or general-purpose compression.</p>
+        </details>
+      </section>
+
       <h2>1. Problem statement</h2>
 
       <p>
