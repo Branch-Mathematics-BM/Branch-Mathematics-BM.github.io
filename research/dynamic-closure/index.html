@@ -404,6 +404,24 @@
         </details>
       </section>
 
+      <section id="exact-streaming-alert" aria-labelledby="exact-streaming-alert-title">
+        <span class="eyebrow">Worked example · 10 December 2026</span>
+        <h2 id="exact-streaming-alert-title">An exact yes-or-no alert with two bits</h2>
+        <p>Use the same wet/dry model above, but change the job: instead of estimating the current level, only report whether it is strictly above <strong>0.4365</strong>. For every starting value in [0, 1] and every event sequence, <strong>three states are necessary and sufficient</strong>. They fit in two bits.</p>
+        <ul>
+          <li><strong>0:</strong> the level is at or below 0.4365. Report no.</li>
+          <li><strong>1:</strong> it is above 0.4365 and at or below 291/440. Report yes.</li>
+          <li><strong>2:</strong> it is above 291/440. Report yes.</li>
+        </ul>
+        <p>Initialize the state from the starting level. Dry takes states 0, 1, and 2 to 0, 0, and 1, respectively. Wet sends all three to state 2. No event log is needed.</p>
+        <p>Move the threshold to <strong>0.43758</strong> and four states become necessary: a zero starting level and a tiny positive one now give different answers after a wet event followed by a dry event. Both designs still fit in two bits. The lesson is that changing which future answers must be exact can change what the device has to remember.</p>
+        <details>
+          <summary>Proof and exact-arithmetic replay</summary>
+          <p>Work backward from the alert threshold through every possible event sequence. Each distinct cutoff in [0, 1) separates starting values that some future sequence can distinguish. With <em>m</em> cutoffs, the exact minimum is <em>m</em> + 1 states. Some thresholds have infinitely many cutoffs and admit no finite exact machine.</p>
+          <p><a href="/downloads/bm-2026-12-10/exact_threshold_proof.md">Read the proof</a> · <a href="/downloads/bm-2026-12-10/verify_exact_threshold.py">Download the standalone Python verifier</a>. This is a result for the stated mathematical model, not a calibration or guarantee for a physical sensor. Frozen V1 is unchanged.</p>
+        </details>
+      </section>
+
       <h2>1. Problem statement</h2>
 
       <p>
