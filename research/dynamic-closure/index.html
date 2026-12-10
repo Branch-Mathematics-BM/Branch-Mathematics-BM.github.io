@@ -423,7 +423,15 @@
         </details>
       </section>
 
-      <section id="sqlite-batch-alert" aria-labelledby="sqlite-batch-alert-title">
+      <section id="two-bit-gray-alert" aria-labelledby="two-bit-gray-alert-title">
+<span class="eyebrow">Worked comparison · 10 December 2026</span>
+<h2 id="two-bit-gray-alert-title">Same two bits, 40% narrower alert uncertainty</h2>
+<p>Start at zero. Each dry event multiplies the modeled wetness by two-thirds, and each wet event also adds one-third. The target is a yes-or-no alert at 0.5.</p>
+<p>The four-state alert is always correct below <strong>0.4</strong> and above <strong>0.6</strong>. Using the same two bits for just the last two events, or for the rounded uniform counter tested here, only guarantees the alert below one-third and above two-thirds. The proof checks all 5,248 reachable four-state tables up to renaming and verifies that no four-state table can shrink the uncertainty band further.</p>
+<p>The stored state can continue the alert after a handoff. The one-bit alert alone cannot. This is a worst-case guarantee for the stated model, not a speed measurement.</p>
+<p><a href="/downloads/bm-2026-12-10/gray_alert.md">Proof and four-state table</a> · <a href="/downloads/bm-2026-12-10/verify_gray_alert.py">Run the exact replay</a></p>
+</section>
+<section id="sqlite-batch-alert" aria-labelledby="sqlite-batch-alert-title">
         <span class="eyebrow">Case study · 10 December 2026</span>
         <h2 id="sqlite-batch-alert-title">SQLite benchmark: send what a window does</h2>
         <p><a href="/research/dynamic-closure/tree-block-demo.html">Try the interactive Tree-block and Seed demo</a>.</p>
