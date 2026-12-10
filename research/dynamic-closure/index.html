@@ -431,6 +431,13 @@
 <p>The stored state can continue the alert after a handoff. The one-bit alert alone cannot. This is a worst-case guarantee for the stated model, not a speed measurement.</p>
 <p><a href="/downloads/bm-2026-12-10/gray_alert.md">Proof and four-state table</a> · <a href="/downloads/bm-2026-12-10/verify_gray_alert.py">Run the exact replay</a></p>
 </section>
+<section id="robust-gray-alert" aria-labelledby="robust-gray-alert-title">
+<span class="eyebrow">Worked comparison · 10 December 2026</span>
+<h2 id="robust-gray-alert-title">If the sensor changes, two bits can stop being worth it</h2>
+<p>Let the modeled rate vary, unobserved, from one event to the next. On one moderately narrow range, 0.65 to 0.68, the same two-bit design stays optimal. On a broader range, 0.50 to 0.75, the old design is worse than just keeping the last event, and no four-state design beats that one-bit rule.</p>
+<p>The exact check covers every history and every allowed rate choice, not just a simulated stream. Requiring zero ambiguity still takes infinite state even from the known zero reset in these examples.</p>
+<p><a href="/downloads/bm-2026-12-10/robust_gray_alert.md">Exact boundaries and comparison</a> · <a href="/downloads/bm-2026-12-10/verify_robust_gray_alert.py">Replay all four tested intervals</a></p>
+</section>
 <section id="sqlite-batch-alert" aria-labelledby="sqlite-batch-alert-title">
         <span class="eyebrow">Case study · 10 December 2026</span>
         <h2 id="sqlite-batch-alert-title">SQLite benchmark: send what a window does</h2>
