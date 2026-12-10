@@ -1,0 +1,161 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Try a Branch Mathematics sensor alert with one or two bits of memory. Compare certified uncertainty with a live exact wet/dry trace.">
+<title>Two bits or one? · Branch Mathematics</title>
+<style>
+:root{color-scheme:dark;--bg:#091814;--card:#12241e;--ink:#f0f8f2;--sub:#b9cfc3;--line:#38564a;--accent:#9ee5b8;--warm:#f7d7a0}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:1rem/1.5 system-ui,sans-serif}
+main{max-width:56rem;margin:0 auto;padding:1.25rem clamp(.9rem,4vw,2.5rem) 3rem}
+a{color:var(--accent);text-underline-offset:.17em}h1,h2,p{margin:.25rem 0 .7rem}h1{font-size:clamp(2rem,7vw,3.65rem);line-height:1.05;letter-spacing:-.035em}
+h2{font-size:1.18rem}.eyebrow{margin-top:1.4rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;font-size:.78rem;color:var(--accent)}
+.sub,small{color:var(--sub)}.card{background:var(--card);border:1px solid var(--line);padding:1rem;border-radius:.75rem;min-width:0}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,17rem),1fr));gap:.8rem;margin:.8rem 0}
+.controls{display:flex;flex-wrap:wrap;gap:.65rem;align-items:end;margin:.2rem 0 1rem}
+.controls label{display:flex;flex-direction:column;gap:.2rem;color:var(--sub);font-size:.9rem;flex:1 1 14rem}
+select,button{font:inherit;color:var(--ink);background:#18352a;border:1px solid #668b7a;border-radius:.48rem;padding:.54rem .76rem;min-height:44px;max-width:100%}
+button{cursor:pointer;margin:0;white-space:normal}button.primary{background:var(--accent);color:#0a2216;border-color:var(--accent);font-weight:700}
+button:focus-visible,select:focus-visible,a:focus-visible{outline:3px solid var(--warm);outline-offset:3px}
+.btnrow{display:flex;flex-wrap:wrap;gap:.52rem;margin:.5rem 0}.number{font-size:clamp(1.8rem,6vw,2.5rem);font-variant-numeric:tabular-nums;font-weight:700;color:var(--accent)}
+.mono{font-variant-numeric:tabular-nums;overflow-wrap:anywhere}.verdict{color:var(--warm);min-height:1.5rem}
+.meter{height:.7rem;margin:.65rem 0;position:relative;background:#0a1713;border:1px solid var(--line);border-radius:1rem}
+.band{position:absolute;height:100%;background:#b88c52;opacity:.75}.needle{position:absolute;top:-.24rem;height:1.15rem;width:3px;background:#fff;transform:translateX(-50%)}
+.track-labels{display:flex;justify-content:space-between;font-size:.75rem;color:var(--sub)}
+footer{margin-top:1.25rem}.trace{list-style:none;margin:.3rem 0 0;padding:0;overflow-wrap:anywhere}.trace li{padding:.35rem 0;border-bottom:1px solid var(--line)}.trace li:last-child{border:0}
+</style>
+</head>
+<body><main>
+<a href="/research/dynamic-closure/#robust-gray-alert">← Dynamic Closure research</a>
+<p class="eyebrow">Branch Mathematics · live example</p>
+<h1>Two bits or one?</h1>
+<p class="sub">Try a wet/dry sensor alert. The two-bit rule can be better when the modeled rate stays in a narrow range. When the range widens, remembering just the last event can be the better choice.</p>
+<section class="card" aria-labelledby="run-title">
+<h2 id="run-title">Run the sensor</h2>
+<div class="controls">
+<label for="scenario">Calibration scenario
+<select id="scenario">
+<option value="nominal">Fixed rate · 2/3</option>
+<option value="narrow">Narrow range · 0.65 to 0.68</option>
+<option value="wide">Wide range · 0.50 to 0.75</option>
+</select></label>
+<label for="endpoint">Rate for your next event
+<select id="endpoint"><option value="lo">Lower endpoint</option><option value="hi">Upper endpoint</option></select></label>
+</div>
+<div class="btnrow" role="group" aria-label="Manual sensor actions">
+<button type="button" id="dry">Add dry event</button>
+<button type="button" id="wet" class="primary">Add wet event</button>
+<button type="button" id="reset">Reset</button>
+</div>
+<div class="btnrow" role="group" aria-label="Worked comparisons">
+<button type="button" id="narrowExample">Replay narrow-range example</button>
+<button type="button" id="wideExample">Replay wide-range example</button>
+</div>
+<noscript><p>You need JavaScript for the controls. The proofs are linked below.</p></noscript>
+</section>
+<div class="grid" aria-live="polite" aria-atomic="true">
+<section class="card" aria-labelledby="model-title">
+<h2 id="model-title">Modeled wetness</h2>
+<div class="number" id="value">0.0000</div>
+<p class="mono" id="exact">Exact value: 0</p>
+<p id="truth">True answer at 0.5: Low</p>
+<small>This value is shown to you, not supplied to either rule.</small>
+</section>
+<section class="card" aria-labelledby="two-title">
+<h2 id="two-title">Two bits · tuned for the fixed rate</h2>
+<div class="number" id="twoAnswer">Low</div>
+<p class="mono" id="twoState">Retained state: A</p>
+<p class="verdict" id="twoResult"></p>
+<div class="meter" aria-hidden="true"><i class="band" id="twoBand"></i><i class="needle" id="twoNeedle"></i></div>
+<div class="track-labels" aria-hidden="true"><span>0</span><span>0.5</span><span>1</span></div>
+<p id="twoCert"></p>
+</section>
+<section class="card" aria-labelledby="one-title">
+<h2 id="one-title">One bit · last event only</h2>
+<div class="number" id="oneAnswer">Low</div>
+<p class="mono" id="oneState">Retained state: last event was dry (or reset)</p>
+<p class="verdict" id="oneResult"></p>
+<div class="meter" aria-hidden="true"><i class="band" id="oneBand"></i><i class="needle" id="oneNeedle"></i></div>
+<div class="track-labels" aria-hidden="true"><span>0</span><span>0.5</span><span>1</span></div>
+<p id="oneCert"></p>
+</section>
+</div>
+<section class="card" aria-labelledby="trace-title">
+<h2 id="trace-title">Recent events <span id="count">(0)</span></h2>
+<ol class="trace" id="trace"><li>Reset at 0. Try an event or a worked example.</li></ol>
+</section>
+<footer class="sub">
+<p>The shaded band allows either alert. The marker shows this trace; the band is certified for <em>every</em> allowed trace in the chosen model. This is not physical sensor data or a timing benchmark.</p>
+<p><a href="/research/dynamic-closure/#two-bit-gray-alert">Fixed-rate proof</a> · <a href="/research/dynamic-closure/#robust-gray-alert">Calibration-uncertainty proof</a></p>
+</footer>
+</main>
+<script>
+'use strict';
+(() => {
+ const byId=id=>document.getElementById(id);
+ const profiles={
+  nominal:{lo:[2n,3n],hi:[2n,3n],radii:[[1n,10n],[1n,6n]]},
+  narrow:{lo:[13n,20n],hi:[17n,25n],radii:[[71n,558n],[9n,50n]]},
+  wide:{lo:[1n,2n],hi:[3n,4n],radii:[[3n,10n],[1n,4n]]}
+ };
+ const transitions=[[0,1],[0,2],[1,3],[2,3]];
+ let x=[0n,1n],state=0,last=0,trace=[],count=0;
+ function gcd(a,b){while(b){const r=a%b;a=b;b=r}return a}
+ function exact([a,b]){const g=gcd(a,b);a/=g;b/=g;return b===1n?String(a):String(a)+'/'+String(b)}
+ function decimal([a,b]){return (Number(a*10000n/b)/10000).toFixed(4)}
+ function label(q){return q?'High':'Low'}
+ function above([a,b]){return 2n*a>b}
+ function inBand([a,b],[c,d]){
+  const u=2n*a-b;return (u<0n?-u:u)*d<=2n*b*c;
+ }
+ function reset(){x=[0n,1n];state=0;last=0;trace=[];count=0}
+ function step(wet,[a,b]){
+  const [n,d]=x;
+  const top=a*n+(wet?(b-a)*d:0n),bottom=b*d,g=gcd(top,bottom);
+  x=[top/g,bottom/g];state=transitions[state][wet];last=wet;count++;
+  trace.unshift((wet?'Wet':'Dry')+' at '+exact([a,b])+' → x = '+decimal(x));
+  if(trace.length>6)trace.pop();
+ }
+ function showRule(prefix,alarm,radius){
+  byId(prefix+'Answer').textContent=label(alarm);
+  const agrees=Boolean(alarm)===above(x),inside=inBand(x,radius);
+  byId(prefix+'Result').textContent=(agrees?'Matches this trace':'Does not match this trace')+(inside?' · inside gray band':' · outside gray band');
+  const [a,b]=radius;
+  const lo=[b-2n*a,2n*b],hi=[b+2n*a,2n*b];
+  byId(prefix+'Cert').textContent='Certified correct below '+exact(lo)+' and above '+exact(hi)+'.';
+  const v=Number(a)/Number(b),band=byId(prefix+'Band');
+  band.style.left=(50-100*v)+'%';band.style.width=(200*v)+'%';
+  byId(prefix+'Needle').style.left=(Number(decimal(x))*100)+'%';
+ }
+ function render(){
+  const p=profiles[byId('scenario').value];
+  byId('value').textContent=decimal(x);
+  const readable=exact(x);
+  byId('exact').textContent=readable.length<=72?'Exact value: '+readable:'Trace uses exact fractions; display above is truncated to four decimals.';
+  byId('truth').textContent='True answer at 0.5: '+label(above(x));
+  byId('twoState').textContent='Retained state: '+'ABCD'[state];
+  byId('oneState').textContent='Retained state: '+(count===0?'reset (dry)':last?'wet':'dry');
+  showRule('two',state>=2,p.radii[0]);showRule('one',last,p.radii[1]);
+  byId('count').textContent='('+count+')';
+  const rows=trace.length?trace:['Reset at 0. Try an event or a worked example.'];
+  byId('trace').replaceChildren(...rows.map(text=>{const li=document.createElement('li');li.textContent=text;return li}));
+  byId('endpoint').disabled=byId('scenario').value==='nominal';
+ }
+ function manual(wet){const p=profiles[byId('scenario').value];step(wet,p[byId('endpoint').value]);render()}
+ byId('dry').addEventListener('click',()=>manual(0));
+ byId('wet').addEventListener('click',()=>manual(1));
+ byId('reset').addEventListener('click',()=>{reset();render()});
+ byId('scenario').addEventListener('change',()=>{reset();render()});
+ byId('narrowExample').addEventListener('click',()=>{
+  byId('scenario').value='narrow';byId('endpoint').value='hi';reset();step(1,profiles.narrow.hi);render();
+ });
+ byId('wideExample').addEventListener('click',()=>{
+  byId('scenario').value='wide';byId('endpoint').value='lo';reset();
+  for(const wet of [1,0,1,0,1])step(wet,wet?profiles.wide.lo:profiles.wide.hi);
+  render();
+ });
+ render();
+})();
+</script>
+</body></html>
