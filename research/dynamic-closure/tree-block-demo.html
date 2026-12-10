@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="description" content="An interactive Branch Mathematics example of Trees, Leaves, Roots, and Seeds."><title>Tree blocks and Seeds · Branch Mathematics</title><style>:root{color-scheme:dark;--ink:#eff7f1;--muted:#b0c6bd;--line:#2b4842;--accent:#a7f2c2;--bg:#0c1719;--panel:#142629}*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 15% 0%,#1a3531 0%,var(--bg) 42%);color:var(--ink);font-family:system-ui,sans-serif;line-height:1.55}main{max-width:75rem;margin:auto;padding:1.3rem clamp(1rem,4vw,3rem) 3rem}h1,h2,p{margin:0}h1{font-size:clamp(2rem,7vw,4rem);line-height:1.08;margin:.2em 0 .3em;letter-spacing:-.045em}h2{font-size:1.4rem}p{color:var(--muted)}a{color:var(--accent);text-underline-offset:.2em}.intro{max-width:46rem}.eyebrow{font-size:.76rem;letter-spacing:.12em;text-transform:uppercase;color:var(--accent);font-weight:700}.nav{margin-bottom:1.5rem}.toolbar{display:flex;align-items:end;flex-wrap:wrap;gap:.6rem;margin:1.5rem 0 1rem}.field{display:grid;gap:.25rem;margin-right:auto;color:var(--muted);font-size:.9rem}.flow{display:grid;grid-template-columns:minmax(0,1fr) minmax(8rem,.35fr) minmax(0,1fr);gap:.8rem;align-items:start}.card,.result{background:var(--panel);border:1px solid var(--line);border-radius:1rem;padding:1rem;min-width:0}.card h2{margin:.15rem 0}.sequence{margin:.75rem 0;min-height:2.8rem;padding:.55rem .7rem;background:var(--bg);border-radius:.5rem;overflow-wrap:anywhere;font:700 1.05rem/1.6 ui-monospace,monospace;letter-spacing:.12em}.controls{display:flex;gap:.4rem;flex-wrap:wrap}button,select{min-height:44px;border-radius:.5rem;border:1px solid #538475;font:inherit;padding:.37rem .65rem;background:#23493e;color:var(--ink)}button{cursor:pointer;font-weight:650}button:hover:not(:disabled){background:#316353}button:disabled{opacity:.5;cursor:not-allowed}.quiet{background:transparent}a:focus-visible,button:focus-visible,select:focus-visible,summary:focus-visible{outline:3px solid #fff;outline-offset:2px}.root{display:flex;justify-content:space-between;gap:.4rem;align-items:center;border-top:1px solid var(--line);margin-top:.9rem;padding-top:.65rem;font-size:.85rem;color:var(--muted)}output,code{font-family:ui-monospace,monospace}output{color:var(--accent);font-weight:800;font-size:1.25rem;background:#0b1d18;padding:.18rem .5rem;border-radius:.35rem}details{margin-top:.8rem;font-size:.86rem}summary{cursor:pointer;color:var(--accent)}details p{margin-top:.4rem}.seed{border:1px dashed #659a83;border-radius:.8rem;padding:.8rem;text-align:center;color:var(--muted)}.seed output{display:inline-block;margin:.3rem 0}.seed p{font-size:.8rem}.result{margin-top:1rem}.result p{margin:.3rem 0}.readout{display:flex;flex-wrap:wrap;gap:.6rem 1rem;margin:.7rem 0}.readout span{background:var(--bg);border-radius:.5rem;padding:.4rem .6rem}.readout strong{color:#f7b9a9}.readout strong[data-yes=true]{color:var(--accent)}footer{margin-top:1.4rem;font-size:.9rem;color:var(--muted)}@media(max-width:780px){.flow{grid-template-columns:1fr}.seed{text-align:left}.seed output{margin-left:.5rem}.toolbar{align-items:start}.field{width:100%}}</style></head>
+<body><main><nav class="nav"><a href="./#sqlite-batch-alert">← Branch Mathematics research</a></nav>
+<p class="eyebrow">Interactive worked example</p><h1>See a Seed move through two Trees</h1>
+<p class="intro">Start with one wet event in block A and one dry event in block B. Swap the blocks and watch the upper alert change. Same events, different order.</p>
+<div class="toolbar"><label class="field">Starting level
+<select id="init"><option value="0">0.00000</option><option value="1">0.00001</option><option value="43650">0.43650</option><option value="43758">0.43758</option><option value="66300">0.66300</option><option value="100000">1.00000</option></select></label>
+<button data-action="swap">Swap A and B</button><button class="quiet" data-action="reset">Reset example</button></div>
+<p class="intro">Starting Seed for the upper alert: <output id="start-seed">—</output></p>
+<div class="flow" style="margin-top:.8rem"><section class="card block" aria-labelledby="a-title"><p class="eyebrow">Tree 1</p><h2 id="a-title">Block A</h2><p>Apply this ordered window of events.</p><div class="sequence" id="a-word" aria-label="Current event sequence"></div><div class="controls"><button id="a-W" data-action="W" data-tree="a" aria-label="Add wet to block A">+ Wet</button><button id="a-D" data-action="D" data-tree="a" aria-label="Add dry to block A">+ Dry</button><button class="quiet" data-action="clear" data-tree="a" aria-label="Clear block A">Clear</button></div><div class="root"><span>Root · 3-bit handoff code</span><output id="a-root">—</output></div><details><summary>See the Leaf: derived state changes</summary><p>The mapping for each possible entering state, not just the current one.</p><p>Upper alert: <code id="a-hi"></code></p><p>Lower alert: <code id="a-lo"></code></p></details></section><aside class="seed" aria-label="Seed passed from A to B"><strong>Seed A → B</strong><br><output id="next-seed">—</output><p>Current upper-alert state. B can start here without rereading A.</p></aside><section class="card block" aria-labelledby="b-title"><p class="eyebrow">Tree 2</p><h2 id="b-title">Block B</h2><p>Apply this ordered window of events.</p><div class="sequence" id="b-word" aria-label="Current event sequence"></div><div class="controls"><button id="b-W" data-action="W" data-tree="b" aria-label="Add wet to block B">+ Wet</button><button id="b-D" data-action="D" data-tree="b" aria-label="Add dry to block B">+ Dry</button><button class="quiet" data-action="clear" data-tree="b" aria-label="Clear block B">Clear</button></div><div class="root"><span>Root · 3-bit handoff code</span><output id="b-root">—</output></div><details><summary>See the Leaf: derived state changes</summary><p>The mapping for each possible entering state, not just the current one.</p><p>Upper alert: <code id="b-hi"></code></p><p>Lower alert: <code id="b-lo"></code></p></details></section></div>
+<section class="result" aria-labelledby="result-title" aria-live="polite"><p class="eyebrow">Receiver</p><h2 id="result-title">What arrives after block B?</h2><p id="a-alerts"></p><div class="readout"><span>Above 0.4365: <strong id="alert-0">—</strong></span><span>Above 0.43758: <strong id="alert-1">—</strong></span></div><p>Final Seed for the upper alert: <output id="end-seed">—</output></p><p>Combined Root for both alerts: <output id="combined-root">—</output>. It can replace the two window Roots when the receiver only needs the final boundary, not the alert between A and B.</p></section>
+<footer>The Branch supplies the wet/dry update rules. Applying either update is an Interaction: wet means x ← 0.663 + 0.337x; dry means x ← 0.660x. The Seeds displayed are the upper-alert states; the demo tracks the lower-alert state separately. The three-bit Root describes the window’s effects for both alerts under the fixed shared rules. These are exact alerts for the toy model, not a physical sensor calibration.</footer>
+<noscript><p>Turn on JavaScript to change the event windows and see the results.</p></noscript></main>
+<script>'use strict';
+const mappings={
+  hi:['0123','0112','2333','0111','1222','3333','1111','2222'],
+  lo:['012','001','222','000','111','222','000','111']
+};
+function compose(left,right){return Array.from(left,x=>right[Number(x)]).join('');}
+function root(events){
+  return Array.from(events).reduce((i,e)=>mappings.hi.indexOf(compose(mappings.hi[i],mappings.hi[e==='D'?1:2])),0);
+}
+function combine(a,b){return mappings.hi.indexOf(compose(mappings.hi[a],mappings.hi[b]));}
+function initial(x){return [Number(x>0)+Number(x>43758)+Number(x>66300),Number(x>43650)+Number(x*440>29100000)];}
+function apply(code,seed){return [Number(mappings.hi[code][seed[0]]),Number(mappings.lo[code][seed[1]])];}
+function bits(i,n){return i.toString(2).padStart(n,'0');}
+function alerts(seed){return [seed[1]>0,seed[0]>1];}
+if(typeof module!=='undefined')module.exports={mappings,root,combine,initial,apply,alerts};
+if(typeof document!=='undefined'){
+  const by=id=>document.getElementById(id);
+  const words={a:'W',b:'D'};
+  const yesno=v=>v?'Yes':'No';
+  function render(){
+    const seed=initial(Number(by('init').value));
+    const a=root(words.a),b=root(words.b),whole=combine(a,b);
+    for(const [name,i] of [['a',a],['b',b]]){
+      by(name+'-word').textContent=words[name]?Array.from(words[name]).join(' '):'Empty window';
+      by(name+'-root').textContent=bits(i,3);
+      by(name+'-hi').textContent=Array.from(mappings.hi[i]).map((q,j)=>j+' → '+q).join(' · ');
+      by(name+'-lo').textContent=Array.from(mappings.lo[i]).map((q,j)=>j+' → '+q).join(' · ');
+      for(const e of ['D','W'])by(name+'-'+e).disabled=words[name].length>=24;
+    }
+    const hand=apply(a,seed),end=apply(b,hand),h=alerts(hand),f=alerts(end);
+    by('start-seed').textContent=bits(seed[0],2);
+    by('next-seed').textContent=bits(hand[0],2);
+    by('end-seed').textContent=bits(end[0],2);
+    by('combined-root').textContent=bits(whole,3);
+    by('a-alerts').textContent='After A: '+yesno(h[0])+' at 0.4365 · '+yesno(h[1])+' at 0.43758';
+    for(let j=0;j<2;j++){const el=by('alert-'+j);el.textContent=yesno(f[j]);el.dataset.yes=String(f[j]);}
+  }
+  document.addEventListener('click',e=>{
+    const button=e.target.closest('button[data-action]');if(!button)return;
+    const type=button.dataset.action,key=button.dataset.tree;
+    if(type==='swap')[words.a,words.b]=[words.b,words.a];
+    if(type==='reset'){words.a='W';words.b='D';by('init').value='0';}
+    if(type==='clear'&&key in words)words[key]='';
+    if((type==='D'||type==='W')&&key in words&&words[key].length<24)words[key]+=type;
+    render();
+  });
+  by('init').addEventListener('change',render);
+  render();
+}
+</script></body></html>
