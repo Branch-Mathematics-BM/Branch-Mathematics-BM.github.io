@@ -1,0 +1,35 @@
+# A receiver that guards its own requests needs a stronger Root
+
+10 December 2026. Additive Branch Mathematics research; frozen V1 unchanged.
+
+A receiver that is only handed legal requests can be much smaller than a receiver that must decide which requests are safe. With n+1 native states, an exact adaptive guard can require 2^n memory states even with only three request types. Under a different Passport, a two-state stochastic source can require infinitely many guard states, even when a band of uncertainty is allowed.
+
+## Exact support guard: declare what is preserved
+
+A native Branch has finite state space X, a finite request alphabet, and possible transitions x --(a,o)--> y under request a and visible reply o. A request is enabled at x precisely when there is some allowed transition from x with that request. The initial support S_0 is known, but the actual native state is not. A legal Interaction gives a reply and resulting native state; those Leaves form a lawful history in the Tree. The receiver sees only the request and reply, not the hidden state in each Leaf.
+
+Under the strong Passport the receiver must return the **entire safe request set** before a request is issued. Safe means enabled at every native state consistent with that receiver's history. Returning no requests is safe in a weaker sense but not exact under this Passport. Optionally the receiver must also indicate when a purported reply is impossible. This is preflight checking; it is not a claim that every law-abiding action leads to a later goal.
+
+The exact recursive information state is the belief support S. The guard is the intersection of the enabled request sets over x in S. For a safe a followed by o, update S to the set of all y reached by such transitions from at least one x in S. Empty result means the purported reply is impossible. Induction on the history proves that these are exactly the compatible states. An unsafe answer can have a native-state witness x in S at which the request is not enabled. These operations implement the typed guard Response; a support, or an exact closed reduction of it, can satisfy the continuation Root and serve as the receiver's Seed.
+
+When the Passport also checks impossible replies, make the belief machine total by sending unsafe requests or impossible replies to an absorbing error state with its own observable output. Minimize the reachable deterministic machine with initial partition by guard output (including the error marker); repeatedly split blocks by successor blocks for every input pair (a,o). This is the exact minimum number of deterministic states in the totalized Passport: different final classes have a finite common word that distinguishes their output traces, and the quotient realizes the behavior. If impossible replies are instead explicitly outside the contract, that minimum may change; do not silently charge it to the weaker receiver. The family below has the same lower bound on ordinary live states even without error-state validation, because its distinguishing continuations are always lawful.
+
+## An exact exponential example with three request types
+
+Use n cyclic native states 0,...,n−1 and a persistent sink S, initially all possible. Rotate advances the cyclic states modulo n; erase sends 0 to S and fixes all others. They are always enabled and leave the sink fixed. Probe leaves the state unchanged and is enabled everywhere except 0. Every lawful action returns the same acknowledgment.
+
+A weak worker handed only lawful requests can return that acknowledgment using exactly one state. But a receiver asked to authorize its own probes needs exactly 2^n live guard states. Conjugating the erase by suitable forward rotations erases any chosen cyclic state and leaves the others in place, so every subset of cyclic states, with the same persistent sink, is reachable. For any two differing subsets, rotate a position in their symmetric difference to zero. These rotations are lawful in both histories. One history can then authorize probe and the other cannot. Hence no two distinct reachable beliefs can share a memory state. An n-bit mask attains the bound. This comparison holds for an all-history guarantee with no side input supplying the actual native state or prior belief. It is not a claim that an n-bit implementation is slower than an alternative.
+
+On coupled Branches, replacing a joint belief by its coordinate projections can already lose the guard at a single step: the beliefs {(0,0),(1,1)} and {(0,1),(1,0)} have equal projections, but only the first can authorize an equality-only request. A joint guard must receive enough information to distinguish them, just as the stronger shared-law Passport does in [the preceding separator example](https://branch-mathematics-bm.github.io/seed-closure.html#separator-graft).
+
+## Chance guard: a stable support does not imply finite memory
+
+Consider a distinct Passport that allows probe when its **conditional refusal probability** is at most 1/2. A hidden mode H in {0,1} is sampled fairly at initialization and never changes. An always-lawful inspection returns independent bits given H, with probability of 1 equal to 3/4 for H=1 and 1/4 for H=0. Probe would be refused precisely at H=1. After a reply word w, posterior odds for H=1 are 3^(number of ones minus number of zeros). Both modes remain possible after every finite observation. The exact support guard never authorizes probe here; the chance guard has a different obligation and may authorize it.
+
+In fact no deterministic finite state can implement this chance guard even with a tolerance band: fix any 0≤ε<1/2 and require authorization when risk is strictly below 1/2−ε and rejection when strictly above 1/2+ε. Along the prefixes 1^m, some memory state recurs at arbitrarily separated lengths m<n. Append the same suffix of zeros to both, with a length near (m+n)/2. Choose n−m large enough. One final posterior is then arbitrarily close to zero and the other to one, yet the receiver has the same final memory state. The two requirements contradict each other. All constructed histories have positive probability. This is an all-history lower bound for deterministic fixed-state receivers, not an average risk bound; a counter with unbounded range gives the exact threshold decision. Its evidence cancellation is the operational counterpart of [the noisy joint Seed forecast obstruction](https://branch-mathematics-bm.github.io/seed-closure.html#noisy-observer-bound).
+
+## Classical baseline and replay
+
+This work uses familiar subset construction, finite-state distinguishability and imperfect-information games; see [Reif, games of incomplete information](https://doi.org/10.1016/0022-0000(84)90034-5). The BM contribution here is the explicit Passport comparison, the exact separation for the given native Interactions, and the boundary between safe support and chance requirements. No priority or general learning-efficiency claim.
+
+Run `python3 verify_adaptive_guard.py`. The replay checks mask reachability and minimization, exact native legality under each mask command, and rational opposite risk cases.
