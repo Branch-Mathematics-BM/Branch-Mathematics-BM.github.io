@@ -418,6 +418,7 @@
         <details>
           <summary>Proof and exact-arithmetic replay</summary>
           <p>Work backward from the alert threshold through every possible event sequence. Each distinct cutoff in [0, 1) separates starting values that some future sequence can distinguish. With <em>m</em> cutoffs, the exact minimum is <em>m</em> + 1 states. Some thresholds have infinitely many cutoffs and admit no finite exact machine.</p>
+          <p><strong>When the two updates overlap:</strong> for equal rational rates at or above the reciprocal of the golden ratio (about 0.618), no interior threshold can be tracked exactly by any finite number of states, from all starting values. Just below that boundary there are finite exceptions: at rate 0.6, threshold 0.375 takes three states. <a href="/downloads/bm-2026-12-10/overlap_alert_proof.md">Read the overlap proof</a> · <a href="/downloads/bm-2026-12-10/verify_overlap_alert.py">Download the overlap verifier</a>.</p>
           <p><a href="/downloads/bm-2026-12-10/exact_threshold_proof.md">Read the proof</a> · <a href="/downloads/bm-2026-12-10/verify_exact_threshold.py">Download the standalone Python verifier</a>. This is a result for the stated mathematical model, not a calibration or guarantee for a physical sensor. Frozen V1 is unchanged.</p>
         </details>
       </section>
