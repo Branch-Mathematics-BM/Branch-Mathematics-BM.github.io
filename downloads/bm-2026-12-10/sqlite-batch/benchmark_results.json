@@ -1,0 +1,99 @@
+{
+  "sqlite": "3.53.1",
+  "python": "3.12.16",
+  "zlib": "1.3.2",
+  "devices": 512,
+  "frames": 256,
+  "events_per_window": 128,
+  "repeats": 5,
+  "exact_word_checks": 32760,
+  "workloads": {
+    "balanced": {
+      "transfer_hash_all_window_starts": "2428a11f71fdc141f7a53cd331541371cd832f14f9bd2c3feccd6d6d9a37ed56",
+      "results": {
+        "SQLite bit-packed": {
+          "payload_bytes": 2097152,
+          "sqlite_bytes": 2236416,
+          "encode_and_write_ms_median": 12.15,
+          "query_and_decode_ms_median": 37.41
+        },
+        "SQLite zlib-6": {
+          "payload_bytes": 2099968,
+          "sqlite_bytes": 2236416,
+          "encode_and_write_ms_median": 43.01,
+          "query_and_decode_ms_median": 37.84
+        },
+        "SQLite BM 3-bit": {
+          "payload_bytes": 49152,
+          "sqlite_bytes": 61440,
+          "encode_and_write_ms_median": 49.42,
+          "query_and_decode_ms_median": 3.79
+        },
+        "SQLite BM 3-bit + zlib-6": {
+          "payload_bytes": 43470,
+          "sqlite_bytes": 57344,
+          "encode_and_write_ms_median": 52.96,
+          "query_and_decode_ms_median": 4.36
+        }
+      }
+    },
+    "sparse_1_in_128": {
+      "transfer_hash_all_window_starts": "6ad592de99102da269532c5321a64d672f50bdba4603814e22edaeecf3b8bc44",
+      "results": {
+        "SQLite bit-packed": {
+          "payload_bytes": 2097152,
+          "sqlite_bytes": 2236416,
+          "encode_and_write_ms_median": 1.88,
+          "query_and_decode_ms_median": 33.29
+        },
+        "SQLite zlib-6": {
+          "payload_bytes": 238777,
+          "sqlite_bytes": 270336,
+          "encode_and_write_ms_median": 58.15,
+          "query_and_decode_ms_median": 38.62
+        },
+        "SQLite BM 3-bit": {
+          "payload_bytes": 49152,
+          "sqlite_bytes": 61440,
+          "encode_and_write_ms_median": 46.65,
+          "query_and_decode_ms_median": 3.74
+        },
+        "SQLite BM 3-bit + zlib-6": {
+          "payload_bytes": 41737,
+          "sqlite_bytes": 57344,
+          "encode_and_write_ms_median": 58.14,
+          "query_and_decode_ms_median": 5.09
+        }
+      }
+    },
+    "all_dry": {
+      "transfer_hash_all_window_starts": "aaf6a8ab7f17b35353821ff0e7bf75abc68f963b2db36c3a1ddb27e382037c89",
+      "results": {
+        "SQLite bit-packed": {
+          "payload_bytes": 2097152,
+          "sqlite_bytes": 2236416,
+          "encode_and_write_ms_median": 1.69,
+          "query_and_decode_ms_median": 25.04
+        },
+        "SQLite zlib-6": {
+          "payload_bytes": 7936,
+          "sqlite_bytes": 20480,
+          "encode_and_write_ms_median": 5.74,
+          "query_and_decode_ms_median": 30.11
+        },
+        "SQLite BM 3-bit": {
+          "payload_bytes": 49152,
+          "sqlite_bytes": 61440,
+          "encode_and_write_ms_median": 34.78,
+          "query_and_decode_ms_median": 3.64
+        },
+        "SQLite BM 3-bit + zlib-6": {
+          "payload_bytes": 3584,
+          "sqlite_bytes": 16384,
+          "encode_and_write_ms_median": 34.95,
+          "query_and_decode_ms_median": 3.82
+        }
+      }
+    }
+  }
+}
