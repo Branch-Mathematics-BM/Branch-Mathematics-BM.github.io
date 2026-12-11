@@ -437,6 +437,12 @@
 <p>In the synthetic dry/wet model at threshold 0.5, the first alert can be high either way. But skipping that reading can make the next alert ambiguous, even if the next reading is taken. If every possible event sequence must be handled, every slot in an infinite run needs a reading. This is not a field test or a measured battery saving.</p>
 <p><a href="../../downloads/bm-2026-12-11/sensor_acquisition.md">Proof and exact read-count rule</a> · <a href="../../downloads/bm-2026-12-11/verify_sensor_acquisition.py">Runnable verification</a></p>
 </section>
+<section id="acquisition-lookahead" aria-labelledby="acquisition-lookahead-title">
+<h2 id="acquisition-lookahead-title">How long a missed measurement can stay hidden</h2>
+<p>For the full anchored dry/wet affine family, every nontrivial exact threshold eventually reveals an unread event, even if the receiver reads every later event. The number of slots until that can happen is exact and can be computed with repeated dry or repeated wet updates. The rule applies whether the map images overlap or not.</p>
+<p>Under the original assumptions an unlimited exact receiver cannot skip physical readings. A separate trusted reset changes what the following alert needs to know: in a synthetic alternating-reset example, exactly half the labels can be skipped.</p>
+<p><a href="../../downloads/bm-2026-12-11/acquisition_lookahead.md">Proof and exact lookahead formula</a> · <a href="../../downloads/bm-2026-12-11/verify_acquisition_lookahead.py">Runnable verification</a></p>
+</section>
 <section id="robust-gray-alert" aria-labelledby="robust-gray-alert-title">
 <span class="eyebrow">Worked comparison · 10 December 2026</span>
 <h2 id="robust-gray-alert-title">If the sensor changes, two bits can stop being worth it</h2>
