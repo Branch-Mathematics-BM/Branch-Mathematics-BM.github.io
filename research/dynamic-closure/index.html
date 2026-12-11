@@ -462,6 +462,13 @@
 <p>The formulas compare read and skip for any prefix length and distinguish an actual finish time from a promise to keep reporting exact alerts afterward. No legal history is allowed to give a wrong alert.</p>
 <p><a href="../../downloads/bm-2026-12-11/expected_read.md">Proof and exact cost formulas</a> · <a href="../../downloads/bm-2026-12-11/verify_expected_read.py">Runnable verification</a></p>
 </section>
+<section id="florida-soil-replay" aria-labelledby="florida-soil-replay-title">
+<span class="eyebrow">Case study · 11 December 2026</span>
+<h2 id="florida-soil-replay-title">Offline replay: two Florida soil-moisture stations</h2>
+<p>On held-out 2025 NOAA records, an adaptive policy read 2,942 of 6,734 available hours at Sebring and 633 of 5,990 at Titusville. Compared with evenly spaced reads at the same budget, it reduced wrong alert-hours from 7 to 3 at Sebring and from 23 to 14 at Titusville.</p>
+<p>Fewer wrong hours did not mean every warning was better. The adaptive policy missed a whole dry spell at Sebring; at Titusville its worst detected delay was 10 hours versus 7 hours for the matched baseline. The comparison is against an illustrative moisture threshold, excludes missing data, and neither tests irrigation nor guarantees future alert coverage.</p>
+<p><a href="../../downloads/bm-2026-12-11/florida_soil_replay.md">Methods, two-site results and limitations</a> · <a href="../../downloads/bm-2026-12-11/replay_florida_soil.py">Replay script</a> · <a href="../../downloads/bm-2026-12-11/florida_soil_results.json">Full results</a></p>
+</section>
 <section id="robust-gray-alert" aria-labelledby="robust-gray-alert-title">
 <span class="eyebrow">Worked comparison · 10 December 2026</span>
 <h2 id="robust-gray-alert-title">If the sensor changes, two bits can stop being worth it</h2>
