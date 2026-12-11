@@ -431,6 +431,12 @@
 <p>The stored state can continue the alert after a handoff. The one-bit alert alone cannot. This is a worst-case guarantee for the stated model, not a speed measurement.</p>
 <p><a href="/downloads/bm-2026-12-10/gray_alert.md">Proof and four-state table</a> · <a href="/downloads/bm-2026-12-10/verify_gray_alert.py">Run the exact replay</a></p>
 </section>
+<section id="sensor-acquisition" aria-labelledby="sensor-acquisition-title">
+<h2 id="sensor-acquisition-title">Skipping a sensor reading can break tomorrow’s alert</h2>
+<p>Measuring an event and deciding not to send it is different from never measuring it. The acquisition test tracks the smallest and largest possible states, and checks whether a skip preserves both the current threshold alert and the ability to keep issuing exact alerts.</p>
+<p>In the synthetic dry/wet model at threshold 0.5, the first alert can be high either way. But skipping that reading can make the next alert ambiguous, even if the next reading is taken. If every possible event sequence must be handled, every slot in an infinite run needs a reading. This is not a field test or a measured battery saving.</p>
+<p><a href="../../downloads/bm-2026-12-11/sensor_acquisition.md">Proof and exact read-count rule</a> · <a href="../../downloads/bm-2026-12-11/verify_sensor_acquisition.py">Runnable verification</a></p>
+</section>
 <section id="robust-gray-alert" aria-labelledby="robust-gray-alert-title">
 <span class="eyebrow">Worked comparison · 10 December 2026</span>
 <h2 id="robust-gray-alert-title">If the sensor changes, two bits can stop being worth it</h2>
