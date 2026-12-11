@@ -490,6 +490,13 @@
 <p>Fewer wrong hours did not mean every warning was better. The adaptive policy missed a whole dry spell at Sebring; at Titusville its worst detected delay was 10 hours versus 7 hours for the matched baseline. The comparison is against an illustrative moisture threshold, excludes missing data, and neither tests irrigation nor guarantees future alert coverage.</p>
 <p><a href="../../downloads/bm-2026-12-11/florida_soil_replay.md">Methods, two-site results and limitations</a> · <a href="../../downloads/bm-2026-12-11/replay_florida_soil.py">Replay script</a> · <a href="../../downloads/bm-2026-12-11/florida_soil_results.json">Full results</a></p>
 </section>
+<section id="dry-spell-latency" aria-labelledby="dry-spell-latency-title">
+<span class="eyebrow">Held-out replay · 11 December 2026</span>
+<h2 id="dry-spell-latency-title">How often must you measure to catch a dry spell?</h2>
+<p>On 24,354 valid hourly readings across three new <a href="https://www.ncei.noaa.gov/access/crn/products.html">NOAA soil-moisture stations</a>, a fixed daily calendar took 1,044 readings and caught all 31 spells lasting at least 24 hours. The adaptive rule caught all 14 shorter spells versus 7 on that calendar, but needed 10,732 readings. This is a trade-off, not a same-cost win.</p>
+<p>On a complete hourly stream a maximum gap of <em>g</em> hours guarantees a measured dry point in every spell lasting at least <em>g</em> hours. This does not reconstruct skipped values or cover outages. In one synthetic counterexample, an early read shifts the next deadline and makes the adaptive rule miss a one-hour spell the fixed rule catches. A fixed-calendar backbone prevents this loss.</p>
+<p><a href="../../downloads/bm-2026-12-11/soil_spell_report.md">Proof and comparison</a> · <a href="../../downloads/bm-2026-12-11/soil_spell_replay.py">Replay script</a> · <a href="../../downloads/bm-2026-12-11/soil_spell_preregister.txt" download="preregister.txt">Preregistered rules</a> · <a href="../../downloads/bm-2026-12-11/soil_spell_MANIFEST.sha256" download="MANIFEST.sha256">Source hashes</a></p>
+</section>
 <section id="robust-gray-alert" aria-labelledby="robust-gray-alert-title">
 <span class="eyebrow">Worked comparison · 10 December 2026</span>
 <h2 id="robust-gray-alert-title">If the sensor changes, two bits can stop being worth it</h2>
