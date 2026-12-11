@@ -1,0 +1,121 @@
+{
+  "input_provenance": {
+    "GW150914": {
+      "sha256": {
+        "fig1-observed-H.txt": "63f88f88897d681102c2472c69f3eebea01ef76c15fedc839e268d2ae96fc2a0",
+        "fig1-observed-L.txt": "49432c2c5bac6b11ee0096d1fece25fbdd4d9a38d602e0d596086845472d0194"
+      }
+    },
+    "GW170814": {
+      "sha256": {
+        "H-H1_LOSC_CLN_4_V1-1186741845-32.txt.gz": "83c965394a55108091c689c1c458fa18410dbbe4fee32364d905e0562471262d",
+        "L-L1_LOSC_CLN_4_V1-1186741845-32.txt.gz": "6f18a52d8e2466dbb092ad8be503943d83dee8a24bf0c5b11b93aa943cdd430f"
+      }
+    },
+    "M87*": {
+      "archive_sha256": "8fa8964ad5b1c80dd78bc3e023f849bb33312b2d8af95d6718439f529f361911",
+      "files": 8
+    }
+  },
+  "primary_sources": {
+    "detector_coordinates": "https://lscsoft.docs.ligo.org/lalsuite/7.26/lal/group___detector_constants.html",
+    "GW150914": "https://dcc.ligo.org/LIGO-G1600204-v6/public",
+    "GW170814": "https://dcc.ligo.org/LIGO-P1700341/public",
+    "M87*": "https://github.com/eventhorizontelescope/2019-D01-01",
+    "M87_dynamics": "https://doi.org/10.3847/2041-8213/ab1141",
+    "GRMHD_scale": "https://doi.org/10.3847/2041-8213/ab0ec7"
+  },
+  "timing_maximum_ms": 10.012846152223926,
+  "requested_scan_limit_ms": 20,
+  "ring_fit_range_uas": [
+    42.25,
+    45.75
+  ],
+  "joint_response": {
+    "causal_arrival": {
+      "GW150914": {
+        "status": "within-test-bound",
+        "signed_lag_range_ms": [
+          7.38525390625,
+          7.38525390625
+        ],
+        "checks": 3
+      },
+      "GW170814": {
+        "status": "within-test-bound",
+        "signed_lag_range_ms": [
+          7.8125,
+          8.056640625
+        ],
+        "checks": 6
+      }
+    },
+    "M87_dynamics_comparison": {
+      "quoted_nominal": {
+        "stellar": {
+          "model_emission_envelope_uas": [
+            35.096000000000004,
+            48.529999999999994
+          ],
+          "within": 16,
+          "checks": 16
+        },
+        "gas": {
+          "model_emission_envelope_uas": [
+            20.223,
+            29.095
+          ],
+          "within": 0,
+          "checks": 16
+        }
+      },
+      "sensitivity_expansion": {
+        "stellar": {
+          "model_emission_envelope_uas": [
+            31.586399999999998,
+            53.382999999999996
+          ],
+          "within": 16,
+          "checks": 16
+        },
+        "gas": {
+          "model_emission_envelope_uas": [
+            18.200699999999998,
+            32.0045
+          ],
+          "within": 0,
+          "checks": 16
+        }
+      }
+    },
+    "M87_oriented_phase": 49.53550000000001,
+    "cross_object_parameter_pooling": "not-defined",
+    "unified_GR_likelihood": "not-estimated"
+  },
+  "nearby_GW170814_control_scan_results": {
+    "total_peaks": 132,
+    "timing_only_passes": 63
+  },
+  "perturbations": {
+    "injected_offset_ms": 4.5,
+    "injected": {
+      "status": "outside-test-bound",
+      "signed_lag_range_ms": [
+        12.556640625,
+        12.556640625
+      ],
+      "checks": 1
+    },
+    "no_GR_calibration": {
+      "quoted_nominal": {
+        "status": "insufficient",
+        "reason": "Needs a measured emission size and a declared conversion."
+      },
+      "sensitivity_expansion": {
+        "status": "insufficient",
+        "reason": "Needs a measured emission size and a declared conversion."
+      }
+    },
+    "conjugation_keeps_ring_but_flips_phase": -49.53550000000001
+  }
+}
