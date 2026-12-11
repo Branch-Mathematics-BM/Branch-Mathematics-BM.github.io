@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>When is a reading worth taking? | Branch Mathematics</title>
+<style>
+:root{color-scheme:dark;--bg:#101813;--card:#18241b;--ink:#f0f4e9;--muted:#bdcdbd;--accent:#dcf69b;--line:#405247}*{box-sizing:border-box}body{margin:auto;max-width:68rem;padding:1.2rem;font:1rem/1.55 system-ui,sans-serif;color:var(--ink);background:var(--bg)}a{color:var(--accent)}h1{font-size:clamp(2rem,6vw,3.8rem);line-height:1.04;margin:.55em 0 .25em}h2{line-height:1.15;margin-top:0}p{max-width:74ch}.kicker{letter-spacing:.13em;text-transform:uppercase;font-size:.75rem;color:var(--accent)}section{background:var(--card);border:1px solid var(--line);border-radius:1rem;padding:clamp(.9rem,3vw,1.6rem);margin:1.4rem 0}.controls,.cards{display:flex;flex-wrap:wrap;gap:.8rem}label,.card{display:block;flex:1 1 10rem}.card{padding:.65rem .8rem;border:1px solid var(--line);border-radius:.65rem}.card strong{display:block;color:var(--accent);font-size:1.9rem}select,input{display:block;margin-top:.3rem;width:100%;min-height:2.6rem;padding:.3rem;color:var(--ink);background:var(--bg);font:inherit;border:1px solid var(--line);border-radius:.4rem}small,.muted{color:var(--muted)}.scroll{overflow-x:auto;margin-top:1rem}table{width:100%;border-collapse:collapse;text-align:left;font-size:.9rem}th,td{padding:.36rem .48rem;border-bottom:1px solid var(--line)}caption{text-align:left;margin-bottom:.5rem}footer{margin:1.4rem 0 2rem}
+</style></head><body>
+<header><a href="./#expected-read">Back to Dynamic Closure</a><p class="kicker">Branch Mathematics · Applied replay</p><h1>When is a reading worth taking?</h1><p>Try three policies on the same synthetic event stream. Every policy must report the exact same alert, even if the stream continues. A policy sees the event label only when it chooses to read.</p></header>
+<main><section aria-labelledby="trace-title"><h2 id="trace-title">1. Replay a stream</h2>
+<div class="controls"><label>Event trace<select id="trace"><option value="repeat">Mode Y, repeated c</option><option value="high">Mode Y, exit to high</option><option value="low">Mode X, exit stays low</option><option value="xrepeat">Mode X, repeated c</option></select></label><label>Events including opening<select id="slots"><option>6</option><option selected>12</option><option>24</option></select></label></div>
+<p class="muted">The early-read policy pays for the opening label before deciding which later reads it can skip. The table reveals labels to you, including labels the policies skipped.</p>
+<div class="cards" id="cards" aria-live="polite"></div><p id="status" role="status"></p>
+<div class="scroll" tabindex="0" role="region" aria-label="Event trace table"><table><caption>Read or skip by policy; alerts checked against the full stream.</caption><thead><tr><th scope="col">Slot</th><th scope="col">Event</th><th scope="col">Alert</th><th scope="col">Always read</th><th scope="col">Skip first</th><th scope="col">Read early</th></tr></thead><tbody id="rows"></tbody></table></div></section>
+<section aria-labelledby="cost-title"><h2 id="cost-title">2. Which opening costs less on average?</h2>
+<p>Change how often the hidden modes and repeat events occur. The set of legal traces and the exactness requirement stay the same. This panel compares the best continuation after each opening choice, not the read counts for the trace above.</p>
+<div class="controls">
+<label>Chance of mode Y (%)<select id="prior"><option>10</option><option selected>25</option><option>50</option><option>75</option><option>90</option></select></label>
+<label>Chance of repeating c in X (%)<select id="qx"><option>25</option><option selected>50</option><option>75</option><option>95</option></select></label>
+<label>Chance of repeating c in Y (%)<select id="qy"><option>25</option><option selected>50</option><option>75</option><option>95</option></select></label>
+<label>Events including opening<select id="horizon"><option>1</option><option>2</option><option selected>3</option><option>6</option><option>12</option><option>24</option></select></label>
+<label>After those events<select id="contract"><option value="continue">Keep exact alerts going</option><option value="stop">Actually stop</option></select></label></div>
+<p id="costs" role="status"></p><p class="muted">Inputs are illustrative probabilities. Counts are expected reads, rounded for display. This is a software model, not a hardware or field test.</p>
+</section></main>
+<footer><a href="./#partial-read">Trace model and proof</a> · <a href="./#expected-read">Expected-cost formulas</a> · <a href="../../downloads/bm-2026-12-11/verify_acquisition_replay.cjs">Replay verifier</a></footer>
+<script>
+"use strict";
+const edges={R:{rX:"X",rY:"Y"},X:{c:"X",a:"U"},Y:{c:"Y",b:"V"},U:{d:"U"},V:{d:"P"},P:{d:"P"}};
+const high=s=>Number(s==="P");
+function compatible(a,b){
+ const seen=new Set(), todo=[[a,b]];
+ while(todo.length){
+  const [x,y]=todo.pop(), k=x+y;
+  if(seen.has(k))continue;
+  seen.add(k);
+  if(high(x)!==high(y))return false;
+  for(const t of Object.keys(edges[x]))if(edges[y][t])todo.push([edges[x][t],edges[y][t]]);
+ }
+ return true;
+}
+const safe=states=>states.every(x=>states.every(y=>compatible(x,y)));
+function next(states,observed){
+ return [...new Set(states.flatMap(s=>observed===undefined?Object.values(edges[s]):[edges[s][observed]].filter(Boolean)))].sort();
+}
+function acquire(states,policy){
+ return policy==="always"||(policy==="early"&&states.join("")==="R")||!safe(next(states));
+}
+function replay(trace,policy){
+ let actual="R", states=["R"];
+ return trace.map((event,i)=>{
+  const dest=edges[actual][event];
+  if(!dest)throw Error("Illegal event at "+(i+1));
+  const read=acquire(states,policy);
+  states=next(states,read?event:undefined); actual=dest;
+  if(!states.length||!states.includes(actual)||!safe(states))throw Error("Belief invariant failed");
+  return {i:i+1,event,actual:high(actual),alert:high(states[0]),read,states:[...states]};
+ });
+}
+function expected(n,p,qx,qy,stop){
+ const sum=(len,q)=>Array.from({length:len},(_,j)=>q**j).reduce((a,b)=>a+b,0);
+ const m=Math.max(0,n-Number(stop));
+ return [1+p*sum(Math.floor(n/2),qy*qy),(1-p)*sum(m,qx)+p*sum(m,qy)];
+}
+function traceFor(mode,n,exit){
+ const prefix=Array(n).fill("c");
+ if(exit&&n>=4){prefix[2]=mode==="Y"?"b":"a";prefix.fill("d",3);}
+ return ["r"+mode,...prefix];
+}
+if(typeof module!=="undefined")module.exports={edges,replay,expected,traceFor};
+</script>
+<script>
+const el=id=>document.getElementById(id), policies=["always","skip","early"], captions=["Always read","Skip first when safe","Read early"];
+function showTrace(){
+ const sel=el("trace").value,n=Number(el("slots").value)-1;
+ const trace=traceFor(sel==="repeat"||sel==="high"?"Y":"X",n,sel==="high"||sel==="low"), results=policies.map(p=>replay(trace,p));
+ el("cards").innerHTML=results.map((r,j)=>"<div class='card'>"+captions[j]+"<strong>"+r.filter(x=>x.read).length+" <small>reads</small></strong></div>").join("");
+ const errors=results.flat().filter(x=>x.alert!==x.actual).length;
+ el("status").textContent=errors+" alert mismatches across all three policies. Last alert: "+(results[0].at(-1).actual?"High":"Low")+".";
+ el("rows").innerHTML=results[0].map((x,i)=>"<tr><th scope='row'>"+x.i+"</th><td>"+x.event+"</td><td>"+(x.actual?"High":"Low")+"</td>"+results.map(r=>"<td>"+(r[i].read?"Read":"Skip")+"</td>").join("")+"</tr>").join("");
+}
+function showCost(){
+ const pct=id=>Number(el(id).value)/100;
+ const [a,b]=expected(Number(el("horizon").value)-1,pct("prior"),pct("qx"),pct("qy"),el("contract").value==="stop");
+ const best=Math.abs(a-b)<1e-10?"Tie":a<b?"Read first":"Skip first";
+ el("costs").textContent="Read first: "+a.toFixed(2)+" · Skip first: "+b.toFixed(2)+" · Lower expected cost: "+best+".";
+}
+for(const id of ["trace","slots"])el(id).addEventListener("change",showTrace);
+for(const id of ["prior","qx","qy","horizon","contract"])el(id).addEventListener("change",showCost);
+showTrace();showCost();
+</script></body></html>
