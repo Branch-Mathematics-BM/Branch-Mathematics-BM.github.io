@@ -443,6 +443,12 @@
 <p>Under the original assumptions an unlimited exact receiver cannot skip physical readings. A separate trusted reset changes what the following alert needs to know: in a synthetic alternating-reset example, exactly half the labels can be skipped.</p>
 <p><a href="../../downloads/bm-2026-12-11/acquisition_lookahead.md">Proof and exact lookahead formula</a> · <a href="../../downloads/bm-2026-12-11/verify_acquisition_lookahead.py">Runnable verification</a></p>
 </section>
+<section id="finite-read-quotient" aria-labelledby="finite-read-quotient-title">
+<h2 id="finite-read-quotient-title">A finite receiver that can safely skip half its readings</h2>
+<p>When every event label is always legal, group native states by the outputs they would give under all future input words. A receiver can skip precisely when every possible next label gives the same continuation class. The same rule works for a known deadline using classes limited to the remaining horizon.</p>
+<p>A three-state example gives changing exact alerts while reading only every other label. No trusted reset or field measurements are assumed. If the legal labels depend on a hidden state, the rule needs to be reconsidered.</p>
+<p><a href="../../downloads/bm-2026-12-11/finite_read_quotient.md">Proof and exact rule</a> · <a href="../../downloads/bm-2026-12-11/verify_finite_read_quotient.py">Runnable verification</a></p>
+</section>
 <section id="robust-gray-alert" aria-labelledby="robust-gray-alert-title">
 <span class="eyebrow">Worked comparison · 10 December 2026</span>
 <h2 id="robust-gray-alert-title">If the sensor changes, two bits can stop being worth it</h2>
