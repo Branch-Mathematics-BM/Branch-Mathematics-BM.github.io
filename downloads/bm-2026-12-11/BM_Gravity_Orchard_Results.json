@@ -1,0 +1,381 @@
+{
+  "primary_sources": {
+    "JPL_planetary_radii": "https://ssd.jpl.nasa.gov/planets/phys_par.html",
+    "cosmology": "https://arxiv.org/abs/1807.06209",
+    "galactic_rotation": "https://arxiv.org/abs/1810.09466",
+    "horizons": "https://ssd.jpl.nasa.gov/horizons/manual.html",
+    "quantum_EFT": "https://doi.org/10.1103/PhysRevD.67.084033",
+    "solar_radius": "https://www.iau.org/static/resolutions/IAU2015_English.pdf"
+  },
+  "receiver": {
+    "Leaves": {
+      "Milky_Way": {
+        "model": "circular radial acceleration at the solar circle, not an acceleration correction to the barycentric comparison",
+        "radial_acceleration_m_s2": 2.0924612991597135e-10,
+        "radius_kpc_assumed": 8.122,
+        "significance": "Model-dependent circular-speed fit; source reports 2\u20135 percent speed systematics; does not identify total galaxy mass or its infinity limit.",
+        "speed_km_s_model_fit": 229.0
+      },
+      "black_hole_observational_root": {
+        "M87_ring_fit_uas": [
+          42.25,
+          45.75
+        ],
+        "joint_response": {
+          "M87_dynamics_comparison": {
+            "quoted_nominal": {
+              "gas": {
+                "checks": 16,
+                "model_emission_envelope_uas": [
+                  20.223,
+                  29.095
+                ],
+                "within": 0
+              },
+              "stellar": {
+                "checks": 16,
+                "model_emission_envelope_uas": [
+                  35.096000000000004,
+                  48.529999999999994
+                ],
+                "within": 16
+              }
+            },
+            "sensitivity_expansion": {
+              "gas": {
+                "checks": 16,
+                "model_emission_envelope_uas": [
+                  18.200699999999998,
+                  32.0045
+                ],
+                "within": 0
+              },
+              "stellar": {
+                "checks": 16,
+                "model_emission_envelope_uas": [
+                  31.586399999999998,
+                  53.382999999999996
+                ],
+                "within": 16
+              }
+            }
+          },
+          "M87_oriented_phase": 49.53550000000001,
+          "causal_arrival": {
+            "GW150914": {
+              "checks": 3,
+              "signed_lag_range_ms": [
+                7.38525390625,
+                7.38525390625
+              ],
+              "status": "within-test-bound"
+            },
+            "GW170814": {
+              "checks": 6,
+              "signed_lag_range_ms": [
+                7.8125,
+                8.056640625
+              ],
+              "status": "within-test-bound"
+            }
+          },
+          "cross_object_parameter_pooling": "not-defined",
+          "unified_GR_likelihood": "not-estimated"
+        },
+        "sha256": "a96fcc9e428f34d00a5642c83b47192d02f82e01ecd65dfa0a88af90c91d95cf",
+        "timing_light_rule_ms": 10.012846152223926,
+        "type": "previous measured-data replay outputs; not additional forces"
+      },
+      "earth_coaccelerating_frame_comparison": {
+        "Jupiter": {
+          "absolute_m_s2": 2.650842025029437e-07,
+          "differential_m_s2": 9.397562822741292e-12
+        },
+        "Moon": {
+          "absolute_m_s2": 3.0270755472195842e-05,
+          "differential_m_s2": 2.0118526605940348e-06
+        },
+        "Sun": {
+          "absolute_m_s2": 0.006132877389396188,
+          "differential_m_s2": 7.28387195929676e-07
+        }
+      },
+      "large_scale": {
+        "H_as_scale_factor_tends_to_infinity_km_s_Mpc": 55.783425853921884,
+        "H_future_values": [
+          {
+            "H_km_s_Mpc": 67.4,
+            "a": 1
+          },
+          {
+            "H_km_s_Mpc": 57.36429006795082,
+            "a": 2
+          },
+          {
+            "H_km_s_Mpc": 55.79625049588907,
+            "a": 10
+          },
+          {
+            "H_km_s_Mpc": 55.783438680036575,
+            "a": 100
+          },
+          {
+            "H_km_s_Mpc": 55.78342585393471,
+            "a": 10000
+          }
+        ],
+        "actual_universe_global_force": "not defined by this model; infinite-source Newtonian sum not assumed",
+        "assumptions": "flat matter+Lambda, Planck 2018 inputs, radiation omitted, future constant Lambda if extrapolated; not Newtonian sum over universe",
+        "finite_local_sources_far": [
+          {
+            "distance_AU": 60.45640938187464,
+            "model_local_pull_m_s2": 1.6246431551026399e-06,
+            "upper_bound_m_s2": 6.498579909607967e-06
+          },
+          {
+            "distance_AU": 90.68461407281195,
+            "model_local_pull_m_s2": 7.220662351015112e-07,
+            "upper_bound_m_s2": 1.6246449774019917e-06
+          },
+          {
+            "distance_AU": 302.2820469093732,
+            "model_local_pull_m_s2": 6.498583508930063e-08,
+            "upper_bound_m_s2": 8.022938160009836e-08
+          },
+          {
+            "distance_AU": 3022.820469093732,
+            "model_local_pull_m_s2": 6.498579951821476e-10,
+            "upper_bound_m_s2": 6.630527404966808e-10
+          },
+          {
+            "distance_AU": 302282.0469093732,
+            "model_local_pull_m_s2": 6.49857990961225e-14,
+            "upper_bound_m_s2": 6.499879820573284e-14
+          }
+        ],
+        "finite_local_sources_newtonian_tail_limit_m_s2": 0
+      },
+      "quantum_gravity": {
+        "at_1_micron": {
+          "potential_ratio_scale": 2.6122803039748723e-58,
+          "scattering_potential_term_ratio": 3.409210049577439e-58,
+          "status": "long-distance EFT scaling proxy only; not force or measurement"
+        },
+        "at_1_planck_length": {
+          "status": "not evaluated; selected perturbative safety gate failed"
+        },
+        "full_quantum_gravity": "not specified or inferred"
+      },
+      "shared_coordinate_field": {
+        "Earth-side at two Earth radii": {
+          "Jovian_accel_direct_m_s2": 2.6512982805393827e-07,
+          "Jovian_monopole_error_m_s2": 2.5499293728385447e-16,
+          "Jovian_monopole_relative_error": 9.61766313339812e-10,
+          "absolute_tolerance_for_accel_m_s2": 1e-10,
+          "accel_vector_m_s2": [
+            1.779979831694711,
+            1.6714030316664967,
+            -0.22126218033193218
+          ],
+          "certified_Jovian_absolute_error_m_s2": 2.082777423620761e-15,
+          "full_accel_error_m_s2": 3.152427400121712e-16,
+          "full_accel_with_root_m_s2": [
+            1.7799798316947109,
+            1.671403031666497,
+            -0.22126218033193215
+          ],
+          "full_coordinate_acceleration_terms": 11,
+          "root_Jovian_summary_used": true
+        },
+        "Io-side at two Io radii": {
+          "Jovian_accel_direct_m_s2": 1.1541957065140904,
+          "Jovian_monopole_error_m_s2": 0.4490235900682814,
+          "Jovian_monopole_relative_error": 0.38903592132085246,
+          "absolute_tolerance_for_accel_m_s2": 1e-10,
+          "accel_vector_m_s2": [
+            -1.098035727877541,
+            -0.35518096783368497,
+            -0.02928240760815346
+          ],
+          "certified_Jovian_absolute_error_m_s2": null,
+          "full_accel_error_m_s2": 0.0,
+          "full_accel_with_root_m_s2": [
+            -1.098035727877541,
+            -0.35518096783368497,
+            -0.02928240760815346
+          ],
+          "full_coordinate_acceleration_terms": 15,
+          "root_Jovian_summary_used": false
+        }
+      },
+      "static_clock_and_spherical_reference": {
+        "Callisto": {
+          "GR": {
+            "Newton_acceleration_m_s2": 1.2357735507697813,
+            "Newtonian_rate_error_fraction": 1.6570610658352798e-11,
+            "compactness": 3.314122755439079e-11,
+            "rate_deficit": 3.314122755493996e-11,
+            "static_proper_acceleration_m_s2": 1.2357735508107364,
+            "status": "model"
+          },
+          "quantum_EFT": {
+            "potential_ratio_scale": 4.4965308192862146e-83,
+            "scattering_potential_term_ratio": 5.868289874566498e-83,
+            "status": "long-distance EFT scaling proxy only; not force or measurement"
+          }
+        },
+        "Earth": {
+          "GR": {
+            "Newton_acceleration_m_s2": 9.820224436579498,
+            "Newtonian_rate_error_fraction": 3.480632905023625e-10,
+            "compactness": 6.961265298439416e-10,
+            "rate_deficit": 6.961265300862377e-10,
+            "static_proper_acceleration_m_s2": 9.820224443415617,
+            "status": "model"
+          },
+          "quantum_EFT": {
+            "potential_ratio_scale": 6.435813057670092e-84,
+            "scattering_potential_term_ratio": 8.399189979737195e-84,
+            "status": "long-distance EFT scaling proxy only; not force or measurement"
+          }
+        },
+        "Europa": {
+          "GR": {
+            "Newton_acceleration_m_s2": 1.3146900855296118,
+            "Newtonian_rate_error_fraction": 1.1415636444705853e-11,
+            "compactness": 2.2831226278758342e-11,
+            "rate_deficit": 2.2831226279018975e-11,
+            "static_proper_acceleration_m_s2": 1.3146900855596277,
+            "status": "model"
+          },
+          "quantum_EFT": {
+            "potential_ratio_scale": 1.0723221160778221e-82,
+            "scattering_potential_term_ratio": 1.3994559959564818e-82,
+            "status": "long-distance EFT scaling proxy only; not force or measurement"
+          }
+        },
+        "Ganymede": {
+          "GR": {
+            "Newton_acceleration_m_s2": 1.4282143452159695,
+            "Newtonian_rate_error_fraction": 2.0906262057117086e-11,
+            "compactness": 4.1812472117422864e-11,
+            "rate_deficit": 4.181247211829701e-11,
+            "static_proper_acceleration_m_s2": 1.4282143452756868,
+            "status": "model"
+          },
+          "quantum_EFT": {
+            "potential_ratio_scale": 3.773219367876188e-83,
+            "scattering_potential_term_ratio": 4.9243174128940894e-83,
+            "status": "long-distance EFT scaling proxy only; not force or measurement"
+          }
+        },
+        "Io": {
+          "GR": {
+            "Newton_acceleration_m_s2": 1.7963316319662517,
+            "Newtonian_rate_error_fraction": 1.8202935654100004e-11,
+            "compactness": 3.640591099468198e-11,
+            "rate_deficit": 3.640591099534468e-11,
+            "static_proper_acceleration_m_s2": 1.796331632031649,
+            "status": "model"
+          },
+          "quantum_EFT": {
+            "potential_ratio_scale": 7.873470295363901e-83,
+            "scattering_potential_term_ratio": 1.0275434077713835e-82,
+            "status": "long-distance EFT scaling proxy only; not force or measurement"
+          }
+        },
+        "Jupiter": {
+          "GR": {
+            "Newton_acceleration_m_s2": 24.78651984788864,
+            "Newtonian_rate_error_fraction": 9.858290214222609e-09,
+            "compactness": 1.9716580431345257e-08,
+            "rate_deficit": 1.971658062571703e-08,
+            "static_proper_acceleration_m_s2": 24.786520336594066,
+            "status": "model"
+          },
+          "quantum_EFT": {
+            "potential_ratio_scale": 5.110988250418887e-86,
+            "scattering_potential_term_ratio": 6.670200161937862e-86,
+            "status": "long-distance EFT scaling proxy only; not force or measurement"
+          }
+        },
+        "Moon": {
+          "GR": {
+            "Newton_acceleration_m_s2": 1.6242188765608128,
+            "Newtonian_rate_error_fraction": 1.5698914662685603e-11,
+            "compactness": 3.13980708306227e-11,
+            "rate_deficit": 3.1398070831115614e-11,
+            "static_proper_acceleration_m_s2": 1.6242188766118102,
+            "status": "model"
+          },
+          "quantum_EFT": {
+            "potential_ratio_scale": 8.654064776181043e-83,
+            "scattering_potential_term_ratio": 1.1294164933126692e-82,
+            "status": "long-distance EFT scaling proxy only; not force or measurement"
+          }
+        },
+        "Sun": {
+          "GR": {
+            "Newton_acceleration_m_s2": 274.2001117426615,
+            "Newtonian_rate_error_fraction": 1.0612524117278528e-06,
+            "compactness": 2.1225025708055485e-06,
+            "rate_deficit": 2.122504823318911e-06,
+            "static_proper_acceleration_m_s2": 274.2006937349565,
+            "status": "model"
+          },
+          "quantum_EFT": {
+            "potential_ratio_scale": 5.397290193973276e-88,
+            "scattering_potential_term_ratio": 7.043844392112543e-88,
+            "status": "long-distance EFT scaling proxy only; not force or measurement"
+          }
+        }
+      },
+      "strong_classical_regime": {
+        "GR_at_3_rs": {
+          "Newton_acceleration_m_s2": 169070826922.8566,
+          "Newtonian_rate_error_fraction": 0.09175170953613702,
+          "compactness": 0.16666666666666666,
+          "rate_deficit": 0.18350341907227397,
+          "static_proper_acceleration_m_s2": 207068628175.7036,
+          "status": "model"
+        },
+        "GR_at_horizon": {
+          "compactness": 0.5,
+          "status": "no Schwarzschild static observer at or inside the horizon"
+        },
+        "assumption": "illustrative 10-solar-mass isolated Schwarzschild black hole, not a GW source fit",
+        "caveat": "Long-distance scattering potential is not a correction to the strong-field metric here; shown only as a length-ratio diagnostic.",
+        "horizon_m": 29532.500770188406,
+        "quantum_EFT_length_proxy_at_3_rs": {
+          "potential_ratio_scale": 3.327950198262853e-80,
+          "scattering_potential_term_ratio": 4.343209740220927e-80,
+          "status": "long-distance EFT scaling proxy only; not force or measurement"
+        }
+      },
+      "weak_field_moving_earth_probe_clock": {
+        "SR_kinematic_term": 5.102594999642097e-09,
+        "leading_combined_deficit": 1.5491681141621614e-08,
+        "weak_GR_potential_term": 1.0389086154997754e-08
+      }
+    },
+    "graft_rule": "Only use group Seed for absolute Newtonian coordinate acceleration if bound fits budget; not certified for tide, potential, spin, propagating perturbations or clock",
+    "group_Seed": "GM sum, GM-weighted position, enclosing radius and GM-weighted squared offsets",
+    "source_Root": "epoch, frame, exclusive GM, position, velocity, physical units, provenance"
+  },
+  "scope": "One receiver, several typed observables; no overall scalar sum and no fitted common theory.",
+  "solar_provenance": {
+    "epoch_jd_TDB": 2451545.0,
+    "frame": "SSB origin, J2000 ecliptic axes",
+    "gravitating_entries": 15,
+    "input_sha256": "c8b761e0d5567b145d0bcfd8db4d68871eaf4aab14298fc6bb8b3403bff980cf",
+    "source_mass_GM_is_exclusive_for_resolved_moons": true
+  },
+  "verification": {
+    "assertion_cases": 9268,
+    "classical_reference": "direct vector sum, no estimated benchmark speedup",
+    "geometric_bound_cross_check": {
+      "max_measured_error_over_bound": 0.20462171198287718,
+      "points": 9216
+    }
+  }
+}
