@@ -449,6 +449,12 @@
 <p>A three-state example gives changing exact alerts while reading only every other label. No trusted reset or field measurements are assumed. If the legal labels depend on a hidden state, the rule needs to be reconsidered.</p>
 <p><a href="../../downloads/bm-2026-12-11/finite_read_quotient.md">Proof and exact rule</a> · <a href="../../downloads/bm-2026-12-11/verify_finite_read_quotient.py">Runnable verification</a></p>
 </section>
+<section id="partial-read" aria-labelledby="partial-read-title">
+<h2 id="partial-read-title">An optional reading now can save many readings later</h2>
+<p>When the hidden state changes which labels may occur, a safe skip can leave several different futures open. Pairwise comparison still gives an exact safety test, but the cheapest policy may need to distinguish which set of states it is in.</p>
+<p>In a six-state synthetic example, skipping whenever safe forces a read at every later slot on one legal trace. Reading once at the start cuts the optimal worst-case long-run rate to one read every two slots, with exact outputs throughout.</p>
+<p><a href="../../downloads/bm-2026-12-11/partial_read.md">Proof and exact example</a> · <a href="../../downloads/bm-2026-12-11/verify_partial_read.py">Runnable verification</a></p>
+</section>
 <section id="robust-gray-alert" aria-labelledby="robust-gray-alert-title">
 <span class="eyebrow">Worked comparison · 10 December 2026</span>
 <h2 id="robust-gray-alert-title">If the sensor changes, two bits can stop being worth it</h2>
