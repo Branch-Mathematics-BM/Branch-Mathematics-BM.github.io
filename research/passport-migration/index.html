@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#071018">
+<title>Passport Migration and Rollback · Branch Mathematics</title><meta name="description" content="An exact finite worked example of safe receiver migration, temporary holder capacity, and rollback under fixed permissions.">
+<link rel="canonical" href="https://branch-mathematics-bm.github.io/research/passport-migration/"><link rel="stylesheet" href="/assets/styles.css?v=20261125"></head>
+<body><div data-site-header></div><main>
+<section class="hero"><div class="wrap"><div class="eyebrow">Research note · 15 December 2026</div>
+<h1>Two valid endpoints can still need a bigger handoff</h1><p>A finite Passport example for changing what a receiver needs without losing the answer in the middle.</p></div></section>
+<section class="section"><div class="wrap">
+<h2>One slot at each end, two during the switch</h2>
+<p>The old receiver needs holder A and the new receiver needs holder B. Start with A; finish with B. If additions and removals happen one at a time, and the same live set must support both receivers at cutover, one slot cannot work. Install B, switch, then retire A: two slots are sufficient. An explicitly permitted atomic replacement can instead use one slot at the observable checkpoints.</p>
+<p>A slightly larger example starts at {A, C} and finishes at {B, C}. Under a two-slot cap, keeping C in place throughout makes the switch impossible. Temporarily drop C, install B, switch, retire A, then restore C. This is legal only because neither receiver needs C.</p>
+<h2>A legal switch does not promise a way back</h2>
+<p>Suppose the atomic A-to-B change is authorized but the inverse is not. At capacity one the forward switch succeeds, but a safe rollback is impossible if no other return route is allowed.</p>
+<p>Represent a checkpoint by its active receiver and live holder set. Retain only capacity-compliant states where the active receiver can recover its answer. Draw directed edges for permitted changes, including any explicitly defined atomic changes. For rollback to the exact original state, search backward from that state along the allowed rollback edges. A forward plan is rollback-safe at every checkpoint, including the final one, exactly when every vertex it visits is in this backward-reachable set. Necessity follows because a rollback may be requested at any checkpoint; sufficiency follows because each included vertex has a legal return path.</p>
+<p>Restricting the forward graph to those vertices gives a finite exact planning problem. Search for a minimum-cost path with nonnegative edge costs. If the target is unreachable, the set of reachable vertices in the restricted graph is a failure certificate: it contains the start, omits the target, and is closed under the allowed forward edges.</p>
+<h2>Reproduce the checks</h2>
+<p>Across 5,609 synthetic four-holder cases with feasible endpoints, 344 needed more simultaneous capacity than either endpoint and 82 needed a detour to attain minimum capacity. The weighted planner also agreed with a separate bounded-path calculation in 1,104 forward and rollback comparisons. These are finite fixture counts, not real-world frequencies.</p>
+<p><a href="/downloads/bm-2026-12-15/verify_passport_migration.js" download>Download the standalone Node.js replay</a>. Run <code>node verify_passport_migration.js</code>. The replay uses no third-party dependencies.</p>
+<p>The graph methods and <a href="https://doi.org/10.1016/j.dam.2020.01.022">token addition/removal reconfiguration</a> are established baselines. This example applies them to receiver obligations and rollback. It assumes known tasks, fixed permissions, and declared atomic steps. It does not cover permissions changing mid-handoff or prove a deployed system is atomic. Frozen V1 is unchanged.</p>
+<p><a href="/updates.html#december-15-research">Back to research updates</a></p>
+</div></section></main><div data-site-footer></div><script src="/assets/site.js?v=20261125"></script></body></html>
