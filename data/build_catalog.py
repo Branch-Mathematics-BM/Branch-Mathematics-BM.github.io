@@ -10,6 +10,7 @@ ref, date = sys.argv[1:]
 if not re.fullmatch(r"\d{4}-\d{2}-\d{2}",date): raise ValueError("date")
 def git(*args): return subprocess.check_output(("git",*args))
 sha=git("rev-parse",ref+"^{commit}").decode().strip()
+history=json.loads(pathlib.Path("data/history.json").read_text())
 e=lambda s:html.escape(str(s),quote=True)
 # Research question, observed/proved pattern, verification scope, implementation detail.
 C={
@@ -90,7 +91,7 @@ for key in sorted(set(r["collection"] for r in rows)):
                        count=len(subset),programs=sum(r["kind"]=="program" for r in subset)))
 snapshot=REPO+"/archive/"+sha+".zip"
 counts=dict(sorted(collections.Counter(r["kind"] for r in rows).items()))
-meta=dict(schema_version="1.0",title="Branch Mathematics public research data",catalog_url=BASE+"/data.html",index_date=date, schema_url=BASE+"/data/schema.json",
+meta=dict(schema_version="1.0",title="Branch Mathematics public research data",catalog_url=BASE+"/data.html",index_date=date, schema_url=BASE+"/data/schema.json", history_url=BASE+"/data/history.json",
           source_commit=sha,source_repository=REPO,snapshot_zip=snapshot,counts=counts,
           scope="Published repository artifacts only. Original bytes at artifact URLs; no conversations or private material. A null field means no catalogue claim. Counts are files, not scientific trials.",
           justification="Test unknown boundaries; preserve worked proofs and verified patterns; expose how the checks are implemented.",
@@ -104,7 +105,14 @@ H=['<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewp
    f'<p><strong>{len(rows)} public artifacts</strong> · {counts.get("program",0)} programs · snapshot {e(date)}. Counts are files, not trials.</p>',
    '<ul><li><a href="/data/catalog.json">Machine-readable catalogue (JSON)</a></li><li><a href="'+e(snapshot)+'">Download unmodified public snapshot (ZIP)</a></li><li><a href="/data/schema.json">JSON Schema</a></li><li><a href="/data/build_catalog.py">Catalogue generator</a></li></ul>',
    '<p><strong>Why the work was done:</strong> test unknown boundaries; preserve worked proofs and verified patterns; show how the checks are implemented. No conversations. Follow the original files for exact assumptions, source data, code, and outputs.</p>',
-   f'<p>Source commit: <a href="{REPO}/commit/{sha}"><code>{sha}</code></a>. JSON includes per-file SHA-256, blob identifiers and commit-pinned URLs.</p><h2>Collections</h2><ul class="raw-toc">']
+   f'<p>Source commit: <a href="{REPO}/commit/{sha}"><code>{sha}</code></a>. JSON includes per-file SHA-256, blob identifiers and commit-pinned URLs.</p>',
+   '<section id="history"><h2>Research history</h2><p>'+e(history["coverage"])+' <a href="/data/history.json">History JSON</a>.</p><ol>']
+for event in history["milestones"]:
+    H.append(f'<li><time datetime="{e(event["date"])}">{e(event["date"])}</time> · <a href="{e(event["url"])}">{e(event["label"])}</a> <span class="raw-meta">({e(event["date_kind"])})</span></li>')
+H.append("</ol><h3>Immutable catalogue versions</h3><ul>")
+for version in history["catalogue_snapshots"]:
+    H.append(f'<li>{e(version["date"])} · <a href="{e(version["catalogue_url"])}">{e(version["label"])}</a> ({version["files"]} files) · <a href="{e(version["snapshot_zip"])}">Original raw snapshot</a></li>')
+H.append("</ul></section><h2>Collections</h2><ul class=\"raw-toc\">")
 def anchor(s):return "collection-"+re.sub(r"[^a-zA-Z0-9_-]+","-",s)
 for g in groups:H.append(f'<li><a href="#{anchor(g["id"])}">{e(g["id"])}</a> ({g["count"]})</li>')
 H.append("</ul>")
