@@ -1,0 +1,30 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://branch-mathematics-bm.github.io/data/schema.json",
+  "title": "Branch Mathematics public raw artifact catalogue",
+  "type": "object",
+  "required": ["schema_version","source_commit","source_repository","snapshot_zip","justification","counts","collections","artifacts"],
+  "properties": {
+    "schema_version": {"const": "1.0"},
+    "source_commit": {"type":"string","pattern":"^[a-f0-9]{40}$"},
+    "source_repository": {"type":"string","format":"uri"},
+    "snapshot_zip": {"type":"string","format":"uri"},
+    "justification": {"type":"string"},
+    "counts": {"type":"object","additionalProperties":{"type":"integer","minimum":0}},
+    "collections": {
+      "type":"array","items":{"type":"object",
+        "required":["id","justification","pattern","verification_scope","implementation","count","programs"],
+        "properties":{"id":{"type":"string"},"justification":{"type":["string","null"]},"pattern":{"type":["string","null"]},
+          "verification_scope":{"type":["string","null"]},"implementation":{"type":["string","null"]},"count":{"type":"integer","minimum":1},"programs":{"type":"integer","minimum":0}}
+      }
+    },
+    "artifacts": {
+      "type":"array","items":{"type":"object",
+        "required":["path","collection","kind","format","bytes","sha256","git_blob","url","pinned_url"],
+        "properties":{"path":{"type":"string"},"collection":{"type":"string"},"kind":{"type":"string"},"format":{"type":"string"},"bytes":{"type":"integer","minimum":0},
+          "sha256":{"type":"string","pattern":"^[a-f0-9]{64}$"},"git_blob":{"type":"string","pattern":"^[a-f0-9]{40}$"},
+          "url":{"type":"string","format":"uri"},"pinned_url":{"type":"string","format":"uri"}}
+      }
+    }
+  }
+}
