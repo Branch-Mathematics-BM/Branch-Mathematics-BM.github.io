@@ -47,6 +47,7 @@ C={
 "tests":("Check public software and publication behavior against fixed expected results.",None,None,"Existing repository test sources."),
 "runtime":("Show how the browser calculator, verification and reference tools are implemented.",None,None,"Source code used by the public site."),
 }
+C["bm-2026-12-16"]=("Test which receiver distinctions survive compression, rule edits, and handoffs.","Forecasting can need less state than execution; paired and partial evidence can hide counterexamples.","Forty declared synthetic runs; negative and tied comparisons included. No deployment or physical validation.","Original Node programs generate their inputs; raw stdout and per-run commands are linked in the release manifest.")
 C["archive-bundles"]=("Provide original release bundles without extracting or rewriting their contents.",None,None,"Public repository downloads.")
 def group(p):
     x=p.split("/")

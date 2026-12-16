@@ -1,0 +1,181 @@
+{
+  "base": {
+    "checked": 76800
+  },
+  "mutants": {
+    "trivialCapOmitted": {
+      "checked": 5105,
+      "property": "everything is within the probability-one threshold",
+      "input": {
+        "s": 1,
+        "f": 1,
+        "i": 0,
+        "mode": 0,
+        "u": 0,
+        "k": 4
+      },
+      "actual": [
+        "failure",
+        4,
+        "exact-fail"
+      ]
+    },
+    "staleAllowed": {
+      "checked": 14726,
+      "property": "unscoped cap has zero effect",
+      "input": {
+        "s": 3,
+        "f": 1,
+        "i": 0,
+        "mode": 1,
+        "u": 0,
+        "k": 0
+      },
+      "actual": [
+        "unresolved",
+        4,
+        "confidence-pass"
+      ]
+    },
+    "missingAllowed": {
+      "checked": 14701,
+      "property": "unscoped cap has zero effect",
+      "input": {
+        "s": 3,
+        "f": 1,
+        "i": 0,
+        "mode": 0,
+        "u": 0,
+        "k": 0
+      },
+      "actual": [
+        "unresolved",
+        4,
+        "confidence-pass"
+      ]
+    },
+    "equalityRejected": {
+      "checked": 14751,
+      "property": "matching inclusive cap yields confidence only",
+      "input": {
+        "s": 3,
+        "f": 1,
+        "i": 0,
+        "mode": 2,
+        "u": 0,
+        "k": 0
+      },
+      "actual": [
+        "unresolved",
+        4,
+        "unresolved"
+      ]
+    },
+    "upperTreatedAsLower": {
+      "checked": 14756,
+      "property": "a wide upper bound cannot prove excess risk",
+      "input": {
+        "s": 3,
+        "f": 1,
+        "i": 0,
+        "mode": 2,
+        "u": 1,
+        "k": 0
+      },
+      "actual": [
+        "unresolved",
+        4,
+        "exact-fail"
+      ]
+    },
+    "pointLawUpgradesExact": {
+      "checked": 14776,
+      "property": "model cannot shrink exact support",
+      "input": {
+        "s": 3,
+        "f": 1,
+        "i": 1,
+        "mode": 0,
+        "u": 0,
+        "k": 0
+      },
+      "actual": [
+        "safe",
+        0,
+        "unresolved"
+      ]
+    },
+    "suppressConflict": {
+      "checked": 5151,
+      "property": "upper bound cannot undercut structural lower",
+      "input": {
+        "s": 1,
+        "f": 1,
+        "i": 0,
+        "mode": 2,
+        "u": 0,
+        "k": 0
+      },
+      "actual": [
+        "failure",
+        4,
+        "exact-fail"
+      ]
+    },
+    "emptyPasses": {
+      "checked": 1,
+      "property": "empty support never passes",
+      "input": {
+        "s": 0,
+        "f": 0,
+        "i": 0,
+        "mode": 0,
+        "u": 0,
+        "k": 0
+      },
+      "actual": [
+        "scope-conflict",
+        null,
+        "exact-pass"
+      ]
+    },
+    "acceptOutsideModel": {
+      "checked": 1,
+      "property": "point estimate applies only within support",
+      "input": {
+        "s": 0,
+        "f": 0,
+        "i": 0,
+        "mode": 0,
+        "u": 0,
+        "k": 0
+      },
+      "actual": [
+        "scope-conflict",
+        0,
+        "evidence-conflict"
+      ]
+    },
+    "misplacedBit": {
+      "checked": 5151,
+      "property": "upper bound cannot undercut structural lower",
+      "input": {
+        "s": 1,
+        "f": 1,
+        "i": 0,
+        "mode": 2,
+        "u": 0,
+        "k": 0
+      },
+      "actual": [
+        "unresolved",
+        4,
+        "confidence-pass"
+      ]
+    },
+    "algebraicEquivalent": {
+      "checked": 76800
+    }
+  },
+  "detected": 10
+}
