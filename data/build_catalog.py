@@ -48,6 +48,7 @@ C={
 "runtime":("Show how the browser calculator, verification and reference tools are implemented.",None,None,"Source code used by the public site."),
 }
 C["bm-2026-12-16"]=("Test which receiver distinctions survive compression, rule edits, and handoffs.","Forecasting can need less state than execution; paired and partial evidence can hide counterexamples.","Forty declared synthetic runs; negative and tied comparisons included. No deployment or physical validation.","Original Node programs generate their inputs; raw stdout and per-run commands are linked in the release manifest.")
+C["bm-2026-12-17"]=("Test which joint receiver answers survive incomplete reports, changing laws, and common causes.","Locally valid reports may contradict each other; retaining common labels or declaring verified constraints can recover a sharp answer.","46 reproducible runs: mostly synthetic or mathematical, plus two NOAA USCRN archive replays at the same three stations.","Standalone programs, exact stdout, edited proofs, per-file checksums and a machine-readable run manifest.")
 C["archive-bundles"]=("Provide original release bundles without extracting or rewriting their contents.",None,None,"Public repository downloads.")
 def group(p):
     x=p.split("/")
