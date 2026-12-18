@@ -1,0 +1,13 @@
+# GURF: a fractional receiver maximum without forbidden pairs
+
+2026-12-17 22:00 UTC. Run ID gurf_group_total_objective_gap_22 revision 1. The linked Node program and raw output reproduce this result. All data embedded.
+
+Why: The earlier simultaneous group-count replay found fractional compatibility but no whole tape when a known support constraint forbade certain count pairs. Search for outright infeasibility without a mask, and separately test whether real-mass bounds still overstate what possible whole tapes can attain when no pair is forbidden.
+
+Contract: Two count variables with finite integer categories, and three exact same-draw line profiles (each separate count and their sum). All pairs allowed for the feasibility and optimization problem. The receiver's event consists of a declared set of pairs; this is a payoff definition, not an admissibility mask. Law may be interpreted as fractional mass or as a finite tape of whole records, and the two outputs must be named. Classical baseline: [Gardner and Gritzmann, Discrete Tomography: Determination of Finite Sets by X-Rays](https://www.jstor.org/stable/2155510).
+
+Exact event gap: Use the previous support witness's 4×4 margins and take its ten cells as the event rather than a restriction. The half-filled event matrix places all five units inside the event, so the maximum in the fractional problem is five. A whole-record table cannot place all five inside: if it did, the same three line equations on cells (0,1),(0,2),(1,1) force a half. The program checks a whole-record assignment with four event observations and one outside, so the exact integer maximum is four. Thus both domains are feasible but the optimal bound depends on which is the real contract. In normalized units the maximum changes from 100% to 80%.
+
+Null result on unrestricted outright inconsistency: Enumerate every half-filled even-line mask on 6×6 (65,536, 31,036 distinct receipt profiles) and sample 16,000 even-line masks on 7×7 (15,696 distinct profiles). All admitted whole-record tables without a support mask. Mask generation computes the GF(2) null basis of the three line families; each test gives an exact half-filled fractional witness. For each new profile, integer feasibility is checked by bounded cell elimination using exact residual line totals, and accepting tables are checked against the original receipts. Sampling on 7×7 is deterministic and not exhaustive, and the family does not cover arbitrary fractional witnesses. This is a useful negative search, not an integrality theorem. The positive event gap has the separate simple proof above. No real sensor, general optimization, or timing claim.
+
+[Replay program](replay.js) · [Recorded output](result.json)

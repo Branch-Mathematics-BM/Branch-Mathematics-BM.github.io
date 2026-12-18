@@ -1,0 +1,16 @@
+# Pooling can manufacture a weak signal: exact stratified receiver check
+Run 2026-12-18 03:30 UTC. Replay revision stratified-weak-signal-1.0. Synthetic inputs only.
+
+Why: a correlation can appear if two readings are both more common in the same batches, even if there is no positive relationship within any batch. Challenge the earlier weak-signal design by allowing batch-specific marginal rates.
+
+Contract: paired binary readings in independent predeclared strata. Condition on each stratum's total n, number a positive in the first stream, and number b positive in the second. For stratum odds ratio ω, the conditional probability of overlap k is proportional to choose(a,k) choose(n-a,b-k) ω^k. This requires a conditional model for the strata and cannot be used to justify after-the-fact strata or dependence between strata. Classification of an additive association and a localized influence are distinct tasks.
+
+Proof and implementation: define P_j(z)=Σ_k choose(a_j,k) choose(n_j-a_j,b_j-k) z^k. Under a common odds ratio ω, the joint conditional likelihood of the observed stratum overlaps is proportional to ω^(Σk_j)/Π_j P_j(ω); thus with margins fixed, S=Σk_j is sufficient. If only the conditional law of S must be reconstructed, the product polynomial plus observed S suffice: the probability at s equals coefficient(z^s) times ω^s divided by the value at ω. For null ω=1, convolving coefficient arrays provides the exact upper tail; the likelihood ratio is increasing in S for a common positive alternative ω>1. More generally, with each stratum's own ω_j<=1, each overlap is stochastically dominated by its ω=1 law by the monotone likelihood ratio of these tilted distributions; coupling independent draws by common uniforms preserves order after summation. Hence the all-one reference remains conservative for the componentwise nonpositive null under this model. It does not certify common effects, identify any one stratum, or address every heterogeneous alternative.
+
+Counterexamples: two strata each have 80 observations. First stratum marginals are 60 and 60 positives with overlap 44, below its conditional mean 45. Second stratum marginals are 20 and 20, overlap 4, below mean 5. Pooled positive-association p≈0.00872; exact stratified positive-association p≈0.85382. The pooled result uses the wrong null for this question. Also, two identical strata of size four with marginals 2 and 2 can have overlap vectors (2,0) or (1,1). They agree on the total and its conditional law under a common odds ratio, but disagree on whether any stratum has overlap two. This gives a concrete report boundary.
+
+Verification and baseline: compared exact BigInt convolution with 109,553 explicit assignments across 2,400 seeded small fixtures (26,429 coefficient matches), and checked 26,429 tails against heterogeneous odds <=1. Full rational numerators and denominators are printed for the pooled/stratified counterexample. This is standard exact stratified inference, not a BM novelty or performance result; see SAS/STAT FREQ official algorithm documentation, https://support.sas.com/documentation/onlinedoc/stat/121/freq.pdf#page=131 . No physical mechanism inferred from association.
+
+Executable JavaScript, no dependencies:
+
+[Replay program](replay.js) · [Recorded output](result.json)

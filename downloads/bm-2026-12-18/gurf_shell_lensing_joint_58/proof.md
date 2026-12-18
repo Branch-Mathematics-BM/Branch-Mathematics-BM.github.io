@@ -1,0 +1,18 @@
+# GURF lensing control: equal interior dynamics, unequal projected effects
+Run 2026-12-18 14:30 UTC. Revision 58.1. Synthetic input only.
+
+## Question and baseline
+If two mass models agree on inner rotation and even interior potential, must they predict the same exterior contribution to lensing? Test under Newtonian spherical-shell dynamics and standard weak-field thin-lens deflection, not a substitute for a stated SHGD field equation. The [standard circularly symmetric thin-lens formula](https://arxiv.org/abs/astro-ph/9606001) gives added physical deflection 4GMF/(c²b) for total added mass M and projected fraction F inside impact parameter b.
+
+## Exact control
+Keep all common interior mass fixed. Outside the receiver's radial range strictly below 2, place an added mass M at radius 3, or place M/2 at radius 2 and M/2 at radius 6. By the shell theorem both yield zero added interior acceleration and add the same constant potential relative to infinity, −GM/3. At b=1 their projected fractions are about 0.057191 and 0.073981, a 29.36% difference in the **added shell term only**. For inverse shell radius x and bx<1, the fraction f_b(x)=1−sqrt(1−b²x²) counts the two spherical caps in the line-of-sight cylinder. Finite positive mixtures have F=E[f_b(X)].
+
+If X is supported on [a,d] with 0<a<d and bd<1 and the interior potential fixes m=E[X], then F lies sharply from f_b(m) to the chord value through (a,f_b(a)) and (d,f_b(d)) at m. Convexity gives the lower bound by Jensen and the upper pointwise by the chord; a shell at m and the endpoint mixture respectively attain them. Both extremizers are shared across offsets. For an interior m, imposing one offset at its lower extreme and another at its upper extreme cannot describe one arrangement: strict convexity forces different unique distributions.
+
+## Two-offset comparison
+Take 0<b<B with Bd<1. Let J_b=E[f_b(X)]−f_b(m), or the excess projected fraction above the single shell at the same m. The normalized physical deflection excess is proportional to J_b/b. Define r(x)=f_B''(x)/f_b''(x), using f_b''(x)=b²/(1−b²x²)^(3/2). The ratio is increasing on [a,d] because (1−b²x²)/(1−B²x²) increases. Therefore r(a)J_b ≤ J_B ≤ r(d)J_b: f_B−r(a)f_b and r(d)f_b−f_B are convex, apply Jensen to each. These constants are sharp when allowed to range over means: for the symmetric two-point law m±h, the ratio tends to r(m) by Taylor expansion; take m=a+h or d−h and let h tend to zero. No claim that the slab is the full joint feasible set or that both slopes are optimal at a fixed interior m.
+
+## Replay and empirical next gate
+Check the cap formula independently by Simpson integration of the transverse force along the undeflected ray; inside each shell the force is zero, outside it equals that of a point mass. Integrate both sides from the exit height to a finite cutoff and add the analytic tail. 25 comparisons; maximum normalized error about 3.29e-12. The two-offset and scalar bounds were checked on 83,349 finite illustrative distributions with rounded residuals in the JSON. This is a standard-gravity control, not new physics, and no J2141 measurement has been ingested. [SWELLS II](https://arxiv.org/html/1101.1622v2) identifies HST GO 10587 and GO 11978 plus Keck spectroscopy; [SWELLS IV](https://arxiv.org/abs/1201.1692) already reports a kinematics-only fit. A later comparison needs calibrated image/uncertainty and kinematics files, a pinned SHGD prediction and conventional baseline, and frozen mass-fit/validation separation, score and source-light nuisance treatment before opening target pixel values. Published claims and inferred halo maps are not fresh observations. No change to frozen BM V1.
+
+[Replay program](replay.js) · [Recorded output](result.json)

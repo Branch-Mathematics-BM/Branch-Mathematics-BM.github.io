@@ -1,0 +1,16 @@
+# When may an exact receiver ignore the order of two operations?
+Run 2026-12-18 12:30 UTC. Replay revision receiver-order-swap-1.0. Synthetic GF(2)/GF(3) states and exact operations, seed 0x67bac9d3.
+
+Why: two operations may appear to commute on the currently visible state but produce a difference after a valid prefix or a later observation. Find the exact report-specific certificate and a shortest counterexample when a proposed reorder is unsound.
+
+Contract: one fixed initial vector x, one receiver row c, a finite family of named linear maps A_i on a d-dimensional space, and arbitrary words in those maps. Proposed equivalence swaps adjacent labels i,j without changing any other labels. Only the final receiver value must be preserved. This does not certify arbitrary initial states, hidden state equality, reorders prohibited by a schedule, or non-linear/partial operations.
+
+Proof: let U be the forward span of all reachable word states from x, and V the backward span of all receiver rows c after arbitrary future words. Close both by linear basis growth, starting with x or c; once a layer stops growing it is invariant. Swapping i then j with j then i changes the receiver by b(A_j A_i-A_i A_j)a where a is the prefix state and b is the suffix row. Thus the pair is safe iff this bilinear form vanishes on all U×V, exactly checkable on bases. Full matrix commutativity is sufficient but unnecessary; checking only c(A_j A_i-A_i A_j)x is insufficient. Any chain of permitted safe adjacent swaps preserves the answer by repeated application. Adjacent contextual swaps are the ordinary trace-theory baseline, see Theory of Traces, https://doi.org/10.1016/0304-3975(88)90051-5 .
+
+Shortest witness: grow each basis breadth-first, keeping the actual word with every accepted vector. At every length cut the accepted vectors span all words through that cut, because discarded vectors are linear combinations of no-longer words and multiplying by one map extends relations by one level. For any nonzero context pair there is a nonzero basis pair whose prefix and suffix lengths are separately no longer. Therefore selecting a nonzero basis pair of least total length gives a shortest possible witness; adding two for the swapped operations gives total length at most dim(U)+dim(V). The replay returns the actual words, reversing the order of row-generation labels to obtain a chronological suffix. Synthetic explicit example: a five-state chain with P:e1→e2, A:e2→e3, B:e3→e4, S:e4→e5, all other images zero, x=e1, c=e5^T. Only P-then-A-then-B-then-S yields one; swapping A and B yields zero. Checking at x alone or with no suffix would miss both.
+
+Verification: ordinary exhaustive enumeration of prefixes and suffixes of lengths through d-1 agreed on all 5,200 pair verdicts and shortest lengths over 2,600 fixtures (2,441,770 context checks). Of those tested pair instances, 1,419 cases had a contextual witness but a zero initial/no-suffix result. These are synthetic checks, not prevalence or performance estimates. Ordinary reachable/observable subspaces and direct word replay are the comparators; no novel trace theorem or real deployment claim.
+
+Executable JavaScript, no dependencies:
+
+[Replay program](replay.js) · [Recorded output](result.json)

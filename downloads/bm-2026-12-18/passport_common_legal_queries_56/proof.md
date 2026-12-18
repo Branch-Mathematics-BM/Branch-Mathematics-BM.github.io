@@ -1,0 +1,17 @@
+# Passport: common legal queries do not define equivalence
+Run: 2026-12-18 13:30 UTC. Replay revision: 56.1. Inputs: generated exhaustively by the replay; no external dataset.
+
+## Why
+The preceding scheduled-order run must preserve rejection and numeric response together. Test the different contract in which a trusted caller already ensures a query is legal in the actual state and requests only the legal answer. Does this permit ordinary equivalence-class merging, and can pairwise incompatibility counts predict tag width?
+
+## Exact result
+Let each finite state have a partial row of answers over named queries. A deterministic state-only encoder gives one tag before the query is chosen. The decoder sees only the tag and query name; it must return the legal answer, and its behavior on illegal queries does not matter because legality is enforced independently. Put an edge between two states when a query is legal in both and demands different answers. Legal same-tag assignments are exactly the proper colorings of this graph. Necessity follows from the two demands on one decoder entry. For sufficiency, for each tag and query take the unique answer among legal members (or any default if none); the absence of a same-tag edge ensures uniqueness. The minimum number of tag values equals the chromatic number. This is a scoped application of the classical zero-error side-information coloring baseline, not new graph theory or an efficiency claim: [Witsenhausen, 1976](https://ieeexplore.ieee.org/document/1055607/). No equal-frequency communication or multi-instance compression assumption is used.
+
+Rows (0), (unavailable), (1) show that common-query compatibility is not transitive. One cannot take its transitive closure to form safe tags. If rejection must instead be reconstructed, treat unavailable as a third answer; the exact width is then the number of distinct full rows. The two contracts can agree or differ; the second must not be implemented by the first.
+
+Every simple graph is realizable with binary legal answers: use one query per edge, legal at only its endpoints, with opposing replies. A five-cycle needs three tags although its largest mutually incompatible group has size two: alternation with two tags cannot close an odd cycle, and three colors suffice. Thus even at most two legal queries per state, and exactly two legal states per query, do not justify a clique-only width estimate. The same realization proves general worst-case coloring hardness; it does not imply ordinary workloads are hard or that the two-query-per-state subclass is generally hard.
+
+## Implementation and verification
+Compare conflict coloring ordered by saturation and degree with direct enumeration of partitions whose decoders are actually constructed, without using the graph in the baseline. Verify 531,441 complete enumerations of ternary-entry four-state, three-query tables and all 1,024 labeled simple graphs on five vertices via binary-answer partial rows. The 12 five-vertex clique gaps are consistent with the 12 labeled five-cycles. There were no such gaps in the smaller table sample; 492,160 of those tables saved tags compared with encoding rejection too. These exhaustive finite counts are not forecasts. Scope excludes unreliable legality, untrusted enforcement, adaptive action safety, and stochastic or approximate decoding. No change to frozen V1.
+
+[Replay program](replay.js) · [Recorded output](result.json)

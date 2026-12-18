@@ -1,0 +1,18 @@
+# Erased pair IDs: weak dependence survives, but more rows in one batch cannot replace independent batches
+Run 2026-12-18 02:30 UTC. Replay revision unlinked-pair-batches-1.0. Synthetic sign experiment; no observational data.
+
+Why: previous matched-pair runs showed how weak evidence accumulates. Test what remains when both streams are preserved but the row links are lost, and find the smallest type of bookkeeping that restores consistent testing.
+
+Contract: true pairs (A_i,B_i), both signs, are independent, with density 1+θ A_i B_i relative to independent fair signs. Under the shared-sign model θ=δ². The receiver knows independent predeclared batch boundaries and stream identity, but one stream is independently and uniformly permuted within each batch. No arbitrary missingness, dependence between batches, or physical mechanism is assumed.
+
+Proof: for a block of n rows the averaged likelihood is L=Σ_{k=0}^n θ^k e_k(A)e_k(B)/choose(n,k), where e_k is the sum of all k-index sign products. This follows by averaging each size-k term over its uniformly random image set. Under the null the separate monomials are orthogonal and E[e_k²]=choose(n,k); therefore 1+χ²=Σ_{k=0}^n θ^(2k). Across independent blocks these factors multiply. A fixed unknown permutation gives the same worst-case optimal power as the mixture: the mixture bounds worst-case power from above, and the separately permutation-invariant likelihood-ratio test for the mixture has the same power against every permutation. The overall likelihood can thus be computed from the two counts of positive signs in each batch.
+
+Uniform one-batch bound: for |θ|<1, total variation is at most |θ|/(2 sqrt(1-θ²)) by the chi-square bound. When δ=0.2, θ=0.04, and any level-5% test against the erased batch has power at most 7.01%, regardless of its row count. This is an upper bound, not the optimum. For example, at 128 rows direct exact likelihood ordering with a randomized boundary gives about 5.49984% power at 5% size.
+
+Independent batches: B nonempty batches have 1+χ² <= (1-θ²)^(-B). Thus a fixed positive testing advantage requires order at least θ^-2 independent batches as θ tends to zero. Conversely T=(ΣA)(ΣB)/n per batch has null mean 0 and variance 1; under the alternative its mean is θ and its second moment is 1+2(1-1/n)θ², by expanding the products and matching repeated indices. Its variance is at most 2. For θ>0, threshold the mean of B independent T scores at θ/2; Chebyshev bounds either error by 8/(Bθ²), giving the matching order θ^-2 = δ^-4 for fixed nontrivial errors. These arguments do not assume all independent batches have equal sizes.
+
+Implementation and comparison: exhaustive sign transcripts and permutations verify 27,300 transcripts, 15,392,820 terms, and 30 exact block cases. A second implementation uses the two observed positive counts i,j and the hypergeometric overlap: for latent overlap k the multiplicity is choose(i,k) choose(n-i,j-k) and there are i+j-2k disagreements. It directly builds exact joint count masses and orders the likelihood by integer cross products. Mass, first two score moments, and the power bound were cross-checked, with sizes up to 128; raw printed probabilities are decimal approximations to exact rationals. The overlap formulation avoids enumeration of n! permutations (O(n³) overlap terms for the table, ignoring big-integer costs), but does not claim an advantage over optimized conventional counting. The external baseline is Paslev and Huleihel, Testing Dependency of Unlabeled Databases, https://arxiv.org/abs/2311.05874 . This is a scoped model and benchmark, not a novelty or new physics claim.
+
+Executable JavaScript, no dependencies:
+
+[Replay program](replay.js) · [Recorded output](result.json)

@@ -1,0 +1,19 @@
+# Exact conditional lensing envelope from one added observation
+Run 2026-12-18 15:00 UTC. Revision 59.1. Inputs: deterministic synthetic fixtures in replay. No galaxy data.
+
+## Why
+The exterior-shell control shows that knowing inner motion and potential does not determine lensing, and two lensing responses cannot vary independently. If a first projected shell contribution is independently known, determine the exact remaining range for a second. This is a finite-radius weak-field thin-lens model, with the [standard circularly symmetric projection law](https://arxiv.org/abs/astro-ph/9606001). It is not a test of actual J2141 data, or a claim about the original SHGD equation.
+
+## Exact result
+Let X be inverse radius under a nonnegative exterior-shell mass distribution of known total mass. Assume X lies in [a,d], with 0<a<d, and has known mean m, with a<m<d. For offsets 0<b<B and Bd<1, write f(x)=1−sqrt(1−b²x²), g(x)=1−sqrt(1−B²x²). The measured first projected fraction is v=E[f(X)]. Its feasible range is from f(m) to the endpoint chord through a,d at m. At either end, strict convexity uniquely determines the law: a point mass at m or the endpoint mixture, respectively. If m itself is a support endpoint only its point mass is possible.
+
+For interior v, let L be the distribution on {a,t}, t in (m,d), with mean m and f-moment v. Let U analogously be on {u,d}, u in (a,m). Each is unique: the mean-m mixture on {a,t} yields f(a)+(m−a)(f(t)−f(a))/(t−a), strictly increasing in t; the mixture on {u,d} yields f(d)−(d−m)(f(d)−f(u))/(d−u), strictly decreasing in u. They cover the entire feasible range by continuity.
+
+Then the exact interval of second projected fractions is [E_L g, E_U g]. For the lower bound, choose coefficients in h=α+βx+γf that interpolate g at a and t and match g' at t; strict convexity of f makes the linear system nonsingular (f's tangent at t misses f(a)). Let H=g−h. It has zeros at a and t with H'(t)=0. Hence by Rolle H'' vanishes at an interior point below t. But H''/f''=g''/f''−γ is strictly increasing, by the curvature ratio in the preceding control. Its zero is unique, with H'' positive above it. Thus H is positive near t except at t. It cannot have a further zero distinct from a and t, since the additional zero plus the double contact at t would force at least two distinct zeros of H'' by Rolle. Consequently H≥0 on the whole interval and E[g]≥α+βm+γv=E_L[g]. Mirroring the construction with contact at u and interpolation at d gives a unique zero of H'' above u, with H'' negative below it, hence H≤0 and the upper bound E_U[g]. Both attained by construction; mixtures of L and U attain all intermediate values with unchanged m and v.
+
+Interpretation: this is an exact conditional generalized moment bound for this shell family; it assumes the *shell contribution* v is isolated and known. An observed image, an unknown source, or a sum of mass components does not itself provide that v. No novelty claim about the general interpolation or moment method.
+
+## Replay
+Compute t,u by bisection. Independently enumerate 3-node vertices of the finite 13-radius moment linear program by solving for weights in each triple. A polytope vertex has at most three nonzero weights because four columns in the three equality constraints are linearly dependent; smaller support can be included with zero triple weights. All 11,424 feasible vertices from 240 grid programs satisfied the continuous bounds; those grids are independent checks, not the continuous proof. 672 witness anchoring checks verify that constructed endpoint distributions are recovered. In the first fixture the old width is about 0.01024; conditioned width about 0.0000620, about 165 times narrower. That is one synthetic fixture, not a performance or observational generalization. Frozen V1 unchanged.
+
+[Replay program](replay.js) · [Recorded output](result.json)
