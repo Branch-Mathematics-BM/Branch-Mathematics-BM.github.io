@@ -1,0 +1,17 @@
+# Published full-QCD midplane profiles: setup holdout and sign sensitivity
+Run 2026-12-18 22:30 UTC. Revision 74.1. Replay of published numerical profile inputs in [Baker et al., arXiv:2409.20168v1 ancillary files](https://arxiv.org/src/2409.20168v1/anc); paper interpretation in [section 4.1](https://arxiv.org/html/2409.20168v1#S4.SS1). Source files downloaded and verified by SHA in replay. These are curated simulation plot inputs for static sources, not new simulations, empirical observations, configuration-level events, or a test of a new physical theory.
+
+## Why and method
+Test whether easy-to-calculate metadata weighting improves prediction of the center-to-side contrast of a hidden whole setup, and whether the sign remains certified when archived errors are used only as a declared perturbation box. Frozen before inspecting any field values or error sizes: C=E(0)−[E(−0.25 fm)+E(+0.25 fm)]/2 using exact linear interpolation. Primary holdout pairs both full and nonperturbative (NP) profiles by lattice size, beta and separation; train on other paired setups from the same nominal distance bin, score setup-level absolute error, then average by field. Compare unweighted mean, median, and fixed metadata weighting w=1/(1+|Δd|/0.1 fm+|Δa|/0.05 fm) with a approximated from the printed legend (d in fm divided by d in lattice units). This is a comparison of declared ordinary predictors, not a claim of a BM-specific improvement.
+
+Two independent data-block parsers matched 793 archived point rows across 29 field blocks. There were 14 cross-field paired setups (5,5,4 by nominal bin) and one additional NP-only profile; no invented full counterpart. The NP-only result is included descriptively but not in the primary holdout. A linear contrast with combined coefficients c_i and per-point uncertainty radii dy_i takes the exact deterministic bounds C±sum |c_i|dy_i over a Cartesian box. All 928 enumerated box corners matched those bounds in exact rational arithmetic. The boxes do not imply simultaneous confidence or measured covariance; shared setups and radial points are not assumed independent.
+
+## Results
+Setup-level mean absolute errors (GeV²), in the order mean / median / metadata-weighted:
+- Full field: 0.011715080044 / 0.012216662597 / 0.011039499830. Metadata weighting reduced error about 5.8% relative to the unweighted mean for this field.
+- Nonperturbative field: 0.010974017731 / 0.009702215112 / 0.010415990033. The ordinary median beat metadata weighting. No uniform winner.
+- Nominal contrast was positive in all 28 paired profiles. All 14 full profiles remained positive under the declared box; one of the 14 NP profiles became unresolved. At nominal 1.0 fm and printed d=1.045 fm, NP contrast is about 0.032613 GeV², but the independent perturbation box permits [−0.044677,0.109902] GeV². The nonpaired NP profile is also unresolved under its box, reported separately.
+
+The raw JSON records every setup result, prediction and absolute error. It contains derived contrast values and source hashes, not copies of the authors' full profile tables. Use `python3 replay.py` to retake exact inputs from the public archive, or `python3 replay.py --input-dir DIRECTORY` with matching files. Two local replays on pinned inputs returned byte-identical stdout. This is a small published simulation replay; the test gives no causal interpretation, independent field significance, direct physical-law inference, or change to frozen V1.
+
+Standalone [program](replay.py) and [raw output](result.json).

@@ -1,0 +1,17 @@
+# Minimum shared error allowance for linked calibration offsets
+
+Run 119 | 2026-12-19 21:00 UTC | Passport Mathematics / adversarial verification | synthetic exact checks | V1 unchanged
+
+**Why.** The previous linked-offset test treated every relative calibration constraint as exact. Many instruments instead have separate tolerances on individual links. The largest local allowance and the allowance on a whole path are not interchangeable. Test the full model and retain a trace of which inputs force the minimum.
+
+**Model.** For common real slope \(s\), separate offsets \(b_g\), and a single scale \(t\ge0\), a reading \((g,x,y,r)\) requires \(|sx+b_g-y|\le rt\), with \(r\ge0\). A directed link \((u,v,c,r)\) requires \(b_v-b_u\le c+rt\). Positions, centers, link bounds, and all weights are known; weight zero is exact. There is no stochastic assumption or fitted noise distribution.
+
+**Result.** At fixed \(s,t\), make a directed difference-constraint graph with an origin node for the absolute reading constraints. The outgoing reading edge has cost \(y-sx+rt\); the incoming reading edge has cost \(-y+sx+rt\). Orient relative edges from \(u\) to \(v\). Offset feasibility is equivalent to nonnegative cost on every simple directed cycle: necessity by summing inequalities; sufficiency by shortest-distance potentials from a fresh universal source and then shifting the origin to zero. Each simple cycle imposes an inequality \(a s\le c+rt\), where \(r\ge0\). A cycle with \(a=0\) requires \(0\le c+rt\). For each pair of cycles with \(a>0\) and \(b<0\), the slope upper bound from the first must meet the lower bound from the second; for costs \(c+rt\) and \(d+kt\), this requires \(0\le -bc+ad+(-br+ak)t\). These are exhaustive: if a slope bound is missing on one side, there is no pair comparison to make. All scalar conditions now have form \(0\le C+Rt\), \(R\ge0\). An inequality with \(C<0\) and \(R=0\) makes all scales impossible. Otherwise the exact minimum is the maximum of zero and \(-C/R\) over positive \(R\). The minimum is attained. One cycle or a pair of cycles can witness any positive minimum or impossibility. At most four reading rows occur because each simple cycle visits the origin at most once, but arbitrarily many relative links may be needed.
+
+**Adversarial example.** Two exact zero-position readings require endpoint offsets 0 and 1. A chain of \(m\) links permits \(b_{j+1}-b_j\le t\) per link, so \(1\le mt\). Choosing increments \(1/m\) attains equality. Treating the chain as one link with the same tolerance would incorrectly require \(t=1\); treating each link as exact would report no fit. The example concerns the consequences of a specified tolerance model, not the correctness of any empirical calibration.
+
+**Verification and comparison.** The independent baseline eliminates the original offset and slope variables by Fourier–Motzkin elimination; it does not enumerate graph cycles. It matched all 67,500 finite integer-input fixtures: 5,968 fit at zero, 39,929 needed positive scales, and 21,603 were impossible at every scale. Both methods also verified the additional chains of lengths 1 through 20. Cycle enumeration is a proof reference and can be exponential. No performance or novelty claim against ordinary linear programming, no field claims, and no V1 change.
+
+Replay: save as `replay.js` and run `node replay.js`. No downloads.
+
+Standalone [program](replay.js) and [raw output](result.json).

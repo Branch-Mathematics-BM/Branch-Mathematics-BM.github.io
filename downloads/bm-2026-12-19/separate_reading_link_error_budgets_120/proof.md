@@ -1,0 +1,17 @@
+# Calibration trade-offs with separate reading and link error budgets
+
+Run 120 | 2026-12-19 21:30 UTC | Passport Mathematics / adversarial verification | synthetic exact checks | V1 unchanged
+
+**Why.** A single error scale hides whether a contract can be made consistent by relaxing reading error, relative calibration links, or both. Even measuring the smallest possible allowance of each kind separately can suggest a pair that does not work together. Keep the joint region rather than two marginal numbers.
+
+**Model.** Use the fixed-position shared-slope, separate-offset calibration model. Reading \((g,x,y,r)\) imposes \(|sx+b_g-y|\le r\alpha\), and a directed relative link \((u,v,c,k)\) imposes \(b_v-b_u\le c+k\beta\), with \(r,k,\alpha,\beta\ge0\). The reading budget \(\alpha\) and link budget \(\beta\) are independent chosen allowances, not estimates of noise.
+
+**Proof.** Encode reading strips using two edges incident to an origin node, as in the linked-offset construction. For fixed budgets and slope, feasible offsets exist exactly when the graph has no negative directed cycle. Any negative cycle has a negative simple cycle; if there are none, shortest potentials with a universal source and an origin shift satisfy all edges. Each simple cycle gives a slope inequality \(as\le C+R\alpha+K\beta\) with \(R,K\ge0\). Zero-coefficient cycles already give budget inequalities. For each positive slope coefficient and each negative one, multiply by the absolute value of the other and add; this compares a lower slope bound to an upper bound. Their pairwise agreement is sufficient for a common real slope, including when one side has no bounds. Hence the exact feasible region in the nonnegative quadrant is an intersection of closed halfplanes \(P\alpha+Q\beta\ge H\), with \(P,Q\ge0\). It is convex and upward closed, possibly empty. Each halfplane certificate traces to at most two simple cycles. This is an exact projection, not an efficient general enumeration method.
+
+**Adversarial example.** Use three independent components, with every observed position zero so the slope is irrelevant. First, two readings with unit weights at the same offset report 0 and 1, so \(2\alpha\ge1\). Second, a two-link cycle with total constant cost \(-1\) and link weight 2 gives \(2\beta\ge1\). Third, readings of 0 and 3 with unit weights at the ends of a directed link of constant cost zero and unit weight give \(2\alpha+\beta\ge3\). The smallest feasible value of either budget separately is \(1/2\), but their joint pair \((1/2,1/2)\) is infeasible. The undominated feasible frontier is the closed segment from \((1/2,2)\) to \((5/4,1/2)\). Neither endpoint dominates the other. For a real decision, choosing one endpoint or an interior point requires knowing which allowance is more costly or less credible.
+
+**Verification.** Compared the cycle projection against direct Fourier–Motzkin elimination on the original slope and offset inequalities. It matched all 1,179,648 grid probes across 18,432 synthetic input models. In 10,232 models the generated cut list contained a mixed inequality; that count includes redundant inequalities and does not show a mixed constraint is essential in each. The exact adversarial frontier is separately derived above and was checked on a quarter-unit grid. No timing, field calibration, or novelty claim against ordinary linear projection, and no change to V1.
+
+Replay: save as `replay.js` and run `node replay.js`. No downloads.
+
+Standalone [program](replay.js) and [raw output](result.json).

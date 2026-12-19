@@ -1,0 +1,17 @@
+# Typed engine: NOAA Boulder 2024 shared cutoff and missing readings replay
+
+Nominal run 2026-12-19 08:30 UTC. Public observational input, illustrative model rather than an instrument calibration claim. Frozen V1 unchanged.
+
+## Why and fixed protocol
+Compare exact block-state updates against ordinary per-slot dynamic programming on recorded data instead of another repeat-heavy synthetic fixture. Before running this particular comparison, the workload was frozen: NOAA USCRN hourly02 Colorado Boulder 14 W, 2024 record, 10 cm volumetric moisture field 30, scaling the decimal fraction by 1,000 into exact integers. Hour-end semantics and fields: https://www.ncei.noaa.gov/pub/data/uscrn/products/hourly02/README.txt. The program checks 8,784 regular hourly timestamps and 4,941 missing sentinels. Nonoverlapping sequential 168-hour windows include the trailing 48-hour window, for 53 windows; test nominal cutoffs 50, 80, 150 and 250 plus or minus five units, inclusive, and minimum low spells of 3 or 12 hours. Reset alarm state per window. A single effective cutoff applies to all observed readings in each query; missing readings are binary possibilities, not filled observations. Independently chosen per-window feasibility results are not a joint year-long trace with one common cutoff.
+
+## Implementation and results
+For each window and nominal/length pairing, check both band endpoints, nominal cutoff, and every distinct changed level within the band. Compare the endpoint pair for every reachable exit state under ordinary per-slot dynamic programming and a run-block scan using direct closed forms for observed and missing blocks. At each fixed cutoff attainable counts fill the integer interval by the single-bit flip argument; joining those intervals therefore gives the exact band answer set, without pretending all counts between global extrema occur.
+
+All 1,428 cutoff-state comparisons matched across 424 window/cutoff/length queries. Nominal-only counts were unresolved in 256 queries; under the illustrative common band 280 remained unresolved. Nominal alone missed allowable counts in 25 queries; evaluating only band endpoints missed some in 15, including 11 whose extrema changed. Seven had gaps in the full set. In a window starting hour index 5209 with no missing readings, nominal 80 and k=12, both endpoints gave one alarm, but an interior cutoff admitted two. Another no-missing window at 6889, nominal 50 and k=3, allowed 0, 1, 4, or 5 alarms, but not 2 or 3. The per-cutoff block pass performed 2,940 block updates compared with 237,024 slot updates; update classes carry different work and this is not a timing or optimized-software comparison.
+
+Data are NOAA measurements, but the ±5 band is hypothetical, not a NOAA accuracy statement. No cross-site claim, irrigation recommendation, missingness cause, or independent blind validation. This data source was used in earlier replays, though this target and settings were fixed before the calibration comparison. Public release should include derived per-window rows and origin link, not duplicate source measurements. Source hash 66863f27832be77e646944022e4085a1135799853430e428c4d27939593b48af. Program SHA-256 8c0433ff7551d0c2b674d23ba7d2003ebf3b1bdbd35dac1924581bc67f0c1da5 and stdout SHA-256 18e37f0a05a47f369507657f8b9163610193439ce7c0ae4cb62071a241deffb8. Reproduce with python3 replay.py or with exact source file argument.
+
+## Program
+
+Standalone [program](replay.py) and [raw output](result.json).
