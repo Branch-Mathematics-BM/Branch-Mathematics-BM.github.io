@@ -14,6 +14,7 @@ history=json.loads(pathlib.Path("data/history.json").read_text())
 e=lambda s:html.escape(str(s),quote=True)
 # Research question, observed/proved pattern, verification scope, implementation detail.
 C={
+"bm-2026-12-20":("Preserve exact receipts, alternative evidence, fixed-design limits and a NOAA Boulder masking replay.","Decision guarantees depend on which evidence is available and how reports fail.","Standalone mathematical and synthetic replays plus observed NOAA data with artificial withholding and exact summaries.","Proofs, JavaScript/Python replays, raw JSON and NOAA all-query CSV."),
 "bm-2026-10-23":("Collect the foundational and continuation material needed to distinguish proved claims from working assumptions.",None,"Read each original certificate or result for its verification status.","Canonical source, proof companions, example fixtures and Python solvers."),
 "bm-2026-11-13":("Preserve the Seed research release and the checks used to trace public claims to their sources.",None,"Release manifest distinguishes source replays from external review.","Original source extracts, examples, software, result summaries and manifest."),
 "bm-2026-11-13/comparison":("Compare BM with native methods on the same declared workloads.",None,"Use each comparison's stated inputs, baseline and scope.","Source-linked cases, comparison drivers and raw results."),

@@ -1,0 +1,19 @@
+# Minimum alert receipts when the continuation cap depends on the prefix
+
+Run 124 | 2026-12-19 23:30 UTC | Passport Mathematics / typed alert receiver | synthetic exact checks | V1 unchanged
+
+**Why.** The previous minimum receipt assumed the same allowed continuations for every prefix. Now a device state can cap its initial run differently. The receiver may be promised a legal continuation rather than asked to decide whether the continuation is legal. These are different contracts and can require different widths.
+
+**Model.** At a fixed threshold, one alarm is counted when a low run first reaches length \(k\). The prefix state is \((p,r,h)\): alarms already emitted, trailing low length clipped at \(k\), and the maximum allowed clipped initial low length of its continuation, \(0\le h\le k\). Precisely all continuations with clipped initial length \(L\le h\) are legal for this state. The receiver gets the continuation and a receipt, and must answer correctly on legal inputs only. It is not required to reject illegal inputs. The available state inventory can be any finite subset of realizable states with chosen caps.
+
+**Proof and construction.** Continuations beginning with zero are legal for every state, and the continuation consisting of that zero adds no alarms. Distinct \(p\) therefore require distinct receipt symbols. Work at fixed \(p\). For \(r<k\) set \(t=k-r\); the boundary alarm is \(\mathbf 1\{L\ge t\}\). For \(r=k\) it is always zero. Call a state active if \(r<k\) and \(t\le h\); otherwise call it dormant. Active states at the same threshold agree on all jointly legal continuations. Active states at distinct thresholds conflict because a continuation with the smaller initial length is legal for both and triggers one boundary alarm but not the other. This gives a clique containing one per distinct active threshold, forcing at least that many symbols. Dormant states all give zero boundary alarms. A dormant state with cap \(h\) conflicts with an active threshold precisely when \(t\le h\). Therefore it can use the symbol for the largest active threshold if that threshold is greater than \(h\). All other dormant states share a single additional symbol. If any such dormant state exists, it conflicts with every active threshold and this extra symbol is necessary. When there are no active thresholds, a nonempty dormant group uses just one symbol. Summing the group minima over distinct \(p\) gives the exact symbol count; rounding its base-two logarithm up gives the minimum fixed bit width for a nonempty inventory.
+
+**Counterexample to treating compatibility as equivalence.** With \(k=4\), take active states with \((r,h)=(2,2),(1,3)\) and the dormant state \((4,1)\) at the same accumulated count \(p=1\). The dormant state can share with either active state, but the active states conflict with one another. A legal-input-only decoder needs two symbols. A decoder that is also required to recognize legality needs three for these particular states, since all three continuation domains differ.
+
+**Verification.** Independently materialized legal continuations, obtained answer profiles by counting runs on actual concatenated prefixes and suffixes, and exhaustively colored the resulting conflict graphs. The closed form matched 12,571 fixtures and passed 94,082 explicit pair checks. In 10,502 fixtures it used fewer symbols than distinct response-and-legality profiles. Equal receipt codes for distinct domains are intentional only when legal inputs are guaranteed. The formula depends on nested initial-length caps containing zero; it is not a formula for arbitrary legal continuation sets or a new general graph coloring method.
+
+Replay: save as `replay.js` and run `node replay.js`. No downloads.
+
+## Standalone replay
+
+Standalone replay reproduced the stored output byte-for-byte. See [program](replay.js) and [raw result](result.json).
