@@ -1,0 +1,13 @@
+# Shared exact interval cover for mixed-width alert receivers
+2026-12-21 09:00 UTC.
+
+## Why
+Separate receivers can request different types of alert windows on one stream. This experiment asks whether composing two independently optimal cover certificates is itself optimal, and whether the linear-work calculation survives different window lengths.
+
+## Proof and interface
+Each receiver supplies intervals of possible affected edges on the same coordinate system and nonnegative edge weights shared by both. To bound the event that at least one receiver loses an alert, cover the union of its interval requirements. The run 186 pointwise argument then charges a loss to an observed 11 edge among the union-cover points, yielding the sum of their observed probabilities clipped at one. This is the best bound within this interval-cover family, not necessarily the exact alert loss. Independent local optimality is not a valid global optimality certificate.
+
+The exact minimum-weight cover allows arbitrary inclusive interval widths. At each left endpoint retain the smallest right endpoint; the other intervals contain it. Scan these endpoints from right to left and discard intervals containing one already retained (right endpoint at least the minimum to their right). The remaining intervals have strictly increasing left and right endpoints. A cover for them is exactly a cover for the original requirements, including duplicates. Run 188's recurrence and deque use only the monotonicity of both endpoints and hence still apply. Bucketing left endpoints into the finite edge array costs O(n+m) with n edges and m input intervals; pruning, optimization and reconstructing/checking the chosen positions are linear in the same parameters. The replay checks the witness against all original input intervals using prefix counts.
+
+## Comparison
+In a three-edge example with costs [2,3,2], receiver A asks for [0,1] and B for [1,2]. Each unique local optimum selects its respective outer edge, so merging the two costs 4 even after deduplication. Joint optimization selects edge 1 once for cost 3. With 16,000 seeded small instances, all separate and joint choices matched exhaustive subset optimization; in 4,283 cases the joint solution cost less than the deduplicated union of selected local optima. One large seeded check used 65,536 edges and 100,000 raw intervals: only 545 remained after joint containment pruning; joint cost 12,058 versus deduplicated local cost 12,460. The large costs use synthetic units and are not empirical probability estimates. No timing, novelty, or frozen V1 change is claimed.

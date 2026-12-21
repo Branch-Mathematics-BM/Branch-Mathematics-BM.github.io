@@ -1,0 +1,15 @@
+# One spare slot suffices for safe interval certificate refresh
+2026-12-21 10:30 UTC.
+
+## Why
+Run 192 chooses the best final certificate under switch costs. Choosing a feasible final set does not tell an operator whether individual changes can be ordered without ever dropping interval coverage. This run isolates the temporary capacity needed under unit-sized points.
+
+## Exact guarantee
+Let A and B both cover a fixed interval family on an ordered coordinate set. A move adds or removes one point; all intermediate sets must cover the same family. All points in A∩B may remain locked, and no point outside A∪B is needed. A path exists with peak size at most max(|A|,|B|)+1. This universal extra slot is sometimes necessary.
+
+Set the common points aside and ignore intervals they already hit. Pad the smaller remaining endpoint using points from the endpoint union until both have the same size k. Padding is safe and fits in the larger endpoint's size budget. Write their sorted positions as a_i and b_i; define c_i=min(a_i,b_i). The c_i are strictly increasing. For any cut coordinate x, the count of c_i≤x is the maximum of the two endpoint prefix counts. Every required interval has a strict prefix-count increase across it in both endpoints. Their maximum also increases, so C covers the interval family.
+
+To go from A to C, successively replace the coordinates from the right. The checkpoint with cut i keeps a_1,...,a_i and uses c_(i+1),...,c_k, interpreted as a set. If an interval misses the retained A prefix and the C suffix, it must contain an A witness a_j with j>i and a C witness c_l with l≤i. Then c_l≤c_(i+1)≤a_(i+1)≤a_j forces the interval to contain c_(i+1), a contradiction. The endpoints cover directly. Between adjacent checkpoints, add a single new point if needed, then remove a single old point if needed. The transient superset preserves coverage, and each checkpoint uses at most k points plus the locked common points. Apply the same argument to B and reverse that half of the path; finally remove padding not in B. Moves can re-add an endpoint point, so this is not an optimal change-count or once-only guarantee.
+
+## Sharp example and comparator
+Take k disjoint two-point intervals with A selecting the left point in each and B the right point in each. With capacity k the first addition is forbidden and the first removal breaks an interval. Thus one spare slot is necessary for these endpoints. The interval condition matters: for arbitrary two-point requirements {a_i,b_j} for all i,j, moving from all a to all b requires all b to be present before the first a is removed and has exact peak 2k. The exhaustive move-graph comparator verified the arbitrary-set witnesses for k≤5. Across 16,000 seeded interval instances the constructive replay preserved coverage and locks for all 47,811 individual moves. Breadth-first search found 817 instances where no path at the larger endpoint size exists even with unrestricted move order using endpoint points. This is a unit-cardinality result, not a weighted memory or timing guarantee; V1 is unchanged.

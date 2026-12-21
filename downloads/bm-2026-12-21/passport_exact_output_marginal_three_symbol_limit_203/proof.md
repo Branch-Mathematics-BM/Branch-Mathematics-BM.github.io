@@ -1,0 +1,13 @@
+# Exact output marginal eliminates the three-symbol joint gain
+2026-12-21 15:30 UTC.
+
+## Why
+Run 201 found an advantage from letting individual decoder marginals drift when approximating a joint law. A receiver might allow such internal drift but require every delivered law to retain the prescribed marginal exactly. This run distinguishes that contract from one that constrains each decoder law, and from one allowing the delivered law to drift.
+
+## Sharp result
+For 0<r<1 consider the four joint targets with P(X=1)=r and deterministic conditional Y chosen independently for X=0 and X=1. Up to three decoder symbols are allowed, possibly with X marginals different from r. However, the mixture actually emitted for each target must have X marginal exactly r. Its minimum worst-target TV error is min(r,1-r)/2. In particular at r=1/2 the minimum is 1/4, not the unrestricted achievable 1/6 of run 201.
+
+The at-most-three decoder laws form a triangle, segment or point within the joint-law simplex. Intersect their hull with the affine plane H with X marginal r. If the hull is not contained in H, the intersection is empty or has dimension at most one. Therefore its feasible outputs are contained in a segment, and run 200's two-symbol lower bound applies. If the decoder hull is contained in H, use its conditional-square coordinates (u,v): TV is (1-r)|u-u'|+r|v-v'|. For distance from a fixed corner this expression is affine on the square, so attaining error below min(r,1-r)/2 requires a decoder vertex in that corner's open cap. The caps for different corners are disjoint because the minimum distance between corners is min(r,1-r). Four caps cannot be served by three vertices. To attain the common lower bound, use the two-decoder construction that preserves the conditional answer on the heavier X group and randomizes on the lighter group while keeping X's marginal exactly r.
+
+## Exact replay and scope
+Enumerated 661,734 decoder triples (including degenerate ones) over simplex lattices through denominator six. Exact plane intersection classified 195,470 empty slices, 173,419 points, 288,236 segments, and 4,609 fully in-plane triples. For every point or segment, the independent rational L1 distance evaluator at coordinate breakpoints verified the lower bound. Fully in-plane triples are handled by the corner-cap proof. The continuous argument rather than the grid establishes optimality. This result is specific to the four conditional-corner targets and a per-context exact delivered marginal. It does not claim an optimum for approximate delivered marginals, repeated-query laws, timing, or frozen V1 changes.

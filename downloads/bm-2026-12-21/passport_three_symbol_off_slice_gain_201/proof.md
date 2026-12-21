@@ -1,0 +1,13 @@
+# Three-symbol joint Passport improves if decoders can leave the fixed-marginal plane
+2026-12-21 14:30 UTC.
+
+## Why
+Without error, run 199 showed that decoder laws outside the fixed-marginal plane do not help. Run 200 showed that with two symbols they do not improve the optimal error either. The next unknown boundary was whether that remains true with three symbols.
+
+## Equal-marginal constraint versus unrestricted decoders
+Use the four balanced binary joint targets with P(X=1)=1/2 and conditional Y corners (u,v) in {0,1}². If every decoder must also have P(X=1)=1/2, total variation equals half the L1 distance in conditional coordinates on the square. For any target corner, that L1 distance is affine as a function of a candidate in the square. Therefore if a triangle contains an approximant at distance strictly less than 1/2 from a given corner, at least one of its vertices lies in that corner's open distance cap. The four open caps are disjoint by the triangle inequality because corner-to-corner distance is at least one. Three decoder vertices cannot serve four caps. The constraint thus requires TV at least 1/4, achieved by the prior two-symbol construction.
+
+For unrestricted decoders, take three numerator vectors (0,0,0,6), (0,4,2,0), (4,0,2,0), divided by six in 00,01,10,11 order. For the first target (3,0,3,0)/6 use the third decoder; for (0,3,3,0)/6 use the second. For the targets (3,0,0,3)/6 and (0,3,0,3)/6 respectively, mix those same decoders half-and-half with the first. Every resulting joint law has TV 1/6 from its target, proving a strict improvement over the locked-marginal contract. This is an achievable unrestricted bound; unrestricted continuous optimality is not established.
+
+## Exact grid replay
+For each target supported on two cells at masses 1/2, minimizing total variation is equivalent to maximizing the sum of those two output cells clipped at 1/2 each. Project the triangle onto the two cells; for this objective a maximizing point exists on the projected boundary. Indeed, wherever loss is positive, at least one coordinate is below 1/2, so moving that coordinate upward improves an interior point; the unique fully saturated point (1/2,1/2) lies on the boundary of all possible simplex projections. A degenerate projection is a point or segment covered by projected edges. The independent verifier evaluates the three segments at endpoints and coordinate breakpoints in exact integer arithmetic. It examined 4,812,621 (including repeated-vertex) lattice triangles through denominator ten. Denominator six attained 1/6, grid minima need not decrease on nonnested grids, and none of this grid work is a lower bound for arbitrary real unrestricted decoders. No timing, security, or frozen V1 change.

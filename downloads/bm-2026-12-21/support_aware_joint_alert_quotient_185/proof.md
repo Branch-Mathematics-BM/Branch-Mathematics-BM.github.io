@@ -1,0 +1,15 @@
+# Support-aware joint alert quotient
+2026-12-21 06:30 UTC.
+
+## Why
+The previous compact joint engine allows all continuations when deciding whether to merge states. Real table contracts may contain zeros that rule out some continuations. This test isolates the extra savings from those known impossibilities without confusing rarity with impossibility.
+
+## Proof
+At layer i, for a prefix ending low, let lambda_i be the number of consecutive upcoming adjacent tables with positive mass in cell 11, stopping at the first zero or the end. This is the maximum number of further consecutive lows possible before any high on a positive-support path. For states with the same attained threshold count j and positive trailing run r, merge all r whose distance t_(j+1)-r is strictly greater than lambda_i. Retain exact distances otherwise. Treat a trailing high and the two saturated last bits as before.
+
+If both runs are beyond reach, no legal common suffix can promote either before the first high, and the high synchronizes them. If the larger r is in reach, the all-low suffix of length t_(j+1)-r is support-legal and distinguishes that r from every smaller run in the same class j. A different current output is already distinguished. Thus these are the minimum classes among reachable prefixes for the query of current and support-legal continuation outputs. In a consistent table chain, a positive path prefix can be continued through positive edges: a positive incoming mass implies positive outgoing mass at any interior bit node. No statement is made that separately feasible continuation witnesses can coexist within one law.
+
+For the joint engine, every permitted one-bit transition is well-defined on each merged class: a high resets the run, and a permitted low reduces both the distance and lambda by one. Classes share last bit, so adjacent-pair labels are preserved. Consequently real flow projects and lifts by bit-labeled path decomposition as in run 184, preserving exact prescribed cell masses and the terminal threshold histogram. Only support affects the state merge; the full shared cell capacities still constrain all flows.
+
+## Replay and comparison
+Replayed the same 29,952 exhaustive contracts as run 184 against three engine variants and an independent complete-word multiset enumerator. All returned exactly the same 34,120 joint histograms counted within contracts. Compared with the reachability-pruned horizon-only engine, the support-aware variant eliminated an additional 2,096 layer occupancy-vector sightings and 7,493 layer state-label sightings across these contracts. In a constructed eleven-slot test with a forced high at slot six, layer five dropped from five occupancy vectors to three, and from seven state labels to four, retaining all three terminal joint histograms. A positive-support control gave no extra reduction, as expected. In each result row A is the unrestricted-state engine, B is horizon-only, C is support-aware, each entry [occupancy-vector count, distinct label count]. These are state counts, not timing, field data, novelty, or a frozen V1 change.

@@ -1,0 +1,14 @@
+# One local Passport can conceal exponentially many distinct joint laws
+2026-12-21 16:30 UTC.
+
+## Why
+The two-query studies showed that joint reproduction may take more symbols than alternative local answers. This run asks how large that gap can be in a scalable, independently specified probability contract, and how tolerating joint error changes the lower bound.
+
+## Sharp disjoint-support tradeoff
+Let K target laws have pairwise disjoint supports. A Passport chooses one of at most L decoder symbols per context, possibly randomly, and each decoder specifies a law on the common finite outcome set. If worst-target TV is at most delta<1, each target support must get output mass at least 1-delta. Some decoder law must individually give that support at least 1-delta, because its mixture cannot exceed the highest component mass. One decoder can do so for at most floor(1/(1-delta)) disjoint supports. Thus some decoder must account for at least ceil(K/L) supports, giving delta≥1-1/ceil(K/L). This is attainable: partition the K targets into L groups as evenly as possible, use one uniform mixture of targets per group, and send that group's symbol deterministically. Disjointness makes its TV from each assigned target exactly one minus that target's mixture weight. In particular anytime L<K, worst-target joint TV must be at least 1/2, even if L is only one short.
+
+## Explicit local-versus-joint family
+Divide binary readings into m independent nonempty blocks of lengths at least two. The context chooses an even/odd label for each block. Within a block sample uniformly among words with its specified parity, independently across blocks. There are K=2^m disjoint joint laws. Any fixed subset of readings containing no complete block has the same uniform joint projection under every context: after setting the selected bits in a block and satisfying parity there remain exactly 2^(b-j-1) completions for b block positions and j<b selected positions. The block product gives the uniform projection. Hence one decoder symbol reproduces every allowed local query exactly, yet exact reproduction of the complete reading law requires 2^m symbols. For eight blocks, 255 symbols still incur worst-target TV at least 1/2; 256 suffice. The block labels are synthetic probability constraints, not a security design.
+
+## Replay and scope
+Enumerated raw words for five equal- and mixed-width block layouts and verified 231,172 projection cells from 664,064 word/query visits, including equality of support sizes and failure of the local contract as soon as a full block is visible. A separate exhaustive count distribution check matched the optimal maximum group size on 45 small K,L pairs. The disjoint-support proof, not a lattice approximation, establishes the continuous probability claim. No runtime, field, or frozen V1 change.

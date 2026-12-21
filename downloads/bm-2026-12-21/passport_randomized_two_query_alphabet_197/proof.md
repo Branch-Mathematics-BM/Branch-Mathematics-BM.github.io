@@ -1,0 +1,16 @@
+# Exact randomized Passport alphabet for two binary queries
+2026-12-21 12:30 UTC.
+
+## Why
+Passport needs an independent mathematical core that specifies exactly what a receiver can recover. This experiment separates deterministic compression from a randomized one-symbol receipt for two alternative probabilistic queries. It tests a boundary case where rank and area alone do not predict the size of the message alphabet.
+
+## Contract and theorem
+Each source context has target probabilities P=(p,q) for a yes outcome to two named alternative queries. The encoder knows the context and sends one random symbol before the receiver selects which single query to issue. Each symbol has a fixed pair of decoder yes probabilities in [0,1]^2. Only the marginal answer law for either selected query must be exact; no shared random seed, repeated-query joint law, secrecy, or authentication is assumed.
+
+The exact minimum alphabet is the least number of decoder points in the unit square whose convex hull contains every target P. Necessity is the law of total probability; sufficiency samples a convex decomposition as the symbol law and uses the corresponding decoder probability. One point works exactly for constant targets. Two points work exactly for collinear nonconstant targets, using extreme target points. Three points can work for noncollinear targets in an admissible triangle. Four always suffice: sample among square corners with weights (1-p)(1-q), p(1-q), (1-p)q, pq. A deterministic encoder, even with randomized decoding, needs one symbol per distinct target vector under this contract.
+
+## Small area can still require four
+For 0<e<1/2, use targets (0,e), (e,0), (1,1-e), and (1-e,1). Their convex hull has area 2e(1-e), which tends to zero. Nonetheless no triangle within the square can contain all four. A point in the relative interior of a square side, when expressed as a convex combination of decoder points in the square, can use only decoder points on that side (use the corresponding coordinate equality). Thus every side needs at least one incident decoder point. If a side has a square corner among the selected points, it needs at least two incidences to contain its own interior target. With at most three decoder points, c of which are square corners, there can be at most 3+c side incidences. The c distinct corners touch at least c distinct sides. Required incidences are therefore at least 4+c, impossible. The four-corner construction attains the bound. This is an exact boundary effect, not an approximation claim about noisy target probabilities.
+
+## Reproducible check and scope
+Exact integer determinant replay checked 588,000 nondegenerate lattice triangles at denominators 3 through 10: none covers the four-target family; a noncollinear three-symbol control does have containing triangles. Verified corner-mixture weights and marginal recovery at all 492 tested grid points. The proof covers unrestricted real decoder points, not merely the checked lattice. Marginal matching does not preserve repeated or simultaneous query correlations: both queries can have probability one-half under perfectly agreeing or perfectly disagreeing joint outputs. This is a probabilistic modeling contract only, with no security or frozen V1 change.
