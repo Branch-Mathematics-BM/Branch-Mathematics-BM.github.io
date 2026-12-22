@@ -1,0 +1,24 @@
+# Sharp minimum smoothness budget for adjacent shell means
+
+## Why this was run
+Run 239 used a declared Lipschitz ceiling for local density compatibility. Invert that receiver: given two shell averages, how much radial variation is minimally required? This tests whether an assigned regularity prior can actually accommodate the measurements, rather than selecting the prior to force a preferred interpretation.
+
+## Exact clipped-ramp theorem
+Use adjacent shells [a,x] and [x,b], 0≤a<x<b≤1, with normalized weight t² dt on each shell, and D in [0,H] with Lipschitz rate at most L. Let the exact left mean be m in [0,H]. For L>0 define the upward clipped ramp
+R_d(t)=min(H,max(0,d+L(t−x))).
+Choose its virtual intercept d so the left mean is m: for m=0 take d=0, for m=H take d=H+L(x−a), and for 0<m<H solve the monotone left average equation on [0,H+L(x−a)]. The average is continuous and strictly increasing wherever its value is strictly between 0 and H, which gives a unique intermediate intercept. When L=0 the only right mean is m.
+
+The largest feasible right mean U_L(m) is the right mean of this clipped ramp. To see this, any admissible D with point value z=D(x) has left mean at least that of R_z by the lower Lipschitz cone and nonnegativity. If the selected d is below H, the increasing mean relation therefore gives z≤d (also for m=0, since any positive z gives positive left mean). If d≥H then z≤d immediately. The upper Lipschitz cone and cap now give D(t)≤R_d(t) for t≥x; the ramp itself attains the resulting bound and has the correct left mean. The smallest right mean is H−U_L(H−m), by complementing D. All intermediate means are achieved by convex mixtures of the maximizing and minimizing functions, which preserve the left mean, cap and Lipschitz rate. Thus the exact right-mean interval is [H−U_L(H−m),U_L(m)]. This avoids repeatedly solving both point-value inverse problems from run 239. Interval-valued left means can also be bounded by monotonicity in m.
+
+## Minimum rate and ordinary mean-separation baseline
+Let μ_A and μ_B denote the weighted mean radii in the two shells; for interval [l,r], μ=3(r+l)(r²+l²)/(4(r²+rl+l²)). If the right mean n exceeds m, integrating D(t_B)−D(t_A)≤L(t_B−t_A) under the product of normalized weights proves the necessary rate
+L0=(n−m)/(μ_B−μ_A).
+In the absence of density bounds, the affine D(t)=m+L0(t−μ_A) attains L0. With bounds [0,H], this is still exact if the affine profile fits the cap at both endpoints. Conversely equality in the integrated inequality requires equality for every cross-shell pair in the interiors, by continuity and strictly positive weights there. This forces the same affine profile on both shells. Hence if that affine profile violates either bound there is no admissible function with rate L0.
+
+The exact capped minimum is the least L≥L0 such that U_L(m)≥n. The feasible function classes grow monotonically with L, and a bounded sequence of Lipschitz functions with rates tending to a finite infimum has a uniformly convergent subsequence on the compact radial interval, retaining the two means and cap. Thus a finite minimum is attained and is strictly above L0 when the affine profile is infeasible. For m>0 and n≤H a sufficiently large L permits virtual intercept d≥H, making U_L(m)=H. When m=0 and n<H, the right ramp mean tends to H as L grows. The pair m=0,n=H is impossible at any finite rate: by continuity left zero mean forces D(x)=0, and right full-cap mean forces D(x)=H. The decreasing case follows by complement, and equal means need rate zero. No free choice of rate establishes physical density; the test is conditional on the explicitly given averages and cap.
+
+## Implementation and verification
+Clipped affine integrals are evaluated by elementary piecewise integration, with bisection for the virtual intercept and minimum rate. The proof is exact; the replay uses ordinary floating-point arithmetic and tolerances, not directed-rounding certification. It compares this direct right-mean receiver to run 239's independent inversion of both shared-point intervals. Across 3,402 fixed-left cases and 71,442 candidate right-mean checks both methods agree; 6,804 ramp witnesses meet the prescribed left mean. Of 1,485 increasing exact-mean pairs, 526 attain the affine bound, 932 need strictly higher rate when capped, and 27 require infinite rate (the full zero-to-cap jump). The largest finite ratio in these synthetic grids is 20.2235. For shells [.3,.5] and [.5,.7], means 0 and .9 with H=1, the ordinary affine lower bound is about 4.623 while the actual minimum is about 18.477. The comparison establishes where the simpler bound is insufficient, not a speed or novelty claim. This is a local bounded-Lipschitz mathematical receiver; global static equations and real observational feasibility are not established. V1 unchanged.
+
+## Reproducibility
+See the standalone replay program and raw result in this directory.

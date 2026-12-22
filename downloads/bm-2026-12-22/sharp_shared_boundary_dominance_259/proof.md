@@ -1,0 +1,23 @@
+# Sharp universal dominance test for shared-cost boundary states
+
+## Why this was run
+Run 258 retained boundary-token masks while settling costs that cannot recur outside a subtree. Its subset-and-price pruning rule is safe but may keep more alternatives than necessary. Derive the exact pointwise comparison of two compressed states over every possible outside token context, and test the stronger pruning rule in the same execution receiver.
+
+## Exact universal comparison
+Represent a compressed state by (S,p,h), with required unsettled boundary-token set S, settled price p and entering history demand h. Token prices c_t are nonnegative and independent. For any outside requirement set U, adding this subtree yields additional combined cost p+c(S union U), where c sums distinct token prices. Consider candidate replacement (R,s,g). It has no greater combined cost for every possible outside set U, and no greater raw history demand, if and only if
+g≤h and s+c(R minus S)≤p.
+
+Proof: the difference of combined costs is
+s−p+c((R minus S) minus U)−c((S minus R) minus U).
+The shared intersection and outside-only tokens cancel. This is maximized over arbitrary U by excluding all tokens in R minus S and including all tokens in S minus R. Because prices are nonnegative, the maximum is exactly s−p+c(R minus S), and the displayed outside set attains it. Thus the condition is both necessary and sufficient for uniformly no-greater combined cost; adding g≤h gives the exact raw-state comparison. If the possible outside sets are further restricted, the worst-case difference may be smaller, and this rule remains sound but need not be necessary in that particular larger configuration. Nor is g≤h necessary when an ancestor ceiling makes different demands equivalent; the statement compares raw demands.
+
+This strictly generalizes the previous conservative rule R⊆S and s≤p. Extra tokens are harmless when the saving in already-settled price covers their entire worst-case new cost. For example, replacement with settled price 1 and one additional token of price 2 dominates a state with settled price 4 at equal demand regardless of the outside set, even if the masks are not nested. By contrast comparing only s+c(R) to p+c(S) is unsafe: with settled prices zero, masks consisting of different tokens X (price 1) and Y (price 2), X looks cheaper locally; if the outside already requires Y, using X costs 3 combined versus 2 for Y. This is the shared-cost failure in more general form.
+
+## Exact receiver pruning
+At every child merge or finalized boundary state, discard a state when a different retained state universally dominates it by the theorem (retain a deterministic representative from equivalent states). The discarded configuration can always be replaced while holding the actual outside choices fixed. This cannot increase total token price and cannot worsen the parent/ancestor demand because sums and ceil(·/q) are monotone. Thus the same root budget optimum is preserved. Settling a token at its last possible use remains exact, as in run 258. This stronger dominance tests price exposure to all outside contexts instead of requiring mask inclusion. It only replaces states within the declared scalar budget/no-greater-demand contract. A future constraint on specific allowed tokens, token quotas, or precisely chosen upgrade identity needs a new contract or filtering before compression.
+
+## Verification
+The first replay part exhaustively enumerates every outside token subset for 10,000 synthetic state pairs (including zero prices): 371,940 combined-cost comparisons all match the analytic maximum-difference formula and iff dominance condition. The stronger rule detects 1,181 dominated pairs beyond the prior subset-and-price test. Scalar total-price comparison would falsely dominate 768 pairs on that ensemble. The second part integrates the theorem into run 258's boundary receiver for 300 synthetic route tries, and checks 4,948 total-budget queries against exhaustive global token purchases and the prior conservative receiver. Every optimum agrees. In 57 cases the stronger receiver retained fewer total subtree output states; total intermediate state pairs fell from 40,582 to 39,200, while peak frontier size remained 34 in both. These are synthetic operation counts, not elapsed times or universal compression guarantees. The exact formula is elementary set-cost cancellation and ordinary dominance optimization; no BM-specific novelty, physical claim or actual product-cost inference. Frozen V1 unchanged.
+
+## Reproducibility
+See the standalone replay program and raw result in this directory.

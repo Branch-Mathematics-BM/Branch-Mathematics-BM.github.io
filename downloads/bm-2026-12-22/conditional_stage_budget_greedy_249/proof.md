@@ -1,0 +1,29 @@
+# Exact single-stage replacement for general categorical persistence
+
+## Why this was run
+Runs 245–248 optimized common-budget general categories and heterogeneous-budget binary laws. For general categories with different stage constraints, start with a reusable exact conditional optimization: all other independently executing stage laws are fixed, and one stage may change within its own marginal error allowance. Test whether chasing the largest probability weight alone is sufficient once the joint target's caps are accounted for.
+
+## Receiver and exact transport rule
+Let pi be the categorical probability vector of the shared diagonal target. With all but one stage fixed, define w_i as the product of the other stages' marginal probabilities at category i. Let p be the remaining stage's probability law, b its prescribed baseline marginal, and require TV(p,b)≤delta. The overlap with the target is
+F(p)=sum_i min(pi_i,w_i p_i).
+These weights are fixed during the update; no assertion is made that the jointly optimized stage laws are fixed in advance.
+
+For w_i>0 put c_i=min(1,pi_i/w_i); for w_i=0 put c_i=0 (the term is identically zero). Relative to the baseline, create two lists of possible mass adjustments:
+- donor segments: amount max(b_i−c_i,0) at loss slope zero, then amount min(b_i,c_i) at loss slope w_i;
+- recipient segments: amount max(c_i−b_i,0) at gain slope w_i (ignore zero slopes).
+No recipient segment above c_i is useful because the objective is flat there. Sort donors in nondecreasing loss slope and recipients in nonincreasing gain slope. Transfer as much mass as possible between the current cheapest donor and best recipient, up to their available capacities and the TV allowance, continuing only when the gain slope strictly exceeds the loss slope. Start the final law at b and apply these transfers.
+
+This attains the global maximum of F over the one-stage marginal ball. Proof: any feasible p differs from b by equal total removed and added mass t=TV(p,b)≤delta. For a given amount t, the cheapest possible donor loss across the segment lists is the integral of the sorted increasing marginal loss curve; the greatest possible recipient gain is the integral of the sorted decreasing marginal gain curve. If some mass is placed in the flat region beyond a cap, assigning zero gain to that excess only strengthens the upper bound. Therefore the net improvement of any feasible p is bounded by the integral of the difference of these curves, stopping at t or the end of the positive-benefit segments. That difference is nonincreasing, so maximizing over t≤delta takes precisely the positive-benefit transfers available before the budget is reached. This is the standard fractional resource allocation argument, with donor losses and recipient gains compared for the same mass.
+
+It remains to check that the independently ordered lists do not create a fictitious adjustment of a coordinate both ways. A coordinate above cap has no beneficial receiver segment; a coordinate at/below cap that occurs in both lists has the same loss and gain slope w_i. If it is first used as donor, every later donor slope is at least w_i, so later receiving at slope w_i cannot be strictly beneficial. If first a recipient, every later recipient slope is at most w_i, so later donating at slope w_i cannot be strictly beneficial. Same-coordinate transfer cannot have strictly positive gain. Thus each changed coordinate moves only in one direction, with appropriate segment order (zero-loss surplus precedes active loss), and all transfers are feasible and have total TV equal to the transported mass. Probability normalization is preserved, and the cap/zero-slope bookkeeping exactly evaluates the objective increment. This constructs an attaining witness. Zero-gain transfers are optional and not needed for an optimum.
+
+The receiver uses two sorted segment lists and a linear merge. This is an exact one-stage optimization for arbitrary fixed nonnegative product weights and baseline law, not proof that cycling such updates solves the general multistage heterogeneous problem globally. A subsequent research question is whether coordinatewise optima can be strictly suboptimal under the whole joint contract.
+
+## Comparison and adversarial control
+Ordinary linear-weight transfer that ignores the target caps may move mass into categories already saturated. For pi=(.1,.6,.3), fixed weights (.7,.2,.1), baseline (.6,.1,.3) and delta=.2, category 1 already saturates its target. The exact update moves .2 from that category to category 2, yielding p=(.4,.3,.3), overlap .19. The naïve largest-weight transfer instead gives overlap .13 (even below the original .15). In a second fixture pi=(.2,.4,.4), w=(.8,.1,.1), b=(.5,.25,.25), delta=.4, only .25 needs transferring: greater transfer has no positive benefit. Thus the allowance need not be exhausted.
+
+## Verification
+The deterministic replay checks 21,537 synthetic contracts and 586,065 feasible grid or randomized marginal alternatives. All agree with the analytic optimum bound. In 2,660 contracts with exactly attainable rational-grid caps and budgets, exhaustive grid optima equal the greedy value. All constructed witnesses preserve mass, TV and the calculated gain. The naïve cap-blind transfer is strictly worse in 8,447 contracts; largest observed overlap shortfall .5. Tests include weights from a single fixed law and products of two fixed laws. These counts are synthetic, not empirical law estimates. Floating-point comparisons use tolerances; the proof supplies the exact mathematical result. Ordinary piecewise-linear resource allocation is the external baseline; no BM-specific novelty, timed speed or physical inference claim. V1 unchanged.
+
+## Reproducibility
+See the standalone replay program and raw result in this directory.
