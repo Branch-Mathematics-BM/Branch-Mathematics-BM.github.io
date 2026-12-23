@@ -1,0 +1,45 @@
+# Exact two-atom posterior theorem for arbitrary mixed Bernoulli evidence
+Date: 2026-12-23 14:30 UTC. Priorities: stochastic engine, Passport Mathematics, mathematical foundations and adversarial verification.
+
+## Why
+Runs 281–284 analyzed conditional next-success probabilities under uncertain persistent Bernoulli bias with known first two prior moments. Run 284 proved a unique two-atom upper optimizer after any finite number of successes but only one failure. Does adding multiple failures fundamentally require larger support, or is there an exact reduction for arbitrary mixed evidence? The original direct polynomial degree argument alone is insufficient. Use a transformed polynomial whose coefficient sign structure is controlled even as the evidence counts grow.
+
+## Contract
+One latent X in [0,1]; conditional on X, Bernoulli trials are independent with that same bias (not merely an arbitrary finite exchangeable law). Prior has exactly mu=E[X], nu=E[X²], with 0<mu<1 and mu²<nu<mu. Given k successes and l failures, integers k,l>=1, predict the next success
+r=E[X^(k+1)(1-X)^l]/E[X^k(1-X)^l].
+Order is irrelevant within this declared model. Let a=(mu-nu)/(1-mu), b=nu/mu, a<b. Set M=max(k,l); the likelihood is uniformly bounded below by (mu-nu)^M>0, since X^k(1-X)^l >= [X(1-X)]^M and Jensen applies. Both extrema exist over the compact moment class; they lie strictly in (0,1) because the conditioned support excludes 0 and 1. If nu=mu² then bias is fixed at mu and answer is mu when likelihood is positive; nu=mu makes mixed evidence impossible.
+
+## Upper endpoint contact exclusion
+Let r_star be the maximum, f(x)=x^k(1-x)^l(x-r_star). Convex moment duality gives a quadratic Q>=f on [0,1] with E[Q]=0 for every compatible law. As in run 283, support the convex hull of (x,x²,f(x)) at its top point (mu,nu,0): separating points just above gives a supporting normal with nonnegative third component; it must be strictly positive since (mu,nu) is interior to its moment region. Divide by that component. Every maximizing law is supported on the contacts of H=Q-f.
+
+For k>=2 neither endpoint can be a contact (generalizing run 284). If Q(0)=0, write Q=q1*x+q2*x². As f(x)/x tends to zero at x=0, majorization forces q1>=0. Zero expectation gives q2=-q1*mu/nu, so Q(1)=q1*(1-mu/nu)<=0; majorization at 1 implies equality and q1=q2=0, impossible since f>0 on (r_star,1). If Q(1)=0, factor Q=(1-x)*(c*x+d). Its zero expectation forces d=-c*a. Q(0)>=0 implies c<=0, so Q<=0 on (a,1), again contradicted by f>0 sufficiently near 1. Hence both endpoint values of Q are strictly positive. This proof works for every finite l>=1.
+
+## Exact transformed sign bound
+Map the interval (0,1) to t>0 by x=t/(1+t), and put N=k+l+1. Express Q as
+Q(t/(1+t)) = (c0+c1*t+c2*t²)/(1+t)^2,
+where c0=Q(0)>0 and c2=Q(1)>0. Then
+P(t)=(1+t)^N H(t/(1+t))
+=(c0+c1*t+c2*t²)*(1+t)^(N-2)+r_star*t^k-(1-r_star)*t^(k+1).
+All interior contacts correspond to positive roots of this polynomial, with their original multiplicities.
+
+Write B_j for the coefficients of the first term. For j=0,...,N, the sign of B_j is the sign of
+c0*(N-j)*(N-j-1)+c1*j*(N-j)+c2*j*(j-1),
+because B_j divided by the positive binomial coefficient C(N,j) equals this expression divided by N*(N-1). The expression is a quadratic in j with strictly positive endpoint values. Its negative coefficients, if any, form one contiguous block after omitting zeros. Its coefficient sign sequence therefore has at most two changes.
+
+Only two adjacent coefficients are changed in P: add a positive number at index k, then subtract a positive number at k+1. They cannot create more than two negative blocks in total. To see this, adding at k can split an existing negative block into two only if there are negative entries on both sides of k in that block. In that case k+1 must be negative (the original quadratic negative set is contiguous in the integer indices), so subtracting there cannot introduce a separate block. If adding at k does not split the original block, at most one negative block remains; subtracting at just one index can introduce at most one additional block. Omitting zero coefficients cannot increase this bound. The leading and constant coefficients remain positive (since k>=2,l>=1), so P has at most four sign changes. By Descartes' rule, at most four positive roots counted with multiplicity are possible.
+
+H is nonnegative over [0,1], hence every interior contact is an even-multiplicity zero. Both endpoints excluded and at most four positive roots imply at most two distinct contacts in the interval. A one-point prior contradicts strict moment variance. Thus every maximizing law must put mass on the same two interior contact points, and their weights are determined by the mean. The upper optimizing prior is unique for ALL integers k>=2,l>=1. No bound on the total polynomial degree or numerical evidence is needed. This extends the one-failure theorem exactly to arbitrary mixed evidence.
+
+If k=1, conditioning first on one success gives mean b, and later weighting by (1-X)^l cannot increase that mean by monotone covariance. The bound b is attained by the principal law on {0,b}; equality requires the success-tilted law to be constant (strictly monotone weighting on (0,1]), so that law is also unique under strict moments. For k>=2 the upper value is strictly larger than b: the principal law attains b but cannot be the interior-only unique optimizer.
+
+## Lower bound and finite exact receiver
+Reflect X to 1-X; swap success/failure counts and transform moments to mu'=1-mu, nu'=1-2mu+nu. The lower bound is 1 minus the upper result for that reflected problem. For l=1 it is exactly a and the unique principal optimizer uses {a,1}. For l>=2, any k>=1, the lower optimizing law is unique with two interior atoms and its value is strictly smaller than a. Both mixed-evidence extrema are consequently two-atomic (interior or principal as specified). Every intermediate r is attainable by a mixture of the two optimizing prior laws, because the fixed moments are preserved and the ratio is continuous under mixing with positive likelihood.
+
+Parameterize all compatible two-atom laws by S=t+u in [b,1+a], product P=mu*S-nu, roots of x²-S*x+P=0, and w=(u-mu)/(u-t) at t. Moments M0=1, M1=mu, M_(j+2)=S*M_(j+1)-P*M_j. Build denominator polynomial D=sum_{j=0}^l (-1)^j C(l,j)*M_(k+j), numerator Np=sum_{j=0}^l (-1)^j C(l,j)*M_(k+j+1). The exact optimum is the greatest rational function value Np/D over the closed S interval, whose interior critical roots solve Np' D-Np D'=0. This polynomial is nonzero because endpoint values a and b differ. D is everywhere positive. For rational moments one can isolate roots and compare algebraic values exactly. Unique global optimizing law does not rule out other stationary points, and no constant computation time for growing counts is claimed.
+
+Independent certificate: construct Q tangent to f at the proposed two interior roots, check both contact equations, both derivatives, E[Q]=0 and both endpoint values positive. The transformed sign argument then shows no other positive roots can occur after the two double contacts, so Q-f is nonnegative throughout. The matching witness attains the upper bound. Exact algebraic tests certify a candidate; floating mesh tests are not a substitute.
+
+## Verification
+Enumerate all 12,870 rational nine-node grid laws with eight mass units, yielding 2,091 strict interior moment pairs. For k=2..4,l=1..4 test 154,248 direct upper and 154,248 lower law comparisons, 25,092 upper witnesses and transformed coefficient checks, and 828,036 certificate grid checks. All passed. The numerical solver locates a candidate with a mixed uniform/logarithmic mesh in delta=1-u then bisects the local objective derivative. A preliminary single-bracket derivative bisection over the entire interval failed in the mixed l=2 case because it can converge toward a nonoptimal endpoint; this is why both candidate location and independent dual certification matter. Final maximum relative contact residual 1.06e-8, moment residual 1.05e-8, and grid violation 1.12e-16. Both endpoint values strictly positive in every checked witness; base coefficient sign changes at most two and modified at most four. The analytic theorem and prescribed algebraic solver apply to arbitrary finite k,l; the replay checks only the stated small counts and does not claim exact root isolation, absence of all other stationary points or high-horizon floating stability.
+
+Example mu=.5,nu=.3, after k=l=2 posterior range [.39430536,.60569464]; after k=l=4 [.37496124,.62503876]. The principal [.4,.6] band is no longer correct after both outcomes occur at least twice; the possibility of concentrating prior probability in small latent subregions can widen the range even as balanced evidence grows. These are conditional model bounds, not observed outcomes or confidence intervals from a field experiment. Convex moment duality, binomial coefficient algebra and Descartes' rule are ordinary mathematical tools; no broad claim of originality, empirical inference, or speedup. Frozen V1 unchanged.

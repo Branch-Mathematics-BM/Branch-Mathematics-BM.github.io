@@ -1,0 +1,38 @@
+# Complete-bipartite erasure receipts, product-ball packing and mandatory holes
+Date: 2026-12-23 21:00 UTC. Priorities: Passport Mathematics, mathematical discovery, adversarial verification and standard error-coding comparison.
+
+## Why
+Run 309 showed a K4-free wheel can force more receipt bits than a triangle, so the presence or absence of a clique alone is not sufficient to evaluate a whole graph. Dense bipartite graphs are especially important: they have chromatic number two and no triangle, yet can permit many erased pairs. Derive a different general packing bound and test a family whose exact all-encoder width can be obtained at non-power-of-two original word lengths.
+
+## Contract
+Split an arbitrary n=a+b binary original word into two parts of lengths a,b>=2. Allowed masks are empty, any singleton, and every pair containing precisely one coordinate from each part (complete bipartite K_{a,b}). One unknown visible bit flip is allowed. The reliable deterministic receipt has fixed bit width, sender does not know mask or error, and every legal received word must recover its original exactly. No random fault model, cryptographic or approximation claim. A class C of words sharing a receipt may contain no confusable distinct pair.
+
+For differences with Hamming weights x in part A and y in part B, a pair is confusable iff x+y<=3, or x+y=4 and x,y are both positive. This follows directly by choosing an erasure mask deleting one differing coordinate from each available part, or a singleton where appropriate. For x+y>=5 no mask leaves <=2 visible differences. For x+y=4 entirely in one part at most one differing coordinate is erasable, so that case is not confusable. This characterization is exact for arbitrary encoders.
+
+## Ordinary product-ball bound
+Around each original word c in a receipt class, consider the product of the two radius-one Hamming balls in the two parts. Its volume is V=(a+1)(b+1). If two such product balls intersect, their centers differ by at most two in each part. These differences are confusable by the criterion, contradicting the class property. Thus product balls of a single class are disjoint, and |C|V<=2^(a+b). This already yields an encoder-independent lower bound ceil(log2 V) receipt bits. However if V is a power of two, the ordinary argument would permit an exactly perfect partition, which is impossible here.
+
+## Mandatory uncovered points and sharper bound
+For each class word c define an A-hole as a tentative word y differing from c in exactly two A coordinates and zero B coordinates. Such a y is not in c's product ball. Nor can it be in the product ball of another class word d: if it were, d differs from c in at most three A and at most one B coordinates. For distinct centers this is always confusable (total at most three, or exactly four crossing the partition). Thus every A-hole is genuinely uncovered by the union of that class's product balls. Define B-holes symmetrically and the same proof holds.
+
+Several class centers can contribute the same A-hole. They must share its B part, and their A parts differ from the hole by a two-coordinate subset. Distinct class centers sharing the B part need A-distance at least four. Therefore their two-coordinate subsets must be pairwise disjoint (intersecting subsets would produce distance 0 or 2). A hole can receive at most floor(a/2) such contributions. There are binomial(a,2) contributions per class word, so the number of distinct A-holes is at least |C|*binomial(a,2)/floor(a/2). The ratio is a-1 for even a, a for odd a. Symmetrically the B-hole contribution is at least |C|*(b-1 for even b, b for odd b).
+
+A-hole and B-hole sets are disjoint from each other: if a word were both an A-hole of center c and a B-hole of center d, then c,d would differ by exactly two coordinates in each part, which is confusable. The same center cannot generate both kinds at the same word. Both hole sets are also disjoint from all product balls as proved above. Counting the balls and both mandatory uncovered sets gives the stronger general bound
+|C| * [ (a+1)(b+1) + h(a) + h(b) ] <= 2^(a+b),
+where h(t)=t-1 for positive even t and h(t)=t for positive odd t (here t>=2).
+
+Consequently b_receipt >= ceil(log2[(a+1)(b+1)+h(a)+h(b)]), since the 2^b_receipt classes must together cover every original word. This is a floor-free lower inequality; taking floor of the maximum class size may sharpen some finite cases. This argument uses ordinary Hamming geometry but applies to arbitrary nonlinear receipt classes. The mandatory-hole coefficient is not claimed always tight.
+
+## Exact all-encoder family
+Let a=2^p-1, b=2^q-1, p,q>=2. Both lengths odd and product-ball volume is exactly 2^(p+q). The sharpened coefficient adds a+b>0, so p+q bits are impossible for any encoder. At least p+q+1 bits are necessary.
+
+There is a matching binary linear receipt of width p+q+1. Write each column as (one parity coordinate, p A-label bits, q B-label bits). For the A part use (1,u,0) once for every nonzero u in F_2^p. For the B part use (1,0,v) once for every nonzero v in F_2^q. All columns are nonzero distinct, and any sum of three columns has first component one, so no weight-one through weight-three difference has zero syndrome. Each declared cross pair sum is (0,u,v) with both labels nonzero and is represented by exactly that one cross pair. A within-part pair sum has one label component zero and cannot duplicate it. Hence every confusable weight-four difference also has nonzero syndrome. All legal visible-error/erasure cases decode uniquely. The standard nonzero-label Hamming syndrome blocks share one parity coordinate rather than using one parity per block.
+
+Thus the exact minimum over all deterministic fixed-width encoders is p+q+1 for this family. Example K_{3,3} requires five bits at n=6; K_{3,7} six at n=10; K_{7,7} seven at n=14; K_{15,15} nine at n=30. The ordinary two-part product volume alone misses the additional bit in every such case. The result does not assert this family exhausts all optimal bipartite graph codes.
+
+## Verification and limits
+For parts a,b=2..5, exhaust every nonzero word difference and compare the stated confusability formula with direct legal mask tests. For seven small pairs of part lengths, find exact maximum compatible receipt-class size by exhaustive compatibility-clique search, translating a class to contain zero and pruning only by candidate cardinality. On each maximum witness, explicitly enumerate all original-space points, check product-ball disjointness, both types of mandatory holes, their mutual disjointness and maximum multiplicities, and verify the coefficient bound.
+
+The small cases show where the bound is not tight, e.g. K_{4,4} permits classes of at most four in exact n=8 search, while the displayed lower bound alone would permit up to eight. Therefore the general hole bound must not be used as an equality without a matching construction. For seven pairs p,q satisfying the exact theorem, enumerate every confusable support of size up to four and verify the shared-parity construction's syndrome separation. At n<=10 enumerate actual original words, masks and visible error patterns to check no receipt/received-word collision.
+
+All 3,584 difference-mask comparisons, 1,264 product-ball/hole occupancy checks, 810,003 exact small-class search calls, 62,886 confusable support syndrome checks and 312,832 direct decoding checks passed. The theorem relies on the analytic product/holes count and explicit construction; finite enumeration corroborates and bounds its scope. This is exact coding mathematics with standard Hamming methods; no general novelty, speed, real-world fault rates, or security claim. Frozen V1 unchanged.

@@ -1,0 +1,38 @@
+# Exact two-atom optimization for three successes and one failure
+Date: 2026-12-23 07:30 UTC. Priorities: Passport Mathematics, stochastic execution engine and mathematical discovery.
+
+## Why
+Run 282 proved a distinct sharp two-interior-atom law for predicting a next success after two successes and one failure, with an exact radical formula. For the next horizon the dual polynomial has degree five instead of four; blindly reusing the earlier formula is invalid. This pass establishes that the new exact upper optimizer still has only two interior atoms and reduces finding its probability to a finite algebraic one-variable calculation.
+
+## Contract
+One persistent latent p in [0,1] with unspecified mixing distribution, exact mu=E[p], nu=E[p²], 0<mu<1 and mu²<nu<mu; conditionally iid Bernoulli trials given p. After three successes and one failure (any specified order), predict the next success:
+r=E[p^4(1-p)]/E[p^3(1-p)].
+The denominator is uniformly positive on the feasible moment class: p^3(1-p)>=(p(1-p))^3 and Jensen gives expectation >=(mu-nu)^3>0. Thus the maximum exists by compactness of probability measures on [0,1] and continuity of the integral functionals; the denominator cannot vanish in a limiting compatible law. The exact lower bound a=(mu-nu)/(1-mu) from run 282 is still attained by the prior {a,1}. Boundary moments obey the same degenerate cases from run 282; mixed evidence is impossible if nu=mu. No arbitrary finite exchangeability, prior estimation or change in latent bias during the trials.
+
+## Structure of the exact maximum
+Let r_star be the maximum. Run 282's two-success/one-failure upper witness yields r_(2,1)>b=nu/mu, and on that same prior r_(3,1)>=r_(2,1) by log-convexity after mixed conditioning. Thus r_star>b; also r_star<1 because the posterior is supported in (0,1), and the maximum is attained.
+
+Define f(x)=x³(1-x)(x-r_star). Every compatible law satisfies E[f]<=0, with equality at an optimizer. There exists a quadratic majorant Q(x)>=f(x) whose expectation is zero for all compatible laws: take the convex hull of the curve (x,x²,f(x)), a compact subset of three-dimensional space, in which (mu,nu,0) is the top point at those two moments. A supporting plane with positive third-coordinate normal exists. Specifically, separate points directly above this point from the compact convex hull, orient the unit normals toward those points and take a convergent subsequence down to the point. The limiting supporting normal has nonnegative third component. It cannot have zero third component because (mu,nu) is strictly interior to its feasible moment region mu²<=nu<=mu, 0<=mu<=1; otherwise its projection would be a nontrivial supporting line at an interior point. Dividing the resulting plane inequality by the positive component gives Q, and equality at the target fixes E[Q]=0. This is an ordinary convex moment duality argument.
+
+Every optimizer is supported on the zero set of Q-f since it is a nonnegative polynomial with expected value zero. The polynomial is monic of degree five, with coefficients of x^4 and x^3 respectively -(1+r_star) and r_star. An interior zero must have even multiplicity. Consequently three distinct interior support points are impossible (at least six roots counted with multiplicity). Two interior points t,u plus endpoint 1 are also impossible: the degree-five polynomial would be (x-t)^2*(x-u)^2*(x-1), negative away from its roots in (0,1). Two interior points t,u plus endpoint 0 would require Q-f=x*(x-t)^2*(x-u)^2. Writing S=t+u and T=t*u, comparing high coefficients yields 2S=1+r_star and S²+2T=r_star, so T=-(S-1)²/2<=0, contradiction with both interior roots positive. Finally, if both endpoints and one interior point t are used, the mixed posterior is supported only at t, so r_star=t. Contact implies Q(0)=Q(t)=Q(1)=0, hence the quadratic is zero everywhere, which cannot majorize f>0 on (t,1).
+
+These cases exclude any support of size at least three. One atom contradicts strict moment variance. Two support points with one endpoint produce either the lower principal prior {0,b} or upper {a,1}, hence posterior equal to b or a, contradicting r_star>b. Therefore every maximizing law is supported on exactly two interior atoms.
+
+## Finite algebraic solver
+Let V=nu-mu², a=(mu-nu)/(1-mu), b=nu/mu. All compatible two-atom laws with two interior atoms are parameterized by S=t+u in (b,1+a) and T=S*mu-nu, with roots of x²-S*x+T=0. Their weights are w=(u-mu)/(u-t) at t and 1-w at u. The endpoints S=b and S=1+a correspond to principal laws and must not be selected as the maximum here. Recurrence M_(j+2)=S*M_(j+1)-T*M_j yields
+M3=S*V+mu*nu,
+M4=S²*V+nu²,
+M5=V*(S³-mu*S²+2nu*S)+mu*nu².
+The objective r(S)=(M4-M5)/(M3-M4) is therefore the rational function N(S)/D(S), with
+N(S)=-V*S³+(1+mu)*V*S²-2nu*V*S+nu²*(1-mu),
+D(S)=-V*S²+V*S+nu*(mu-nu).
+The denominator is positive throughout the closed parameter interval because these laws all have positive mixed likelihood. The exact maximum equals the largest value at the real interior roots of the nonzero quartic N'D-ND' (and endpoints if implementing a general maximizer). With rational supplied moments one can use exact algebraic root isolation and compare objective values algebraically; no claim of a single stationary root in all cases. The structure proof justifies the reduction, rather than assuming two atoms because a numerical optimizer found them.
+
+For an additional certificate at a maximizing S, define d=1+r_star-2S. The supporting polynomial has form Q-f=(x-t)^2*(x-u)^2*(x-d), by the two interior double roots, degree and leading coefficient. Nonnegativity on [0,1] forces d<=0. The candidate polynomial must have its high coefficients cancel against f, yielding a quadratic Q. Since f is zero in expectation under the witness, that Q has expectation zero on every compatible law; it certifies the entire prediction region. This can be used to verify a candidate root without trusting approximate optimization, using exact algebraic sign tests.
+
+## Reproduction
+Enumerate all 12,870 rational eight-atom grid laws from runs 281–282; 12,854 nondegenerate cases satisfy strict moment interior conditions and give 2,091 unique moment pairs. For those pairs the replay uses floating polynomial coefficient arithmetic, derivative-root subdivision and bisection (not exact root isolation), then checks the candidate maximizing two-atom witness, high-degree cancellation, and residual root d<=0. All sampled pairs had one numerical stationary candidate; this is a finite finding, not a general uniqueness theorem. The largest observed high-degree coefficient residual was about 1.9e-14 and witness residual below 7e-15. All 12,854 direct-law conditional probabilities obey the computed upper bound within stated numerical tolerance, and all 69,003 polynomial certificate grid checks pass. Exactness of the reduction and upper certificate is analytic; the grid is a numerical cross-check.
+
+Example mu=.5,nu=.3: maximizing sum S≈1.0380969833, roots t≈.2946318144,u≈.7434651689, mass at t≈.5424400091. The maximum prediction is approximately .66776539598, lower exactly .4. The other residual root d≈-.4084285706, so the certificate polynomial is nonnegative on the entire domain. In this example the earlier two-success upper .61821954 is not the new upper.
+
+Classical background: moment-space convex duality and principal representations, Dette and Schorning, https://arxiv.org/abs/1306.4872 . The present degree-five certificate is derived directly for the stated query, not a general theorem for arbitrary k,l. No empirical prior, actual observed outcomes, statistical confidence claim, novel general moment theory or optimizer speedup. Frozen V1 unchanged.

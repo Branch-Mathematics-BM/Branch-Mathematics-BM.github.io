@@ -1,0 +1,32 @@
+# Two-channel ideal radial metric inverse and its sharp relaxed error bounds
+Date: 2026-12-23 05:30 UTC. Priorities: mathematical foundations, measurement identifiability and adversarial verification.
+
+## Why
+Run 278 constructed two ordinary static anisotropic GR interiors with identical radial null travel and exterior, yet different density. Rather than assuming that evidence identifies an interior, ask what independent ideal observation would remove this particular degeneracy, and whether its inverse becomes ill-conditioned when the observations nearly coincide.
+
+## Model and exact recovery
+Use run 278's dimensionless static spherical metric with lapse N(x)>0, compactness C(x)<1, known surface compactness s and N(1)²=1-s. Let K=1/[N²(1-C)] denote squared radial optical factor. Consider only monotone radial null rays and freely falling radial timelike test geodesics, all in the same unchanged geometry, no medium, drag, backreaction or turning points on the measured interval. A timelike path has one constant specific energy E>0, and E²>N²(x) throughout that interval. Both complete local differential coordinate-time profiles (not merely total travel times) are ideally provided at matching known areal radii, with the same common unknown positive constant clock scale lambda. Let a(x)=lambda*sqrt(K(x)) be the null travel-time differential magnitude and b(x) the timelike differential magnitude. From Killing energy E=N² dt/dtau and normalized timelike four-velocity, b=a/sqrt(1-N²/E²). These are the usual metric geodesic relations; see for example the primary paper “A Riemannian geometric approach for timelike and null spacetime geodesics” (2024), https://doi.org/10.1007/s10714-024-03314-9 . Here we derive the inverse rather than assuming real interior observations.
+
+Put q(x)=1-(a/b)²=N²/E² and W(x)=a²*q(x). Then W=lambda²/[E²*(1-C)]. Surface anchoring eliminates both E and lambda:
+C(x)=1-(1-s)*W(1)/W(x),
+N²(x)=(1-s)*q(x)/q(1),
+K(x)=(1-s)^(-2)*(a(x)/a(1))².
+Thus two co-registered exact profiles and known exterior uniquely determine the two metric functions, even if E and a common clock calibration were not independently supplied. With differentiability and the prescribed GR equations, derived density and radial pressure can be recovered; no derivative noise-stability assertion is made. The assumption of a single conserved E and common time scale is essential. If each radius is measured at an unrelated energy or clock scale, these cancellations cannot simply be invoked.
+
+## Shared-dependency interval receiver
+At a radius, suppose the positive observed differentials are known only within independent closed boxes a in [a0,a1] and b in [b0,b1], with a1<b0. This separation guarantees that every local pair has a positive W, without needing to assume physical admissibility of each pair. Over the Cartesian box the exact extrema of W(a,b)=a²-a⁴/b² are
+W_min=min(W(a0,b0), W(a1,b0));
+W_max=W(clamp(b1/sqrt(2),a0,a1), b1).
+Proof: W increases with b. At fixed b, its derivative with respect to a is 2a(1-2a²/b²); it increases then decreases, so minimum over the interval occurs at an endpoint and maximum at the clamped stationary point. This is a genuine dependent expression because the same a appears in both a² and (a/b)². Ordinary independent interval multiplication would instead use W_min_base=a0²*(1-(a1/b0)²) and W_max_base=a1²*(1-(a0/b1)²), a valid but generally looser outer box.
+
+For a positive independently bounded surface W_s and local W_x, the relaxed compactness interval follows by monotone division:
+1-(1-s)*W_s,max/W_x,min <= C <= 1-(1-s)*W_s,min/W_x,max.
+This is the exact range over the independent endpoint W boxes, not a physical attainability claim for arbitrary data errors and the Einstein equations. When x actually equals the surface, C=s is known: treating repeated surface values as independent is an unnecessary relaxation (the code includes such stress tests). Common multiplicative clock scaling cancels exactly; correlated calibration-error information may further tighten the box. Noisy nonseparated a,b boxes that intersect the positive diagonal have arbitrarily small positive feasible W, so this relaxed ratio certificate can lose a positive denominator lower bound, even if physics restricts possible C. Such an overlapping box is reported as noncertifying by this sufficient separation criterion, not as proof the data or geometry is impossible.
+
+## Conditioning
+Logarithmic sensitivities of W for q>0 are d log W/d log a=4-2/q and d log W/d log b=2/q-2, with the other measurement fixed. These grow in magnitude as q=N²/E² goes to zero, i.e. for high timelike energy when its differential approaches the null one; common scale perturbations instead add the derivatives to 2, and cancel at the surface ratio. The distinction between an algebraically unique noiseless inverse and a usable noisy inverse is therefore essential. No claim that changing particle energy is physically feasible or that such test paths can traverse a real object.
+
+## Reproduction
+Use the two analytic pressure families of run 278, six values of s, 17 radii, four E values (1,2,5,20) and three common clock scales. Reconstruct compactness and lapse in all 2,448 noiseless checks. Maximum absolute error about 4.1e-13 for C (ordinary floating cancellation). Null profiles coincide; timelike profiles differ when C differs. For the same fixtures with independent relative measurement bands 0.01%, 0.1%, or 1%, 5,508 cases pass the strict positive-separation criterion at both radii; each linked range contains the true compactness and improves the independent product baseline. A further 1,836 boxes lack strict separation and no finite relaxed certificate is asserted from that criterion. Separately verify exact W extremum witnesses and containment across 108 arbitrary positive separated boxes and 31,212 grid values; sixteen boxes have an interior maximizing a, so checking only four rectangle corners would miss an extremum.
+
+Example s=.24, x=.5, first pressure profile, C=.0825. At 0.1% relative bands, E=1 yields linked relaxed interval approximately [.07882,.08616], E=2 [.05023,.11351], E=5 [-.21939,.30412]; E=20 lacks strict separation. These are synthetic error boxes, bounds need not correspond to physically admissible metrics, and negative relaxed lower bounds do not imply negative physical density. No observed interior travel-time data, no field measurement, no rotating or horizon model, and no new gravity/SHGD claim. Frozen V1 unchanged.
