@@ -1,0 +1,38 @@
+# Run 346: Exact interval-law probability and all-reading influence by a reversible polynomial sweep
+
+Nominal time: 2026-12-24 15:00 UTC (10:00 a.m. ET). Lane: unified symbolic/stochastic execution, external comparison, mathematical discovery.
+
+## Why
+Runs 338–345 established exact canonical witnesses and conditional probability envelopes, but direct enumeration of a fixed-count withdrawal slice or scanning all possible canonical anchors can be expensive. For one scalar interval law, develop a receiver that computes the exact probability and every reading's individual conditional influence together, without enumerating subsets or rerunning the full receiver separately for each reading. This intentionally specializes the law class instead of claiming a general fast stochastic engine.
+
+## Model
+Reading i constrains a common scalar x to a closed nonempty interval [l_i,u_i]. Independent generators with positive finite survival odds v_i are conditioned on exactly r surviving readings (equivalently n-r withdrawals). For every r-subset S, its probability is product_{i in S} v_i / Z, where Z=e_r(v) is the elementary symmetric polynomial. The law is compatible iff the surviving intervals have a common point; no survivors are compatible by convention. Let W be the sum of the products over compatible r-subsets. The conditional compatibility probability is W/Z. This is the standard conditional Bernoulli model already used in Run 344, with survival instead of withdrawal odds. No claim independent outages are physically accurate.
+
+## Exact sweep
+Order intervals by increasing lower endpoint, breaking ties by increasing identity. Each nonempty compatible set has a unique final interval i in this order. Its common point can be chosen as l_i. Every other interval in the set must be earlier in the order and have upper endpoint >=l_i. Conversely any r-1 earlier intervals satisfying the upper test, together with i, have l_i in common. This partitions compatible sets disjointly by i, yielding
+W = sum_i v_i [z^(r-1)] product_{j earlier than i, u_j >= l_i}(1+v_j z).
+For r=0, W=Z=1. For r>=1, maintain a polynomial c truncated through degree r-1 in a lower endpoint sweep. Remove every previously inserted interval with u_j<l_i (strict, so touching endpoints are compatible), add v_i c_(r-1) to W, then insert i. For equal lower endpoints, earlier IDs are already inserted. Sort upper endpoints separately and scan them with a monotonically advancing cursor. Because l_j<=u_j, an interval expiring strictly before current l_i must already have been inserted. Each interval enters once and leaves at most once.
+
+Multiplication by (1+v z) uses descending degree updates c'_j=c_j+v c_(j-1). Division uses ascending updates c'_j=c_j-v c'_(j-1) since constant term is 1. These are exact inverse maps on truncated polynomials. Therefore each event requires O(r) arithmetic operations and the whole sweep O(n log n + nr), counting comparisons and arithmetic operations, not bit complexity. Z can be computed by the same sweep with expiry disabled; every r-subset then has exactly one final interval. This improves the direct canonical scan bound O(n²r) and subset enumeration operation count for this structured event; actual wall-clock speed relative to optimized libraries is not measured. The input sort, active set, event tape, and r coefficients use O(n+r) storage in scalar entries. Integer weights in the experiment allow exact BigInt arithmetic; rational weights can be scaled by a common denominator, cancelling in W/Z.
+
+## Reversible reverse-mode influence receiver
+Both W and Z are multilinear in v. For any reading i,
+v_i partial_i W = weighted compatible mass of sets containing i,
+v_i partial_i Z = weighted mass of all sets containing i.
+The ratio v_i partial_i W/W (if W>0) is its survival probability conditioned on compatibility and size r, while v_i partial_i Z/Z is its survival probability conditioned only on size r. The derivative of P=W/Z is (partial_i W Z-W partial_i Z)/Z². Its sign is not constrained to be positive: increasing an odds coordinate while conditioning on exact count may displace a more compatible reading. The compatibility event itself is monotone under arbitrary withdrawals, but this is a different conditioned model. Euler's identity from homogeneity gives sum_i v_i partial_i W=rW and sum_i v_i partial_i Z=rZ. The multilinear finite difference W(v+e_i)-W(v)=partial_i W holds exactly (and similarly for Z); this is an independent test.
+
+Compute the gradient without n fresh sweeps. Record only the ordered event types and identities, and on the reverse sweep maintain the polynomial coefficients and their adjoints lambda_j=partial W/partial c_j for the current intermediate state. Initialize all adjoints and weight derivatives to zero.
+* Reverse anchor accumulation W+=v_i c_(r-1): add c_(r-1) to weight derivative G_i and v_i to lambda_(r-1).
+* Reverse multiplication: recover old c from current c by exact division. Add sum_{j=1}^{r-1} lambda_j c_(j-1) to G_i, and replace lambda_j by its old-state value lambda_j+v_i lambda_(j+1), where out-of-range lambda is zero. Ascending j updates preserve the required next adjoint.
+* Reverse division: its forward recurrence c'_j=c_j-v_i c'_(j-1) depends on earlier output coefficients. Visit j descending, add -lambda_j c'_(j-1) to G_i, and subtract v_i lambda_j from lambda_(j-1). After adjoint propagation, recover old c by multiplication.
+Each step follows the ordinary chain rule. Since the coefficient maps are invertible even when truncated, no intermediate coefficient snapshots are needed. The reverse pass adds O(nr) arithmetic operations and O(n+r) scalar storage including n gradient outputs and O(n) event tape. Reverse-mode differentiation and polynomial sweep are established algorithmic techniques, not novelty claims. The specialized receiver combines them to deliver exact compatibility and individual influence from interval readings. No extension to arbitrary joint laws or heterogeneous higher-dimensional constraints is assumed.
+
+## Verification
+720 seeded finite synthetic families, 3–10 intervals, heterogeneous integer survival odds 1..7, ties and touching/overlapping/disjoint endpoints. All r=0..n: 5,441 cardinality contracts, 187,504 direct subset masks (each separately checked for compatible and unconditional mass), 78,792 gradient comparisons against direct weighted subset sums, 10,882 homogeneity checks, 6,544 exact finite differences, 39,396 conditional marginal checks. Independent canonical anchor scan also matched all masses. 2,001 nontrivial probability contracts; 6,277 negative, 8,897 positive, 24,222 zero derivative signs among the tested reading/contract pairs. Example eight readings, r=2: compatibility 293/618; ID 0 survival given compatibility 22/293 versus ordinary conditioned survival 12/103 (negative influence), ID 2 gives 126/293 versus 217/618 (positive influence). These are computed conditional probabilities, not causal estimates.
+
+Four larger seeded synthetic cases n=64,256,1024,4096 with r=8. Independent canonical scan, gradient homogeneity and three coordinates' finite differences matched for each. At n=4096 the number of possible size-eight subsets is 1,951,589,337,580,920,650,595,840. The two forward sweeps used 20,175 anchor/multiply/divide events (not individual arithmetic operations); reverse uses the same event count, active peak 333, 8,192 gradient entries. Exact feasibility probability 578155793164337430241/9716648132719225043707818199. No physical observations, calibration, or novelty claims. V1 unchanged.
+
+## Replay program
+
+
+## Result

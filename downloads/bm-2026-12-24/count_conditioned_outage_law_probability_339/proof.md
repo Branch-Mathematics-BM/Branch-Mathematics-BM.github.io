@@ -1,0 +1,30 @@
+# Run 339: Exact count-conditioned withdrawal receiver and independence reversal
+
+## Why
+Run 338 proved that under *unconditioned* independent reading withdrawals, treating law-feasibility events as independent always overstates the existential probability. Real receiver contracts can instead fix the total number withdrawn (or condition on that count). Test which mathematical conclusions survive this change, without assuming monotonicity under a changed probability law.
+
+## Exact conditional receiver
+Let reading withdrawal indicators D_i be independent Bernoulli(q_i) before conditioning, with fixed interval constraints per law as in run 338. Now condition on K=sum_i D_i=k. Denominator Z_k=[z^k] product_i((1-q_i)+q_i z); if Z_k=0 the conditional law is undefined, not probability zero. For any joint law-feasibility query, the canonical max-lower tuple construction forces reading sets S present and T absent, disjoint. Their unnormalized count-conditioned probability is coefficient
+[z^k] product_{i in S}(1-q_i) product_{i in T}(q_i z) product_{i notin S union T}((1-q_i)+q_i z).
+Sum the disjoint tuple coefficients and the event that every retained reading is absent; when evaluating a subset receipt omitted readings remain free in the full count distribution, not forced absent. Then divide by Z_k. Inclusion-exclusion over law subsets gives exact existential probability for each defined k. Coefficients for all k computed by ordinary polynomial multiplication. Fixed-count uniform sampling is the special case of equal interior q_i. Heterogeneous probabilities produce a differently weighted count-conditioned law. Supplying the count does not make all masks equiprobable in general.
+
+## Independence bounds change sign
+With exactly one of L eligible readings uniformly withdrawn and a permanent anchor present, use the interval construction from run 338: for law j the specialized reading j is [1,1] against permanent anchor [0,0], all other eligible readings neutral [-1,2]. Each law is feasible exactly when its reading is withdrawn. The L feasibility events partition the sample space, so their marginal probabilities are 1/L, true union is 1, and treating them as independent gives 1-(1-1/L)^L, an underestimation. Alternatively identical law events with nontrivial probability give overestimation. Hence under fixed-count conditioning, the product association bound from run 338 cannot be reused, even if the generator before conditioning has independent coordinates. In particular, the intersection of distinct partition events has probability zero despite positive marginal product.
+
+## Sharp distribution-independent error bounds
+For any joint events with marginals p_j, set I=1-product(1-p_j), U=true existential union. The Fréchet bounds max p_j<=U<=min(1,sum p_j) yield two sharp directional errors over all event laws:
+- Overstatement I-U <= (1-1/L)L^(-1/(L-1)) for L>=2, as derived in run 338 from max marginal m and maximizing t-t^L for t=1-m. This derivation uses no association assumption. It remains attainable under a fixed-count model: all laws identical, permanent anchor plus two eligible readings, one specialized incompatible reading withdrawn with probability p before conditioning, another neutral reading with probability 1/2. Condition on exactly one eligible withdrawal, giving the special-reading withdrawal probability p. Choose p=1-L^(-1/(L-1)).
+- Understatement U-I <= (1-1/L)^L. Proof: let s=sum p_j. AM-GM gives product(1-p_j)<=(1-s/L)^L. If s<=1, gap <= s-1+(1-s/L)^L, nondecreasing on [0,1] since derivative 1-(1-s/L)^(L-1)>=0. If s>=1, gap <= (1-s/L)^L <=(1-1/L)^L. Equality at s=1 and p_j=1/L with disjoint partition events, attained by the fixed-one-withdrawal interval construction above. Understatement maximum tends to 1/e, while overstatement maximum tends to 1 as L grows. L=1 both errors zero. These are worst-case percentage-point errors of the independence approximation, not estimates of actual risk.
+
+For uniform sampled k-subsets of a fixed eligible universe, the true existential feasibility probability is nondecreasing with k: couple all k using prefixes of one uniformly random permutation, then use monotonicity of interval feasibility under deleting constraints. The proof is for uniform sampling (and fixed always-present/absent labels if declared separately), not an assertion for arbitrary count-dependent changes of law.
+
+## Receipt tail under conditional count
+The deterministic guarantee of run 336 still works for every admitted deletion, regardless of the distribution. With fixed positive integer costs c_i and budget B, conditional error P(A_receipt|K=k)-P(A_full|K=k) lies between 0 and P(sum c_i D_i>B|K=k). Compute exact tail via bivariate polynomial product_i((1-q_i)+q_i z w^c_i), then sum coefficients z^k w^c for c>B and divide by Z_k. Equal unit costs and known k<=B give zero error. Weighted costs can be outside budget even for small k. This is a model-conditional upper bound and is not generally tight, and no probability is assigned to impossible k.
+
+## Verification
+600 seeded families, 3..9 readings, 1..3 laws, half uniform q=1/2 and half heterogeneous q in {0,1/4,1/2,3/4,1}, costs 1..3. All 85,704 direct withdrawal masks and 19,516 exact joint count coefficients matched the canonical receiver. 3,446 defined count contracts, 736 undefined. Naive independent law union overstated 196, understated 340, equaled 2,910. Largest sampled under/over gaps 0.2666666667/0.3555911941. 1,788 uniform conditional monotonicity comparisons passed. 13,784 defined conditional receipt checks, 4,684 positive errors, 342 positive errors exactly at the tail; bivariate polynomial tails independently matched direct masks. Sharp partition constructions L=2..8 passed, including L3 underestimation 8/27 and L8 5764801/16777216. BigInt arithmetic for exact probability numerators and denominators; floating conversions only for displaying largest sampled gaps. Synthetic, ordinary conditional probabilities and Fréchet/AM-GM bounds, no claim of physical calibration/novelty/runtime advantage.
+
+## Reproduction (JavaScript; no dependencies)
+
+
+## Recorded output
