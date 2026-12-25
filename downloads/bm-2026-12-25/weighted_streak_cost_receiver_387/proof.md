@@ -1,0 +1,44 @@
+# Run 387: Linear-time weighted-cost receiver for sustained binary alerts
+
+## Why
+Earlier alert receivers classified low-reading streaks with missing records and modeled dependence. A useful adjacent problem is whether a streak is possible or necessary under a declared shared budget for deviations from readings and transitions between states. Treating each missing reading as freely assignable can change the answer when one constraint applies to the entire sequence. The usual finite-run dynamic program tracks the current streak length and the alert flag. Seek an exact constructive receiver with work linear in sequence length, independent of the requested streak length, and compare directly with that ordinary optimized-state baseline.
+
+## Model
+A finite sequence x_0,...,x_(n-1) in {0,1}, n>=1. The alert is existence of k consecutive 1s, integer k>=1 (k>n is allowed). Define a total cost
+
+cost(x)=s(x_0)+sum_i e_i(x_i)+sum_(i=1)^(n-1) t_i(x_(i-1),x_i)+f(x_(n-1)).
+
+Here s,f are boundary costs, e_i are state-specific penalties (infinity forbids that state), t_i(0,1)=u_i, t_i(1,0)=d_i, t_i(b,b)=0. All costs are nonnegative integers or finite nonnegative reals in the mathematical construction; infinite boundary or emission costs are allowed. Transition costs are finite in the replay. A budget B is an upper bound on the *single* total cost for a possible sequence. Define C_yes=min cost over alert-positive completions, C_no=min over alert-negative completions, and infinity for empty classes. Then:
+- both <=B: unresolved, both alert statuses possible;
+- yes <=B<no: alert necessary;
+- no <=B<yes: alert impossible;
+- both >B: infeasible contract, not a clear alert.
+
+This is a deterministic constrained completion model, not a calibrated probability or claim about actual device switching. The meaning of a cost and its bound must be declared before interpreting the receiver.
+
+## Alert-positive minimum
+Compute unrestricted prefix costs F_i(b), including initial cost and emission i, and unrestricted suffix costs S_i(b), including emission i and final cost. Both are ordinary two-state min-plus dynamic programs on the chain. For a candidate block j,...,q=j+k-1 of all ones, if any of its ones is forbidden reject this block. Otherwise the exact cheapest cost under this block requirement is
+
+F_j(1)+S_q(1)+sum_(i=j)^q e_i(1)-e_j(1)-e_q(1).
+
+This includes the emissions exactly once (also for k=1), zero within-block transition costs, and optimal independent prefix/suffix with their fixed boundary states. A minimum-cost global alert sequence contains at least one such block, and the minimizing block is itself extendible by the optimal boundary paths whenever the cost is finite. Hence C_yes is the minimum over all blocks. Compute sums of finite one-emission penalties and counts of forbidden ones with prefix totals; each block tests in O(1). Two-state sweeps plus all blocks take O(n) operations for one fixed k. For k>n the set is empty and C_yes=infinity. This derivation does not count overlapping blocks as independent events.
+
+## Alert-negative minimum
+A completion with no alert must have every run of ones shorter than k. Let Z_i be the minimum such prefix cost ending in zero, O_i the minimum ending in one; impossible states have cost infinity. Use Z_i=e_i(0)+min(Z_(i-1),O_(i-1)+d_i) for i>0, and Z_0=e_0(0)+s(0). A prefix ending in one has a last all-one run starting at j, with i-k+2<=j<=i and no forbidden-one position in [j,i]. If j>0 the preceding prefix ends in zero, hence its start cost is Z_(j-1)+u_j; for j=0 the start cost is s(1). Let P_i=sum of finite one-emission penalties on slots <i, assigning zero only for the purpose of the prefix total at forbidden positions. The cost of the candidate is
+P_(i+1)+a_j,
+where a_j=Z_(j-1)+u_j-P_j for j>0 or s(1)-P_0 for j=0.
+
+Only starts after the most recent forbidden-one position survive; on a forced-zero slot clear the queue. Discard starts older than i-k+2 (run too long). Maintain the remaining finite a_j in a monotone increasing double-ended queue: when a new entry has cost <= an earlier trailing entry, remove that older entry. The new start has no greater cost, expires no earlier, and survives exactly the same future forced-zero clears, so an older dominated entry cannot affect any later minimum. The front is the cheapest valid start, giving O_i=P_(i+1)+front cost or infinity if empty. Compute Z_i using the old prefix costs before replacing O_i. Forced-one slots automatically make Z_i infinite; k=1 allows no run start. This proves the recurrence by partitioning feasible one-ending prefixes by their unique last-run start, and proves safe queue pruning. Final C_no=min(Z_(n-1)+f(0),O_(n-1)+f(1)).
+
+Each start is inserted at most once and removed at most once, so the deque sweeps O(n) total operations independent of k. A live deque has at most k-1 starts (or n if smaller); the replay's array-plus-head implementation may retain consumed cells, and the overall algorithm stores O(n) prefix/suffix tables. This is a real/integer arithmetic operation result, not a bound on numeric precision or observed latency. C_any=min(C_yes,C_no) is independently available from the unrestricted DP. These receiver costs can be reused for any number of budgets for the same input and k.
+
+## Worked cases
+For hard boundary readings [0,?, ?,0], free interior emissions, and every 0->1 transition cost 3 and 1->0 cost 5, the k=2 alert requires both missing/interior readings to be 1. C_yes=8 and C_no=0. A budget 7 makes the alert impossible despite unconstrained feasibility; budget 8 makes it unresolved. For [1,?, ?,1], all finite emissions zero and both transition directions cost 1, k=3 gives C_yes=0 (all ones) and C_no=2 (at least one zero between two ones). Budget 1 makes a streak necessary; budget 2 permits both possibilities. These use an explicitly hypothetical shared budget; no missing-value probability is inferred.
+
+## Independent comparisons
+Seed 3872026. Compare the receiver with a conventional dynamic program on (current streak length capped at k, ever-alert flag) using exact cost relaxation, and exhaustive complete binary words for small fixtures. 360 random fixtures of length 1–11, each all k=1,...,n+1; costs include hard missing/forced readings and soft nonnegative penalties, asymmetric transition costs, and optional impossible initial/final states. Two additional worked cases and four dense soft-cost workloads, n=128,512,2048,8192 with k=n/16. For each small fixture enumerate every word once and compute the least cost for each maximum run length independently; derive its yes/no minima for each k. For each tested threshold compare both minima with the conventional finite-state DP and unrestricted cost identity. Evaluate multiple budgets including values just below, equal to and above finite minima.
+
+All checks passed: 132,310 binary words, 13,083 satisfying hard/boundary constraints; 2,552 threshold contracts, 24,306 budget comparisons and 2,552 unrestricted identities. 2,341 tested budgets settled an otherwise unconstrained two-status alert (1,440 necessary/901 impossible); 11,914 infeasible contracts explicitly retained. These are test counts dependent on sampled budgets, not population rates. Four dense soft-cost workloads show the baseline's growing number of finite-state transition candidates versus the specialized linear sweeps; for n=8192,k=512 the baseline considered 15,743,998 transitions, while the specialized queue processed 8,192 slots with 8,192 pushes, 8,191 dominance pops, no expirations, and 7,681 positive-block candidates. Peak live deque eight. Both returned C_yes=21789, C_no=21577. Prefix/suffix two-state updates, scalar arithmetic, loop overhead and allocations are not included in those queue counts. Thus these are separate operation-category measurements, not a claimed ratio of execution times. The conventional baseline takes O(nk) state relaxations; more elaborate algorithms and hardware comparisons remain open.
+
+## Reproduction and limits
+Compact JavaScript replay uses exact safe-size integer costs in the tested cases and infinity as the impossible sentinel, encoded as the string "inf" in JSON. Node replay.js --full includes every fixture's emissions, transitions, boundary costs and per-threshold answers. The construction is a classical min-plus shortest-path and monotone-queue method specialized to a declared streak/budget receiver; no claim of mathematical novelty or universal advantage over existing optimized methods. Different same-state transition costs can be absorbed into the run sums with appropriate care, but are not implemented here. Joint overlapping-window alerts, correlated unknown transition prices, probability laws, real outage recovery and calibration require other contracts. Frozen BM V1 unchanged.

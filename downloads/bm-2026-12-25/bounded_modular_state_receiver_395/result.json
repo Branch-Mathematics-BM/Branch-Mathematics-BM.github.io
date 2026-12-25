@@ -1,0 +1,225 @@
+{
+  "run": 395,
+  "fixtures": 402,
+  "summary": {
+    "assignments": 151331,
+    "feasible": 2380,
+    "residueChecks": 2072,
+    "rangeChecks": 804,
+    "membershipChecks": 1044,
+    "eventUpdates": 1958
+  },
+  "inconsistent": 45,
+  "feasible": 246,
+  "holes": 1,
+  "examples": [
+    {
+      "id": "hole",
+      "M": "5",
+      "E": [
+        [
+          0,
+          1,
+          "0"
+        ],
+        [
+          0,
+          2,
+          "0"
+        ],
+        [
+          0,
+          3,
+          "0"
+        ]
+      ],
+      "I": [
+        [
+          "0",
+          "4"
+        ],
+        [
+          "0",
+          "4"
+        ],
+        [
+          "4",
+          "5"
+        ],
+        [
+          "4",
+          "5"
+        ]
+      ],
+      "queries": [
+        [
+          "1",
+          "1",
+          "-1",
+          "-1"
+        ],
+        [
+          "1",
+          "2",
+          "3",
+          "-2"
+        ]
+      ],
+      "consistent": true,
+      "assignments": 100,
+      "feasible": 2,
+      "residueChecks": 5,
+      "rangeChecks": 2,
+      "membershipChecks": 4,
+      "holes": true,
+      "eventUpdates": 4,
+      "cells": [
+        {
+          "a": "0",
+          "b": "0",
+          "local": [
+            [
+              "-10",
+              "-10"
+            ],
+            [
+              "5",
+              "5"
+            ]
+          ]
+        },
+        {
+          "a": "4",
+          "b": "4",
+          "local": [
+            [
+              "0",
+              "0"
+            ],
+            [
+              "16",
+              "16"
+            ]
+          ]
+        }
+      ],
+      "range": [
+        [
+          "-10",
+          "0"
+        ],
+        [
+          "5",
+          "16"
+        ]
+      ],
+      "exact": [
+        {
+          "base": "0",
+          "intervals": [
+            [
+              "-2",
+              "-2"
+            ],
+            [
+              "0",
+              "0"
+            ]
+          ]
+        },
+        null
+      ]
+    },
+    {
+      "id": "cycle",
+      "M": "5",
+      "E": [
+        [
+          0,
+          1,
+          "1"
+        ],
+        [
+          1,
+          2,
+          "1"
+        ],
+        [
+          0,
+          2,
+          "3"
+        ]
+      ],
+      "I": [
+        [
+          "0",
+          "10"
+        ],
+        [
+          "0",
+          "10"
+        ],
+        [
+          "0",
+          "10"
+        ]
+      ],
+      "queries": [
+        [
+          "1",
+          "-1",
+          "0"
+        ],
+        [
+          "1",
+          "2",
+          "3"
+        ]
+      ],
+      "consistent": false,
+      "assignments": 1331,
+      "feasible": 0,
+      "residueChecks": 5,
+      "rangeChecks": 2,
+      "membershipChecks": 0,
+      "holes": false,
+      "eventUpdates": 0,
+      "cells": [],
+      "range": [
+        null,
+        null
+      ],
+      "exact": [
+        null,
+        null
+      ]
+    }
+  ],
+  "large": {
+    "M": "1000000000039",
+    "n": 512,
+    "events": 1024,
+    "cutCount": 1026,
+    "feasibleCells": 1,
+    "checks": 1051648,
+    "range": [
+      [
+        "1316049380135",
+        "1316049380135"
+      ],
+      [
+        "2607484933122",
+        "2607534562749"
+      ]
+    ],
+    "exact": {
+      "base": "316049380096",
+      "intervals": [
+        [
+          "1",
+          "1"
+        ]
+      ]
+    }
+  }
+}

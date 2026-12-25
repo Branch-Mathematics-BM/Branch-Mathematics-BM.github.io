@@ -1,0 +1,371 @@
+{
+  "seed": 3872026,
+  "stats": {
+    "small_fixtures": 360,
+    "large_fixtures": 4,
+    "brute_words": 132310,
+    "brute_feasible_words": 13083,
+    "threshold_contracts": 2552,
+    "budget_checks": 24306,
+    "unrestricted_checks": 2552,
+    "baseline_candidate_transitions": 16881810,
+    "stream_slots": 29770,
+    "deque_pushes": 21413,
+    "deque_dominance_pops": 14454,
+    "deque_expiry_pops": 1367,
+    "deque_forbidden_clears": 3535,
+    "block_candidates": 19650,
+    "budget_changes_unconstrained": 2341,
+    "necessary_by_budget": 1440,
+    "impossible_by_budget": 901,
+    "infeasible_budgets": 11914
+  },
+  "workload": [
+    {
+      "n": 128,
+      "k": 8,
+      "baseline_candidate_transitions": 4078,
+      "stream_slots": 128,
+      "deque_pushes": 128,
+      "deque_dominance_pops": 121,
+      "deque_expiry_pops": 5,
+      "deque_forbidden_clears": 0,
+      "block_candidates": 121,
+      "result": {
+        "k": 8,
+        "yes": 342,
+        "no": 344,
+        "any": 342,
+        "peak_deque": 5
+      }
+    },
+    {
+      "n": 512,
+      "k": 32,
+      "baseline_candidate_transitions": 62398,
+      "stream_slots": 512,
+      "deque_pushes": 512,
+      "deque_dominance_pops": 511,
+      "deque_expiry_pops": 0,
+      "deque_forbidden_clears": 0,
+      "block_candidates": 481,
+      "result": {
+        "k": 32,
+        "yes": 1245,
+        "no": 1244,
+        "any": 1244,
+        "peak_deque": 7
+      }
+    },
+    {
+      "n": 2048,
+      "k": 128,
+      "baseline_candidate_transitions": 986878,
+      "stream_slots": 2048,
+      "deque_pushes": 2048,
+      "deque_dominance_pops": 2046,
+      "deque_expiry_pops": 0,
+      "deque_forbidden_clears": 0,
+      "block_candidates": 1921,
+      "result": {
+        "k": 128,
+        "yes": 5313,
+        "no": 5284,
+        "any": 5284,
+        "peak_deque": 7
+      }
+    },
+    {
+      "n": 8192,
+      "k": 512,
+      "baseline_candidate_transitions": 15743998,
+      "stream_slots": 8192,
+      "deque_pushes": 8192,
+      "deque_dominance_pops": 8191,
+      "deque_expiry_pops": 0,
+      "deque_forbidden_clears": 0,
+      "block_candidates": 7681,
+      "result": {
+        "k": 512,
+        "yes": 21789,
+        "no": 21577,
+        "any": 21577,
+        "peak_deque": 8
+      }
+    }
+  ],
+  "worked": [
+    {
+      "label": "forced0_boundaries",
+      "a": {
+        "e": [
+          [
+            0,
+            "inf"
+          ],
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            "inf"
+          ]
+        ],
+        "up": [
+          0,
+          3,
+          3,
+          3
+        ],
+        "down": [
+          0,
+          5,
+          5,
+          5
+        ],
+        "start": [
+          0,
+          0
+        ],
+        "end": [
+          0,
+          0
+        ]
+      },
+      "rows": [
+        {
+          "k": 2,
+          "yes": 8,
+          "no": 0,
+          "any": 0,
+          "peak_deque": 1
+        }
+      ]
+    },
+    {
+      "label": "forced1_boundaries",
+      "a": {
+        "e": [
+          [
+            "inf",
+            0
+          ],
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            0
+          ],
+          [
+            "inf",
+            0
+          ]
+        ],
+        "up": [
+          0,
+          1,
+          1,
+          1
+        ],
+        "down": [
+          0,
+          1,
+          1,
+          1
+        ],
+        "start": [
+          0,
+          0
+        ],
+        "end": [
+          0,
+          0
+        ]
+      },
+      "rows": [
+        {
+          "k": 3,
+          "yes": 0,
+          "no": 2,
+          "any": 0,
+          "peak_deque": 1
+        }
+      ]
+    }
+  ],
+  "examples": {
+    "necessary": {
+      "label": "small0",
+      "a": {
+        "e": [
+          [
+            0,
+            5
+          ],
+          [
+            3,
+            "inf"
+          ],
+          [
+            4,
+            3
+          ],
+          [
+            "inf",
+            4
+          ],
+          [
+            5,
+            2
+          ],
+          [
+            1,
+            1
+          ],
+          [
+            1,
+            2
+          ],
+          [
+            5,
+            0
+          ],
+          [
+            "inf",
+            3
+          ],
+          [
+            0,
+            2
+          ]
+        ],
+        "up": [
+          5,
+          0,
+          6,
+          3,
+          8,
+          3,
+          0,
+          2,
+          3,
+          6
+        ],
+        "down": [
+          0,
+          6,
+          4,
+          6,
+          0,
+          2,
+          3,
+          3,
+          7,
+          1
+        ],
+        "start": [
+          1,
+          4
+        ],
+        "end": [
+          1,
+          4
+        ]
+      },
+      "k": 2,
+      "b": 25,
+      "yes": 25,
+      "no": 35
+    },
+    "impossible": {
+      "label": "small0",
+      "a": {
+        "e": [
+          [
+            0,
+            5
+          ],
+          [
+            3,
+            "inf"
+          ],
+          [
+            4,
+            3
+          ],
+          [
+            "inf",
+            4
+          ],
+          [
+            5,
+            2
+          ],
+          [
+            1,
+            1
+          ],
+          [
+            1,
+            2
+          ],
+          [
+            5,
+            0
+          ],
+          [
+            "inf",
+            3
+          ],
+          [
+            0,
+            2
+          ]
+        ],
+        "up": [
+          5,
+          0,
+          6,
+          3,
+          8,
+          3,
+          0,
+          2,
+          3,
+          6
+        ],
+        "down": [
+          0,
+          6,
+          4,
+          6,
+          0,
+          2,
+          3,
+          3,
+          7,
+          1
+        ],
+        "start": [
+          1,
+          4
+        ],
+        "end": [
+          1,
+          4
+        ]
+      },
+      "k": 7,
+      "b": 25,
+      "yes": 27,
+      "no": 25
+    }
+  }
+}

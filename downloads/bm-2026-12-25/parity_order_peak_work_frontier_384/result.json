@@ -1,0 +1,299 @@
+{
+  "seed": 3842026,
+  "counts": {
+    "fixtures": 381,
+    "subset_cuts": 253960,
+    "edge_formula_checks": 46972,
+    "positive_replay_steps": 9136,
+    "brute_orders": 353406,
+    "cap_dp_checks": 1442,
+    "peak_greedy_misses": 75,
+    "work_greedy_misses": 118,
+    "work_given_min_peak_greedy_misses": 43,
+    "original_peak_improved": 177,
+    "original_work_improved": 275,
+    "strict_tradeoff": 1
+  },
+  "examples": {
+    "greedy_peak": {
+      "label": "small1",
+      "rows": [
+        4,
+        7,
+        7
+      ],
+      "targets": [
+        0,
+        3
+      ],
+      "original": {
+        "peak": 2,
+        "work": 10
+      },
+      "greedy_width": {
+        "order": [
+          0,
+          1,
+          2
+        ],
+        "peak": 2,
+        "work": 10
+      },
+      "greedy_cost": {
+        "order": [
+          0,
+          1,
+          2
+        ],
+        "peak": 2,
+        "work": 10
+      },
+      "frontier": [
+        {
+          "cap": 1,
+          "work": 8,
+          "order": [
+            1,
+            2,
+            0
+          ]
+        }
+      ]
+    },
+    "greedy_work": {
+      "label": "small1",
+      "rows": [
+        4,
+        7,
+        7
+      ],
+      "targets": [
+        0,
+        3
+      ],
+      "original": {
+        "peak": 2,
+        "work": 10
+      },
+      "greedy_width": {
+        "order": [
+          0,
+          1,
+          2
+        ],
+        "peak": 2,
+        "work": 10
+      },
+      "greedy_cost": {
+        "order": [
+          0,
+          1,
+          2
+        ],
+        "peak": 2,
+        "work": 10
+      },
+      "frontier": [
+        {
+          "cap": 1,
+          "work": 8,
+          "order": [
+            1,
+            2,
+            0
+          ]
+        }
+      ]
+    },
+    "tradeoff": {
+      "label": "large18",
+      "rows": [
+        253,
+        217,
+        8,
+        141,
+        179,
+        12,
+        214,
+        136,
+        138,
+        226,
+        95,
+        192
+      ],
+      "targets": [
+        178
+      ],
+      "original": {
+        "peak": 5,
+        "work": 194
+      },
+      "greedy_width": {
+        "order": [
+          0,
+          11,
+          1,
+          2,
+          3,
+          4,
+          10,
+          7,
+          9,
+          5,
+          6,
+          8
+        ],
+        "peak": 4,
+        "work": 100
+      },
+      "greedy_cost": {
+        "order": [
+          0,
+          11,
+          1,
+          2,
+          3,
+          4,
+          10,
+          7,
+          9,
+          5,
+          6,
+          8
+        ],
+        "peak": 4,
+        "work": 100
+      },
+      "frontier": [
+        {
+          "cap": 3,
+          "work": 94,
+          "order": [
+            2,
+            5,
+            6,
+            10,
+            3,
+            8,
+            1,
+            4,
+            7,
+            9,
+            0,
+            11
+          ]
+        },
+        {
+          "cap": 4,
+          "work": 92,
+          "order": [
+            0,
+            11,
+            2,
+            3,
+            5,
+            8,
+            4,
+            1,
+            6,
+            10,
+            7,
+            9
+          ]
+        }
+      ]
+    }
+  },
+  "chain": {
+    "label": "separated_chain",
+    "rows": [
+      1,
+      2,
+      4,
+      8,
+      16,
+      32,
+      3,
+      6,
+      12,
+      24,
+      48,
+      1,
+      2,
+      4,
+      8
+    ],
+    "targets": [
+      32
+    ],
+    "original": {
+      "peak": 6,
+      "work": 762
+    },
+    "greedy_width": {
+      "order": [
+        0,
+        11,
+        6,
+        1,
+        12,
+        7,
+        2,
+        13,
+        8,
+        3,
+        14,
+        9,
+        4,
+        10,
+        5
+      ],
+      "peak": 1,
+      "work": 48
+    },
+    "greedy_cost": {
+      "order": [
+        0,
+        11,
+        6,
+        1,
+        12,
+        7,
+        2,
+        13,
+        8,
+        3,
+        14,
+        9,
+        4,
+        10,
+        5
+      ],
+      "peak": 1,
+      "work": 48
+    },
+    "frontier": [
+      {
+        "cap": 1,
+        "work": 48,
+        "order": [
+          0,
+          11,
+          6,
+          1,
+          12,
+          7,
+          2,
+          13,
+          8,
+          3,
+          14,
+          9,
+          4,
+          10,
+          5
+        ]
+      }
+    ]
+  }
+}

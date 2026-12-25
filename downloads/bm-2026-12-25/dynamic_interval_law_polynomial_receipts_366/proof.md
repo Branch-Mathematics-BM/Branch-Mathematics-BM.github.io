@@ -1,0 +1,35 @@
+# Run 366: Dynamic polynomial interval-law receipts as an associative execution engine
+
+Nominal time: 2026-12-25 01:00 UTC. Lane: unified symbolic and stochastic execution, external comparison and adversarial verification. Finite exact synthetic mathematics; V1 unchanged.
+
+## Why
+
+Run 365 produced exact count-conditioned common-law probabilities for two groups and a shared odds scale. Its static sweep must be repeated when a holder's odds or group changes. Investigate whether a compact block handoff can retain sufficient symbolic state to update all count queries at once, without rereading unrelated intervals, and compare the update work against a direct optimized sweep rather than brute-force masks alone.
+
+## Exact symbolic transfer
+
+Use the truncated polynomial ring R=Z[X,Y]/(monomials of total degree greater than K). The base odds w_i are nonnegative integers in the replay; algebra works over rational coefficients (positive odds where a conditional probability is defined). Group A uses q_i=X, group B q_i=Y. Define F_i=1+w_i q_i, a unit with finite inverse sum_{d=0}^K(-w_i q_i)^d. If P is the active product and H is the accumulated successful-set weight polynomial, a left endpoint applies P'=P F_i, H'=H. A right endpoint applies P'=P/F_i, H'=H+P-P'. Process closed intervals by increasing coordinate with all starts before all ends, then ID tie-break within each kind. Each end counts the nonempty subsets containing that ending interval and consisting otherwise of intervals still active: their weight is P-P'. Every successful nonempty subset is counted once at its unique first end; every counted subset has a common point at that end. Thus with P=1, H=0 initially, final H is exactly the success generating polynomial C. The all-set polynomial T=prod_i F_i includes the empty set. For any 1<=k<=K and positive x with denominator nonzero,
+
+ P(success | count=k, odds multiplier x on group A) =
+ (sum_{a+b=k} C_{a,b} x^a)/(sum_{a+b=k} T_{a,b} x^a).
+
+This is identical to the meaning of run 365 for fixed k. All degrees up to K, all subsequent rational scale queries, and all group-count-specific probabilities are represented jointly. A zero total weight means the conditional event is undefined, not that success has probability zero.
+
+A contiguous ordered event block is an affine transfer pair (M,C), with P'=P M and H'=H+P C. Also retain T, the product of start factors in that block to obtain the denominator. Start leaf (F,0,F); end leaf (F^{-1},1-F^{-1},1). Compose blocks left then right:
+
+ (M_1,C_1,T_1) star (M_2,C_2,T_2)
+ = (M_1 M_2, C_1+M_1 C_2, T_1 T_2).
+
+This is associative since either parenthesization has middle term C_1+M_1 C_2+M_1 M_2 C_3, with ordinary associative products on the other components. Identity (1,0,1). No loss of symbolic information for the declared outputs: the composition law follows for arbitrary incoming P,H in R, rather than just a particular starting state. Projection to a smaller degree commutes with all operations, but increasing the stored truncation K requires rebuilding or accessing fuller source data.
+
+A balanced segment tree over the 2n ordered endpoints stores these triples. A holder odds or group update replaces its two leaves and recomputes the union of their paths to the root, logarithmically many merges; the change is treated atomically. Fixed geometry is implemented. A balanced ordered tree that supports endpoint insertion, deletion or relocation could use the same augmentation with O(log n) merges per endpoint operation, but that variant is not implemented or benchmarked here. One must retain the labeled input/index to maintain matching endpoints and their ordering; the root summary is not a reversible encoding of the geometry or history.
+
+There are m=(K+1)(K+2)/2 coefficients per polynomial. Naive truncated multiplication is O(m^2)=O(K^4) arithmetic, so one update is O(K^4 log n) arithmetic, tree construction O(n K^4) after sorting, storage O(n K^2) coefficients. The direct static sweep uses only multiplying/dividing by single factor and accumulating w_i q_i P, O(n K^2) arithmetic and O(K^2) working coefficients after sorting (input and ordered events excluded). With many updates and modest K the segment tree can pay off; for large K, small n or a one-shot query it need not. The univariate special case has O(K^2 log n) naive tree update cost. No timing, memory-byte or bit-complexity claim. The generic segment tree is classical: AtCoder Library's original documentation https://atcoder.github.io/ac-library/production/document_en/segtree.html gives associative monoid point updates and logarithmic product queries. This is a particular receiver algebra on that standard data structure, not a claim that BM invented the segment tree.
+
+## Adversarial validity boundary
+
+M=1 at the root is necessary for matching start and end factors, but is not sufficient to certify valid labeled event history or order. For one A holder of weight 1, K=2, present its end before its start. The product (1+X)^{-1}(1+X)=1 nonetheless, while C=1-(1+X)^{-1}=X-X^2, with a negative coefficient. Correct event order yields C=X. A valid receiver must check paired endpoint IDs, same group/weight, nonempty intervals and defined closed-endpoint ordering; partial blocks may have negative formal coefficients, so locally forbidding negative coefficients is not a valid shortcut either. Only the whole properly paired stream has the nonnegative counting interpretation. No authority or provenance verification is inferred from algebraic equality alone.
+
+## Verification and comparison
+
+Deterministic BigInt replay covers 140 synthetic families, 2,800 atomic changing-odds/group updates including 1,434 group changes and 215 zero-weight updates. It independently enumerates 466,095 nonempty subsets up to K (including zero-weight subsets) and checks 162,015 root coefficient comparisons (one identity array plus two numerator and two denominator comparisons per coefficient) over 2,940 fresh sweeps/independent enumerations. Both methods agree for all states. Additional nine larger fixtures n=128,1024,4096 and K=2,4,6 include 108 updates and fresh sweep comparisons. All 108 updates execute fewer coefficient product-accumulations in the tree than in the direct sweep; both skip zero products. This is an operation-count comparison of these implementations, not a stopwatch result or a comparison to every optimized algorithm. Tree build counts and every update count are retained separately. In n=4096,K=2, the 12 updates use 8,095 vs 534,216 products (build 119,551); n=4096,K=6 uses 119,472 vs 3,691,716 (build 894,678). Addition, leaf inverse construction, sorting, allocation, coefficient bit lengths and memory overhead are excluded. A reverse-order fixture confirms the necessary-but-insufficient M=1 check. Replay with node replay.js; node replay.js --full emits the complete initial rows, update sequence, per-update exact C/T coefficients and large-fixture operation counts. No physical calibration or empirical performance claimed.

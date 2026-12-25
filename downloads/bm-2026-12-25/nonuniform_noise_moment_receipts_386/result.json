@@ -1,0 +1,384 @@
+{
+  "seed": 3862026,
+  "stats": {
+    "systems": 424,
+    "frequency_checks": 7268,
+    "prior_support_checks": 7268,
+    "class_pairs": 23068,
+    "conditional_joint_checks": 58168,
+    "mixture_transform_checks": 7268,
+    "moment_isolation_checks": 2952,
+    "uniform_reduction_checks": 424,
+    "hidden_correlation_systems": 7,
+    "evidence_only_loss": 40,
+    "prior_span_overretention_count": 7,
+    "uniform_class_undercount": 147,
+    "noise_states": 3376,
+    "deterministic_classes": 1266,
+    "visible_moments_including_constant": 1201
+  },
+  "worked": [
+    {
+      "label": "two_bit_marginals_only",
+      "n": 2,
+      "h": 2,
+      "A": [
+        1,
+        2
+      ],
+      "B": [
+        1,
+        2
+      ],
+      "T": [],
+      "prior_weights": [
+        5,
+        3,
+        3,
+        1
+      ],
+      "noise_rank": 2,
+      "visible_frequencies": [
+        0,
+        1,
+        2
+      ],
+      "uniform_rank": 0,
+      "evidence_rank": 2,
+      "naive_rank": 2,
+      "class_count": 4,
+      "moment_count": 3,
+      "prior_mass": 12
+    },
+    {
+      "label": "target_reveals_correlation",
+      "n": 2,
+      "h": 2,
+      "A": [
+        1,
+        2
+      ],
+      "B": [
+        1,
+        2
+      ],
+      "T": [
+        1
+      ],
+      "prior_weights": [
+        5,
+        3,
+        3,
+        1
+      ],
+      "noise_rank": 2,
+      "visible_frequencies": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "uniform_rank": 1,
+      "evidence_rank": 2,
+      "naive_rank": 2,
+      "class_count": 4,
+      "moment_count": 4,
+      "prior_mass": 12
+    },
+    {
+      "label": "intersection_before_span",
+      "n": 2,
+      "h": 1,
+      "A": [
+        3
+      ],
+      "B": [
+        1
+      ],
+      "T": [],
+      "prior_weights": [
+        5,
+        3,
+        3,
+        1
+      ],
+      "noise_rank": 0,
+      "visible_frequencies": [
+        0
+      ],
+      "uniform_rank": 0,
+      "evidence_rank": 0,
+      "naive_rank": 1,
+      "class_count": 1,
+      "moment_count": 1,
+      "prior_mass": 12
+    },
+    {
+      "label": "six_bit_singleton_moments",
+      "n": 6,
+      "h": 6,
+      "A": [
+        1,
+        2,
+        4,
+        8,
+        16,
+        32
+      ],
+      "B": [
+        1,
+        2,
+        4,
+        8,
+        16,
+        32
+      ],
+      "T": [],
+      "prior_weights": [
+        13,
+        11,
+        11,
+        9,
+        11,
+        9,
+        9,
+        7,
+        11,
+        9,
+        9,
+        7,
+        9,
+        7,
+        7,
+        5,
+        11,
+        9,
+        9,
+        7,
+        9,
+        7,
+        7,
+        5,
+        9,
+        7,
+        7,
+        5,
+        7,
+        5,
+        5,
+        3,
+        11,
+        9,
+        9,
+        7,
+        9,
+        7,
+        7,
+        5,
+        9,
+        7,
+        7,
+        5,
+        7,
+        5,
+        5,
+        3,
+        9,
+        7,
+        7,
+        5,
+        7,
+        5,
+        5,
+        3,
+        7,
+        5,
+        5,
+        3,
+        5,
+        3,
+        3,
+        1
+      ],
+      "noise_rank": 6,
+      "visible_frequencies": [
+        0,
+        1,
+        2,
+        4,
+        8,
+        16,
+        32
+      ],
+      "uniform_rank": 0,
+      "evidence_rank": 6,
+      "naive_rank": 6,
+      "class_count": 64,
+      "moment_count": 7,
+      "prior_mass": 448
+    }
+  ],
+  "examples": {
+    "target_refinement": {
+      "label": "random0",
+      "n": 5,
+      "h": 3,
+      "A": [
+        12,
+        13,
+        18,
+        6
+      ],
+      "B": [
+        4,
+        1,
+        0,
+        1
+      ],
+      "T": [
+        3,
+        9
+      ],
+      "prior_weights": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "noise_rank": 1,
+      "visible_frequencies": [
+        0,
+        5
+      ],
+      "uniform_rank": 1,
+      "evidence_rank": 0,
+      "naive_rank": 1,
+      "class_count": 2,
+      "moment_count": 2,
+      "prior_mass": 32
+    },
+    "naive_span": {
+      "label": "random14",
+      "n": 3,
+      "h": 4,
+      "A": [
+        6,
+        5,
+        6,
+        0
+      ],
+      "B": [
+        10,
+        14,
+        3,
+        12
+      ],
+      "T": [
+        3
+      ],
+      "prior_weights": [
+        3,
+        5,
+        3,
+        1,
+        5,
+        3,
+        1,
+        3
+      ],
+      "noise_rank": 3,
+      "visible_frequencies": [
+        0,
+        1,
+        4,
+        5,
+        8,
+        9,
+        12,
+        13
+      ],
+      "uniform_rank": 3,
+      "evidence_rank": 2,
+      "naive_rank": 4,
+      "class_count": 8,
+      "moment_count": 8,
+      "prior_mass": 24
+    },
+    "hidden_correlation": {
+      "label": "random150",
+      "n": 4,
+      "h": 2,
+      "A": [
+        3,
+        5,
+        15,
+        8
+      ],
+      "B": [
+        3,
+        2,
+        1,
+        2
+      ],
+      "T": [],
+      "prior_weights": [
+        1,
+        5,
+        9,
+        5,
+        9,
+        5,
+        1,
+        5,
+        9,
+        5,
+        1,
+        5,
+        1,
+        5,
+        9,
+        5
+      ],
+      "noise_rank": 2,
+      "visible_frequencies": [
+        0,
+        1,
+        3
+      ],
+      "uniform_rank": 0,
+      "evidence_rank": 2,
+      "naive_rank": 2,
+      "class_count": 4,
+      "moment_count": 3,
+      "prior_mass": 80
+    }
+  }
+}
