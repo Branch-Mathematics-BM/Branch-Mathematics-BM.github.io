@@ -1,0 +1,166 @@
+{
+  "counts": {
+    "vertexSystems": 225,
+    "activeSets": 199968,
+    "nonsingularVertices": 74924,
+    "feasibleVertices": 3127,
+    "vertexMatches": 216,
+    "completeMatches": 668,
+    "subsetMatches": 25870,
+    "certificateBounds": 266,
+    "endpointWitnesses": 804,
+    "properWithdrawalChecks": 7
+  },
+  "examples": [
+    {
+      "name": "uniform offset: three needed",
+      "B": 15,
+      "rows": [
+        [
+          1,
+          10,
+          1,
+          10,
+          1
+        ],
+        [
+          2,
+          14,
+          1,
+          14,
+          1
+        ],
+        [
+          3,
+          20,
+          1,
+          20,
+          1
+        ]
+      ],
+      "lo": 0,
+      "hi": 1,
+      "withdrawals": [
+        {
+          "removed": 1,
+          "calibration": [
+            "0",
+            "1"
+          ],
+          "masses": [
+            "14",
+            "20"
+          ]
+        },
+        {
+          "removed": 2,
+          "calibration": [
+            "0",
+            "1"
+          ],
+          "masses": [
+            "10",
+            "20"
+          ]
+        },
+        {
+          "removed": 3,
+          "calibration": [
+            "0",
+            "1"
+          ],
+          "masses": [
+            "10",
+            "14"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "squared-speed offset: four needed",
+      "B": 30,
+      "rows": [
+        [
+          1,
+          30,
+          1,
+          30,
+          1
+        ],
+        [
+          8,
+          46,
+          2,
+          46,
+          2
+        ],
+        [
+          27,
+          64,
+          3,
+          64,
+          3
+        ],
+        [
+          64,
+          100,
+          4,
+          100,
+          4
+        ]
+      ],
+      "lo": 0,
+      "hi": 1,
+      "withdrawals": [
+        {
+          "removed": 1,
+          "calibration": [
+            "1",
+            "1"
+          ],
+          "masses": [
+            "48",
+            "67",
+            "104"
+          ]
+        },
+        {
+          "removed": 2,
+          "calibration": [
+            "0",
+            "0"
+          ],
+          "masses": [
+            "30",
+            "64",
+            "100"
+          ]
+        },
+        {
+          "removed": 3,
+          "calibration": [
+            "0",
+            "0"
+          ],
+          "masses": [
+            "30",
+            "46",
+            "100"
+          ]
+        },
+        {
+          "removed": 4,
+          "calibration": [
+            "0",
+            "0"
+          ],
+          "masses": [
+            "30",
+            "46",
+            "64"
+          ]
+        }
+      ]
+    }
+  ]
+}

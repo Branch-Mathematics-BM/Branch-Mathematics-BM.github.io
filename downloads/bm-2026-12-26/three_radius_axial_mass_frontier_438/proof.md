@@ -1,0 +1,52 @@
+# Run 438: Sharp three-radius positive axial mass frontier
+
+## Why
+Run 434 proved that finite local derivative jets of a compact Newtonian model can be matched by finite positive Euclidean axial sources, with sharp mass floors. That left separated-radius observations open. This run derives a full mass feasibility frontier from two and three radial measurements, with a pinned central source and a known minimum off-center axial distance. The question is what a finite-width radial data baseline actually constrains, not whether a dimensional hypothesis has been physically confirmed.
+
+## Contract and transformation
+Use the static axisymmetric Newtonian comparison, known central point mass M at z=0 and ordinary Euclidean positive symmetric additional axial masses at |z|>=Z_min>0. The compact toy has images at integer multiples of circumference L; choosing Z_min=L for its Euclidean comparison is a declared extra geometric restriction that respects those image locations. Let 0<r1<r2<r3. The radial field divided by r and by GM, after subtracting the known central contribution, is
+A(r)=int (r^2+z^2)^(-3/2) dm(z)/M,
+where dm is total positive additional mass. If A(r1)=0, every finite positive additional axial source must be absent and all residual fields must vanish; negative residuals have no positive mass fit. Assume positive A(r1). Set t=r1^2/(r1^2+z^2), T=r1^2/(r1^2+Z_min^2), m0=r1^3 A(r1). Form a normalized probability measure lambda by pushing forward t^(3/2) dm/M and dividing by m0. Then t in (0,T] and the added total mass is M m0 E[t^(-3/2)]. No physical probability law for matter trajectories is implied by normalizing this nonnegative measure.
+
+Put delta=(r2^2-r1^2)/r1^2>0, a=(r3^2-r1^2)/(r2^2-r1^2)>1, u=(1+delta t)^(-3/2), ell=(1+delta T)^(-3/2). The support of u is [ell,1); the endpoint 1 would require an infinite physical distance and infinite mass for positive normalized weight. Define
+h(u)=u/[a-(a-1)u^(2/3)]^(3/2),
+f(u)=delta^(3/2) u/[1-u^(2/3)]^(3/2).
+Then the measured ratios m=A(r2)/A(r1), H=A(r3)/A(r1) are E[u], E[h(u)], and added mass in units M is m0 E[f(u)]. Conversely any finite atomic probability on [ell,1) gives physical finite symmetric axial masses through t=(u^(-2/3)-1)/delta and z=r1 sqrt(1/t-1); each atom with probability w corresponds to combined paired mass M m0 w f(u). Thus no additional relaxed constraints are hidden in this transformed model.
+
+## Exact two-radius and three-radius feasibility
+The function f is strictly convex: f'(u)=delta^(3/2)(1-u^(2/3))^(-5/2), f''(u)=(5/3)delta^(3/2)u^(-1/3)(1-u^(2/3))^(-7/2)>0. With only the first two radii, ell<=m<1 is necessary and sufficient and the exact minimum total mass including the central mass is M[1+m0 f(m)] by Jensen, achieved uniquely at u=m. If m=ell this forces all added mass at the minimum distance, otherwise it corresponds to a unique radius |z|>Z_min.
+
+For three radii h is strictly convex:
+h'(u)=a[a-(a-1)u^(2/3)]^(-5/2),
+h''(u)=(5/3)a(a-1)u^(-1/3)[a-(a-1)u^(2/3)]^(-7/2)>0.
+It extends continuously to h(1)=1. With ell<m<1, the exact feasible moment range is
+h(m)<=H<h(ell)+(m-ell)(1-h(ell))/(1-ell).
+The lower bound is Jensen; the upper is the chord between ell and 1 and is strict for an actual distribution excluding 1 at positive mass and mean above ell. At m=ell there is just H=h(ell). For H=h(m) the unique distribution has u=m, so the two-radius mass stays exact. Every interior H in the stated range is attained by a two-atom distribution on ell and v, where m<v<1 solves uniquely
+H=h(ell)+(m-ell)[h(v)-h(ell)]/(v-ell).
+Strict convexity makes the secant slope strictly increase in v and the endpoints of the range are attained or approached at v=m and v->1. The weight at v is w=(m-ell)/(v-ell); the weight at ell is 1-w. This gives an explicit finite realization of every feasible triple, not just a moment necessity.
+
+## Exact minimum mass for three radii
+The two-atom representation above uniquely minimizes mass for interior H. The key curvature ratio is
+f''(u)/h''(u)=delta^(3/2)/[a(a-1)] * [(a-(a-1)u^(2/3))/(1-u^(2/3))]^(7/2).
+The bracket equals (a-1)+1/(1-u^(2/3)) and increases strictly. Let P(u)=alpha+beta u+gamma h(u) interpolate f at ell and v and match f'(v). The unique coefficient gamma equals
+[f(ell)-f(v)-f'(v)(ell-v)]/[h(ell)-h(v)-h'(v)(ell-v)].
+By Taylor remainder integrals it is the weighted average of f''/h'' over [ell,v] with positive weights (u-ell)h''(u), so lies strictly between the endpoint curvature ratios. Consequently q=f-P has second derivative negative up to one point in (ell,v), then positive on the remaining interval. Since q(v)=q'(v)=0, it is positive to either side of v within the convex region, apart from v. On the earlier concave region q is above its chord from q(ell)=0 to the positive value at the inflection. Therefore q>=0 on [ell,1), strictly except at ell and v. Integrate this pointwise minorant against any feasible positive measure: E[P] is fixed by the two measured moments and equals the objective for the two-atom representation. Equality forces exactly those atoms and their weights. This proves the sharp total mass floor
+M_min=M[1+m0((1-w)f(ell)+w f(v))].
+It exceeds the two-radius bound strictly for every interior H because the mass minimizer has positive weight at two distinct points and f is strictly convex.
+
+## Entire mass frontier, not only a lower bound
+For an interior moment pair (m,H) the feasible set in the two-moment plane is open locally. Choose a sufficiently small fixed epsilon>0 so that subtracting epsilon times (1,h(1)) and renormalizing leaves an interior feasible pair. By continuity the same holds for all u sufficiently close to 1 from below. For such u, put that weight epsilon at u and realize the remaining adjusted moments by the two-atom construction. All these measures share the original three observations, and their finite total mass becomes arbitrarily large as epsilon f(u)->infinity. Mixing the mass minimizer with a high-mass realization preserves both moments and spans all intermediate total masses. Thus the attainable finite masses for interior (m,H) are exactly [M_min,infinity). At either Jensen degeneracy the mass is instead uniquely fixed. A separately verified finite axial mass cap can reject the pinned-center, minimum-distance conventional explanation iff it falls below the corresponding floor (or if the measured field triple is already infeasible). Without a cap, three radial data values cannot identify total mass, much less spatial topology, in this axial class.
+
+These statements assume positive axial sources and the specified minimum distance; they do not give mass bounds for arbitrary spherical or disk sources. If minimum separation is absent but the central mass must remain exactly pinned, ell at t=1 can be a forbidden endpoint; the two-node endpoint minimizer may become only an infimum. That is not the contract solved numerically here.
+
+## Independent numerical verification
+For 360 seeded finite-support positive probability fixtures, compute the exact-form continuous extremizer by monotone bisection, compare moments and directly sample the supporting minorant. Independently enumerate vertices of the discrete linear program on a 19-point grid: normalization and the two moment equations imply an extreme feasible distribution with at most three nodes. Solve every three-node combination by the determinant of its two residual moment rows; compare the best feasible grid objective to the continuous floor and the known source. Repeat with the continuous extremizer's node included; it reproduces the continuous floor. Check infeasible H below Jensen and above chord. These are numerical validations of the analytic theorem, not certified floating interval LP results.
+
+For 18 compact source-plane radius triples, use GM=L=1, Z_min=L, r1/L=.25,.5,1,2,4,8, and (r2/r1,r3/r1)=(1.25,2),(1.5,3),(2,4). Compute A(r)=2 sum_j>=1 (r^2+j^2)^(-3/2) by compensated summation through 32,768 and 65,536 images, with exact mathematical tail interval [(1+r^2/(N+1)^2)^(-3/2)/(N+1)^2,1/N^2] from integral comparison. Use midpoint of the finer bound; floating endpoints are not certified intervals. Reconstruct physical paired masses and verify all three radial fields directly, plus other radii for comparison. Raw values include the first/second/third residuals, moments, sharp two-/three-radius floors, masses, distances, and off-fit force ratios.
+
+38,481 minorant point comparisons, 762 primal moment checks, 759,240 independently enumerated candidate grid triples, 171,683 feasible vertices, 720 grid-bound comparisons, 360 grid-extremizer matches, 720 infeasible checks, 54 source-tail comparisons and 54 direct physical field checks. Third observation strictly strengthens the minimum in all 360 synthetic interior cases and all 18 compact triples. Largest normalized minorant floating excess ~1.88e-13, grid exact residual ~2.55e-13, direct field relative error ~3.56e-15. These are floating diagnostics not certified error bars.
+
+Example r1,r2,r3=(1,1.5,3)L: compact-residual-matching minimum total mass from first two radii is about 5.909 M, from all three 12.805 M, achieved by central M and positive paired masses about 2.141 M at distance L and 9.664 M at distance 3.149L. The total radial field agrees exactly at all three measured radii by theorem, but its ratio to the compact field is about .9554 at 4L, .5748 at 10L. Choosing fixed epsilon=.05 at u=.99,.9999,.999999 and adjusting the other moments gives finite matching total masses about 136.7 M, 131,555 M and 131,564,920 M. This is a divergent mathematical family, not an astrophysical estimate. Across the tested triples the first-two floor is smaller than the three-point floor, but arbitrary mass remains feasible in the interior.
+
+## Classical baseline and limits
+Principal extremal moment representations for Chebyshev systems are classical. See Dette and Schorning, https://arxiv.org/abs/1306.4872, referring to Karlin and Studden; this run gives a direct curvature-ratio proof specialized to these Newtonian radial kernels. The compact topology itself is the established toy discussed by Floratos and Leontaris, https://arxiv.org/abs/1202.6067. No literature priority, real axial arrangement, compact dimension, new gravity law, horizon mechanism, or observed halo inference is claimed. Frozen BM V1 unchanged. Standalone Node.js replay and raw JSON; all inputs are explicit parameter grids or fixed synthetic seed.

@@ -1,0 +1,132 @@
+{
+  "scope": "synthetic finite conditional-response count and permission model",
+  "stat": {
+    "fixtures": 1003,
+    "inconsistent": 40,
+    "contracts": 1923,
+    "bruteVectors": 86590,
+    "feasibleVectors": 3525,
+    "states": 49283,
+    "supportChecks": 111743,
+    "gateChecks": 10510,
+    "oracleStates": 8315,
+    "exactFinite": 1660,
+    "ungatedOnly": 263,
+    "relaxLost": 5,
+    "relaxCost": 0,
+    "holeGates": 1,
+    "jointGates": 21
+  },
+  "examples": [
+    {
+      "name": "gapped permission",
+      "initial": {
+        "coords": [
+          [
+            0,
+            3
+          ],
+          [
+            0,
+            3
+          ],
+          [
+            0,
+            3
+          ],
+          [
+            0,
+            3
+          ],
+          [
+            0,
+            2
+          ],
+          [
+            0,
+            2
+          ],
+          [
+            0,
+            2
+          ],
+          [
+            0,
+            2
+          ],
+          [
+            0,
+            2
+          ]
+        ],
+        "H": [
+          9
+        ],
+        "independent": [
+          9
+        ]
+      },
+      "cost": {
+        "exact": 1,
+        "relaxed": null,
+        "ungated": 1
+      }
+    },
+    {
+      "name": "joint permission",
+      "initial": {
+        "coords": [
+          [
+            0,
+            1
+          ],
+          [
+            0,
+            1
+          ]
+        ],
+        "H": [
+          1
+        ],
+        "independent": [
+          0,
+          1,
+          2
+        ]
+      },
+      "cost": {
+        "exact": 1,
+        "relaxed": null,
+        "ungated": 1
+      }
+    },
+    {
+      "name": "information without authorization",
+      "initial": {
+        "coords": [
+          [
+            0,
+            1
+          ],
+          [
+            0,
+            1
+          ]
+        ],
+        "H": [
+          1
+        ],
+        "independent": [
+          0,
+          1,
+          2
+        ]
+      },
+      "cost": {
+        "exact": null,
+        "relaxed": null,
+        "ungated": 1
+      }
+    }
+  ]
+}

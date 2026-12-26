@@ -1,0 +1,119 @@
+{
+  "run": 408,
+  "seed": 408,
+  "counts": {
+    "systems": 4697,
+    "frontierCells": 22155,
+    "walkUpdates": 584098,
+    "splitChecks": 408494,
+    "cycleCalls": 194209,
+    "simpleCycles": 94497,
+    "oracleSubsetThresholds": 189461,
+    "queryChecks": 12817,
+    "certificateChecks": 13554,
+    "strictFrontiers": 482,
+    "bridgeThresholdImprovements": 3289
+  },
+  "example": {
+    "label": "frontierExample",
+    "n": 3,
+    "rows": [
+      [
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        2,
+        0
+      ],
+      [
+        1,
+        1,
+        0,
+        0
+      ],
+      [
+        2,
+        2,
+        0,
+        0
+      ],
+      [
+        1,
+        2,
+        6,
+        0
+      ]
+    ],
+    "frontier": [
+      {
+        "criticalSlack": "0",
+        "walk": []
+      },
+      {
+        "criticalSlack": "0",
+        "walk": []
+      },
+      {
+        "criticalSlack": "1",
+        "walk": [
+          [
+            1,
+            1
+          ],
+          [
+            0,
+            -1
+          ]
+        ]
+      },
+      {
+        "criticalSlack": "3",
+        "walk": [
+          [
+            2,
+            -1
+          ],
+          [
+            4,
+            1
+          ],
+          [
+            3,
+            -1
+          ],
+          [
+            4,
+            1
+          ]
+        ]
+      },
+      {
+        "criticalSlack": "3",
+        "walk": [
+          [
+            2,
+            -1
+          ],
+          [
+            4,
+            1
+          ],
+          [
+            3,
+            -1
+          ],
+          [
+            4,
+            1
+          ]
+        ]
+      }
+    ]
+  },
+  "scope": "Unrestricted real pair-sum constraints with fixed row-specific baseline tolerances plus a single common nonnegative slack. Exact integer/rational synthetic replay, not arbitrary nonlinear constraints."
+}

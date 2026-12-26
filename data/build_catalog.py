@@ -14,6 +14,7 @@ history=json.loads(pathlib.Path("data/history.json").read_text())
 e=lambda s:html.escape(str(s),quote=True)
 # Research question, observed/proved pattern, verification scope, implementation detail.
 C={
+    "bm-2026-12-26":("Derive and adversarially test the four mathematical frameworks independently and in compatible combinations; compare shared response models and retain executable evidence.","Joint constraints, stable receipts, and independent evidence gates reveal distinctions missed by marginal summaries; conventional flat-speed comparisons remain stronger on the retrospective aggregate.","49 scoped verified runs, including four pinned NOAA replays, two retrospective SPARC comparisons and independently matched report evidence. No new gravity mechanism demonstrated.","Proofs, runnable programs, original compact results, losslessly compressed full traces where available, protocols and run manifest."),
 "bm-2026-12-26/shared-slope":(
     "Determine how many original readings can expose inconsistent measurements or preserve a prediction interval.",
     "With one shared slope, four readings can be required for conflict and six for precision. The general bounds are 2d + 2 and 4d + 2.",
