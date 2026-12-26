@@ -1,0 +1,148 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>How many readings do you need?</title>
+<style>
+:root{--ink:#0e3141;--muted:#495f6a;--teal:#006958;--rule:#c9d9db;--pale:#e5f4ee;--rust:#98400c;--alert:#fff0df}
+*{box-sizing:border-box}body{margin:0;color:var(--ink);background:#f1f5f4;font:16px/1.5 system-ui,sans-serif;font-variant-numeric:tabular-nums}main,header>div{max-width:1100px;margin:auto;padding:22px 28px}
+header{background:#103341;color:white;border-bottom:4px solid #58c6a6}h1,h2,p{margin:0}h1{font:600 clamp(1.7rem,4.1vw,2.8rem)/1.17 Georgia,serif;letter-spacing:-.02em;margin:7px 0 9px}header p{max-width:820px;color:#e2edec}b{font-weight:690}
+.eyebrow{color:#97e2ce;font-size:.73rem;letter-spacing:.127em;font-weight:750}button,input{font:inherit;cursor:pointer}button{border:1px solid var(--rule);border-radius:8px;color:var(--ink);background:white;font-weight:630;line-height:1.3;min-height:40px;padding:.45rem .8rem}button[aria-pressed=true]{background:var(--teal);color:white;border-color:var(--teal)}button:hover,.row:hover{border-color:var(--teal)}:focus-visible{outline:3px solid #c36b29;outline-offset:2px}
+nav{display:grid;grid-template-columns:repeat(3,1fr);gap:7px;margin-bottom:18px}nav button{min-height:48px}nav span{margin-right:8px}
+.grid{display:grid;grid-template-columns:1.14fr 1fr;gap:17px;align-items:start}.panel{border:1px solid #d3dfe0;border-radius:14px;padding:22px;background:white;min-width:0}.result{position:sticky;top:10px}
+h2{font:600 1.45rem/1.2 Georgia,serif;margin-bottom:8px}p{font-size:.94rem}.subtle,.caption,footer{color:var(--muted)}.caption,footer{font-size:.845rem;line-height:1.52}.control{margin-top:16px;padding:12px 13px;background:#eff4f4;border-radius:8px}.slider{display:flex;justify-content:space-between;gap:6px;font-weight:650;font-size:.92rem}input[type=range]{width:100%;margin:10px 0 2px;accent-color:var(--teal)}input[type=checkbox]{width:19px;height:19px;accent-color:var(--teal);margin:0;flex:none}
+#result{border-radius:9px;padding:14px 15px;background:var(--pale);color:var(--teal)}#result.fail{background:var(--alert);color:var(--rust)}
+#verdict{font-size:1.18rem;font-weight:740;margin-bottom:5px;line-height:1.23}#reason{font-size:.91rem}
+#chart{margin:15px 0 8px}svg{display:block;width:100%;max-height:270px}h3{font-size:1rem;margin:14px 0 4px}
+.actions{display:flex;gap:6px;flex-wrap:wrap;margin:12px 0}.actions button{font-size:.84rem}
+#counter{color:var(--teal);font-weight:670;font-size:.9rem}.row{padding:9px 11px;border:1px solid var(--rule);cursor:pointer;border-radius:7px;display:flex;gap:10px;align-items:center;margin:6px 0}.row:has(input:not(:checked)){background:#f5f6f6;color:#687b81;text-decoration:line-through}.row b{font-size:.92rem}.row small{display:block;font-size:.805rem}summary{cursor:pointer;font-weight:600;color:var(--teal);padding:6px 0}details{margin-top:8px}footer{margin-top:15px;padding:5px}a{color:var(--teal)}hr{border:0;border-top:1px solid var(--rule);margin:14px 0}
+@media(max-width:768px){main,header>div{padding:16px}.grid{grid-template-columns:1fr;gap:11px}.panel{padding:16px}.result{position:static}nav{margin-bottom:10px}nav button{font-size:.85rem;padding:5px 2px}nav span{display:block;margin:0;font-size:1.1rem}h2{font-size:1.27rem}header p{font-size:.87rem}}
+#mobile{display:none}
+@media(max-width:768px){#mobile.on{display:block;position:fixed;bottom:0;left:0;width:100%;background:#103341;color:white;font-size:13px;padding:10px 16px max(10px,env(safe-area-inset-bottom));box-shadow:0 -2px 8px #1233}#mobile.bad{background:#813612}footer{padding-bottom:120px}}
+</style></head>
+<body><header><div><div class="eyebrow">GURF &nbsp; / &nbsp; BM &nbsp; / &nbsp; PM &nbsp; / &nbsp; SHGD</div>
+<h1>How many readings do you need?</h1>
+<p>Give each group its own starting level and require one shared slope. Remove a reading to see what changes, from an exact contradiction to a conditional galaxy prediction.</p></div></header>
+<main><nav aria-label="Choose an experiment"><button data-tab="0"><span>4</span>Find a conflict</button><button data-tab="1"><span>6</span>Bound a prediction</button><button data-tab="2"><span>55</span>Test the catalog</button></nav>
+<div class="grid"><section class="panel result"><h2 id="title"></h2>
+<div id="result" aria-live="polite"><p id="verdict"></p><p id="reason"></p></div>
+<div id="chart"></div><div class="caption" id="legend"></div>
+<div class="control"><label class="slider" for="scale"><span id="label"></span><output id="display" for="scale"></output></label><input id="scale" type="range"></div>
+<h3>What sets the limits?</h3><p id="rule" class="subtle"></p>
+</section>
+<section class="panel"><h2>Change the evidence</h2><p class="subtle" id="instructions"></p><div class="actions"><button id="reset">Reset</button><button id="all">Keep all</button><button id="core">Keep six</button><button id="four">Conflicting four</button></div>
+<div id="counter"></div><div id="inputs"></div><details id="rest"><summary>Other 49 galaxies</summary><div id="more"></div></details>
+<hr><p class="caption" id="context"></p></section></div>
+<footer>Shared-slope model &nbsp;·&nbsp; z = b<sub>group</sub> + s x &nbsp;·&nbsp; 26 December 2026. The first two examples are synthetic. Galaxy estimates come from <a href="https://arxiv.org/pdf/2105.10508#page=3" target="_blank" rel="noopener">Marasco et al. (2021), Table 1</a>. Each catalog row counts as one reading. The report explains the assumptions and exact checks. All calculations run on this page.</footer></main><div id="mobile" aria-hidden="true"></div>
+<script>
+const catalog=[{"id":"Milky Way","g":"GCs","x":6.63,"a":0.04,"z":12.11,"e":0.1},{"id":"M 31","g":"RC","x":8.15,"a":0.16,"z":12.08,"e":0.3},{"id":"M 66","g":"RC","x":6.93,"a":0.05,"z":12.09,"e":0.24},{"id":"M 81","g":"RC","x":7.81,"a":0.13,"z":12.01,"e":0.24},{"id":"Centaurus A","g":"RC","x":7.75,"a":0.08,"z":12.34,"e":0.24},{"id":"Circinus","g":"RC","x":6.06,"a":0.1,"z":11.69,"e":0.24},{"id":"NGC 307","g":"Schw","x":8.6,"a":0.06,"z":12.02,"e":0.24},{"id":"NGC 821","g":"GCs","x":8.22,"a":0.19,"z":13.0,"e":0.43},{"id":"NGC 1023","g":"GCs","x":7.62,"a":0.04,"z":12.98,"e":0.65},{"id":"NGC 1068","g":"RC","x":6.92,"a":0.24,"z":12.18,"e":0.24},{"id":"NGC 1097","g":"RC","x":8.14,"a":0.09,"z":12.3,"e":0.24},{"id":"NGC 1300","g":"RC","x":7.88,"a":0.3,"z":12.13,"e":0.24},{"id":"NGC 1398","g":"RC","x":8.03,"a":0.08,"z":12.54,"e":0.24},{"id":"NGC 1399","g":"GCs","x":8.95,"a":0.31,"z":12.94,"e":0.04},{"id":"NGC 1407","g":"GCs","x":9.67,"a":0.05,"z":13.7,"e":0.31},{"id":"NGC 2273","g":"RC","x":6.93,"a":0.04,"z":11.96,"e":0.24},{"id":"NGC 2748","g":"RC","x":7.65,"a":0.18,"z":11.69,"e":0.24},{"id":"NGC 2787","g":"RC","x":7.61,"a":0.09,"z":12.13,"e":0.24},{"id":"NGC 2960","g":"RC","x":7.03,"a":0.05,"z":12.43,"e":0.24},{"id":"NGC 2974","g":"GCs","x":8.23,"a":0.08,"z":12.71,"e":0.3},{"id":"NGC 3079","g":"RC","x":6.4,"a":0.05,"z":12.13,"e":0.24},{"id":"NGC 3115","g":"GCs","x":8.95,"a":0.08,"z":13.01,"e":0.62},{"id":"NGC 3227","g":"RC","x":7.32,"a":0.23,"z":12.26,"e":0.24},{"id":"NGC 3245","g":"RC","x":8.38,"a":0.11,"z":12.3,"e":0.24},{"id":"NGC 3377","g":"GCs","x":8.25,"a":0.23,"z":12.22,"e":0.34},{"id":"NGC 3607","g":"GCs","x":8.14,"a":0.15,"z":13.08,"e":0.37},{"id":"NGC 3608","g":"GCs","x":8.67,"a":0.09,"z":13.15,"e":0.55},{"id":"NGC 3706","g":"Schw","x":9.77,"a":0.06,"z":13.8,"e":0.3},{"id":"NGC 3783","g":"RC","x":7.36,"a":0.19,"z":11.76,"e":0.24},{"id":"NGC 3923","g":"GCs","x":9.45,"a":0.12,"z":13.44,"e":0.15},{"id":"NGC 3998","g":"Schw","x":8.93,"a":0.05,"z":12.6,"e":0.2},{"id":"NGC 4151","g":"RC","x":7.81,"a":0.08,"z":11.8,"e":0.24},{"id":"NGC 4258","g":"RC","x":7.58,"a":0.03,"z":12.02,"e":0.24},{"id":"NGC 4303","g":"RC","x":6.51,"a":0.74,"z":11.76,"e":0.24},{"id":"NGC 4374","g":"GCs","x":8.97,"a":0.04,"z":13.69,"e":0.57},{"id":"NGC 4388","g":"RC","x":6.86,"a":0.01,"z":11.96,"e":0.24},{"id":"NGC 4459","g":"GCs","x":7.84,"a":0.08,"z":12.82,"e":0.42},{"id":"NGC 4472","g":"GCs","x":9.4,"a":0.04,"z":13.98,"e":0.3},{"id":"NGC 4473","g":"GCs","x":7.95,"a":0.22,"z":12.88,"e":0.51},{"id":"NGC 4486","g":"GCs","x":9.81,"a":0.06,"z":13.75,"e":0.24},{"id":"NGC 4501","g":"RC","x":7.3,"a":0.08,"z":12.37,"e":0.24},{"id":"NGC 4526","g":"GCs","x":8.65,"a":0.12,"z":13.16,"e":0.48},{"id":"NGC 4564","g":"GCs","x":7.94,"a":0.12,"z":12.88,"e":0.78},{"id":"NGC 4594","g":"RC","x":8.82,"a":0.04,"z":12.73,"e":0.24},{"id":"NGC 4649","g":"GCs","x":9.67,"a":0.1,"z":13.76,"e":0.43},{"id":"NGC 4697","g":"GCs","x":8.31,"a":0.11,"z":13.17,"e":0.54},{"id":"NGC 4736","g":"RC","x":6.83,"a":0.12,"z":11.93,"e":0.24},{"id":"NGC 4762","g":"RC","x":7.36,"a":0.14,"z":12.07,"e":0.24},{"id":"NGC 4826","g":"RC","x":6.19,"a":0.13,"z":11.69,"e":0.24},{"id":"NGC 4945","g":"RC","x":6.13,"a":0.18,"z":11.86,"e":0.24},{"id":"NGC 5328","g":"X-ray","x":9.67,"a":0.16,"z":13.35,"e":0.3},{"id":"NGC 5846","g":"GCs","x":9.04,"a":0.05,"z":13.85,"e":0.45},{"id":"NGC 7052","g":"X-ray","x":8.6,"a":0.23,"z":12.91,"e":0.3},{"id":"NGC 7457","g":"GCs","x":6.95,"a":0.26,"z":12.02,"e":0.47},{"id":"NGC 7619","g":"Schw","x":9.4,"a":0.11,"z":13.82,"e":0.37}],byId=id=>document.getElementById(id);
+const core=['NGC 7619','NGC 307','NGC 3079','NGC 4151','NGC 4472','NGC 1399'];
+const inputs=[['Do the two slopes agree?','Halfwidth per reading',0,.5,.025,.125,
+'Remove any reading. The remaining three fit. Restore all four and increase the halfwidth until the two slope ranges touch.',
+'Each group has observations at x = 0 and x = 1. For a fixed halfwidth ε, the allowed slope runs from the observed difference minus 2ε to that difference plus 2ε.'],
+['Can T meet a ±0.3125 guarantee?','Target coordinate x',1,4,.125,2,
+'At x = 2, all six are essential. Remove either A row, then reset and try removing either B row. Move the target to explore the range of the guarantee.',
+'Every reading has halfwidth 0.25. At the default setting the permitted interval has width 0.625. A value of x = 2 represents four times the reference radius if x is a base-two log radius.'],
+['What does the mass relation allow?','Uncertainty multiplier k',1,2.5,.01,2,
+'Compare all 55 with the six below at k = 2. Remove one of the six. The four-row preset uses k = 1. The other 49 observations can be switched individually.',
+'The target has log₁₀ central mass 10, with the globular-cluster baseline. All masses use solar units. Assume a nonnegative slope and four independent method baselines. Treat both quoted errors as adjustable hard ranges. The output is conditional on that choice. A successful fit cannot establish causation.']];
+const labels={GCs:'Globular clusters',RC:'Rotation curve',Schw:'Schwarzschild','X-ray':'X-ray gas'};
+let tab=0,rows=[],keep=new Set();
+function mobile(){byId('mobile').classList.toggle('on',byId('result').getBoundingClientRect().bottom<0)}
+window.addEventListener('scroll',mobile,{passive:true});window.addEventListener('resize',mobile);
+const signed=v=>String(v).replace('-','−'),fmt=(v,d=4)=>Number.isFinite(v)?signed(+v.toFixed(d)):v<0?'−∞':'∞';
+const uniform=(g,v,w)=>v.map((z,x)=>({id:g+x,g,x,z,a:0,e:w}));
+const value=()=>+byId('scale').value;
+const data=()=>tab===0?[...uniform('C',[0,0],value()),...uniform('D',[0,1],value())]:tab===1?[...uniform('A',[0,.5],.25),...uniform('B',[0,-.25],.25),...uniform('T',[0,.375],.25)]:[...core.map(n=>catalog.find(r=>r.id===n)),...catalog.filter(r=>!core.includes(r.id))];
+function choose(n){
+ tab=n;
+ document.querySelectorAll('[data-tab]').forEach(b=>b.setAttribute('aria-pressed',String(+b.dataset.tab===n)));
+ const [title,label,min,max,step,v,intro,context]=inputs[n];
+ Object.assign(byId('scale'),{min,max,step,value:v});
+ for(const [k,y] of Object.entries({title,label,instructions:intro,context}))byId(k).textContent=y;
+ for(const k of ['rest','core','four'])byId(k).hidden=tab!==2;
+ byId('rest').open=false;
+ rows=data(); keep=new Set(rows.map(r=>r.id));renderRows();update();
+}
+function renderRows(){
+ const labelsFor=arr=>arr.map(r=>'<label class="row"><input type="checkbox" data-row="'+r.id+'" '+(keep.has(r.id)?'checked':'')+'><span><b>'+r.id+(tab===2?' · '+labels[r.g]:'')+'</b><small>'+(tab===2?'Central '+r.x.toFixed(2)+' ± '+r.a.toFixed(2)+' &nbsp;·&nbsp; Halo '+r.z.toFixed(2)+' ± '+r.e.toFixed(2):'x = '+r.x+' &nbsp;·&nbsp; z = '+signed(r.z))+'</small></span></label>').join('');
+ byId('inputs').innerHTML=labelsFor(rows.slice(0,6));byId('more').innerHTML=labelsFor(rows.slice(6));
+ document.querySelectorAll('[data-row]').forEach(b=>b.onchange=()=>{keep[b.checked?'add':'delete'](b.dataset.row);update()});
+}
+function solve(rset){
+ let lo=tab===2?0:-Infinity,hi=Infinity,lp=[],hp=[],direct=null;
+ const blocks={};
+ for(let r of rset)(blocks[r.g]??=[]).push(r);
+ const bands=[];
+ for(const g of (tab===0?['C','D']:tab===1?['A','B','T']:['Schw','RC','GCs','X-ray'])){
+  let l=tab===2?0:-Infinity,h=Infinity,empty=false;
+  for(const a of blocks[g]||[])for(const b of blocks[g]||[]){
+   if(a===b)continue;
+   const c=a.z-a.e-b.z-b.e,d=a.x+a.a-b.x+b.a;
+   if(Math.abs(d)<1e-10){if(c>1e-10){direct=[a.id,b.id];empty=true}continue}
+   const s=c/d;
+   if(d>0){l=Math.max(s,l);if(s>lo){lo=s;lp=[a.id,b.id]}}
+   else{h=Math.min(h,s);if(s<hi){hi=s;hp=[a.id,b.id]}}
+  }
+  bands.push(empty?[g,1,0]:[g,l,h]);
+ }
+ const ok=!direct&&lo<=hi+1e-10;
+ let L=-Infinity,U=Infinity,lin='',uin='';
+ if(ok&&tab!==0){
+  let t=tab===2?10:value();
+  for(const r of blocks[tab===2?'GCs':'T']||[]){
+   const a=t-r.x-r.a,b=t-r.x+r.a;
+   if(a< -1e-9)throw new Error('Target must lie outside all x intervals in the target group.');
+   let l=r.z-r.e+(Math.abs(a)<1e-10?0:lo*a),u=r.z+r.e+(Math.abs(b)<1e-10?0:hi*b);
+   if(l>L){L=l;lin=r.id}if(u<U){U=u;uin=r.id}
+  }
+ }
+ return {lo,hi,lp,hp,ok,bands,L,U,lin,uin,direct}
+}
+function intervals(bands){
+ const v=bands.flatMap(r=>r.slice(1)).filter(Number.isFinite),left=Math.min(...v,0),right=Math.max(...v,1),span=right-left;
+ const px=n=>n===Infinity?322:n===-Infinity?72:82+230*(n-left)/span;
+ let s='<svg viewBox="0 0 338 '+(bands.length*38+26)+'" role="img" aria-label="Allowed slope per group and intersection">';
+ const text=(x,y,v,color='#425b66',align='start',sz=11)=>'<text x="'+x+'" y="'+y+'" font-size="'+sz+'" text-anchor="'+align+'" fill="'+color+'">'+v+'</text>';
+ for(let i=0;i<bands.length;i++){
+  const [name,a,b]=bands[i],y=19+38*i,col=a>b+1e-10?'#98400c':name==='Joint'?'#006958':'#326580';
+  s+=text(1,y+4,name,col,'start',12);
+  s+='<path d="M72 '+y+'H322" stroke="#dce6e9" stroke-width="5" stroke-linecap="round"/>';
+  if(a>b+1e-10)s+=text(194,y-4,'No overlap',col,'middle');
+  else{
+   s+='<path d="M'+px(a)+' '+y+'H'+px(b)+'" stroke="'+col+'" stroke-width="6" stroke-linecap="round"/>';
+   s+=text(197,y-7,fmt(a,3)+' to '+fmt(b,3),col,'middle');
+  }
+ }
+ s+=text(82,bands.length*38+9,fmt(left,2),'#526975','middle')+text(197,bands.length*38+9,'Slope s','#526975','middle')+text(312,bands.length*38+9,fmt(right,2),'#526975','middle');
+ byId('chart').innerHTML=s+'</svg>'
+}
+function update(){
+ const v=value(),now=data().filter(r=>keep.has(r.id)).map(r=>({...r,a:r.a*(tab===2?v:1),e:r.e*(tab===2?v:1)}));
+ byId('display').textContent=v.toFixed(tab===2?2:3);
+ byId('counter').textContent=now.length+' of '+rows.length+' readings retained';
+ const r=solve(now),{lo,hi,ok,L,U,lp,hp,lin,uin,bands,direct}=r;
+ let title,body,bad=!ok;
+ const explain=(a,b)=>a.length?a.join(' and '):b;
+ let guide='Lower slope bound from '+explain(lp,tab===2?'the assumed nonnegative slope':'no active pair')+'. Upper bound from '+explain(hp,'no active pair')+'.';
+ if(direct)guide='The two rows '+direct.join(' and ')+' conflict independently of the allowed slope.';
+ if(!ok){title='No common fit';body=direct?'Two rows rule out every slope.':'A shared slope would have to be at least '+fmt(lo)+' and at most '+fmt(hi)+'.';}
+ else if(tab===0){title='A common fit exists';body='Allowed slope from '+fmt(lo)+' to '+fmt(hi)+'. '+(now.length===4?'The first overlap occurs at a halfwidth of 0.25.':'One point alone leaves a group’s slope free.')}
+ else if(!Number.isFinite(U-L)){title='No finite guarantee';body='The target level or slope is insufficiently constrained.';bad=true}
+ else{
+  const h=(U-L)/2,f=10**h;
+  bad=tab===1?h>.3125+1e-9:f>1.4+1e-9;
+  title=tab===1?(bad?'Outside tolerance':'Within tolerance'):(bad?'Wider than a factor of 1.40':'Within a factor of 1.40');
+  body=(tab===2?'Log halo mass':'Predicted z')+' from '+fmt(L,5)+' to '+fmt(U,5)+'. Midpoint '+fmt((L+U)/2,5)+'. '+(tab===1?'Worst error '+fmt(h,5)+'.':'Worst factor '+fmt(f,4)+'.');
+  guide+=' The lower and upper levels use '+lin+' and '+uin+', respectively.';
+ }
+ byId('result').className=bad?'fail':'';
+ byId('mobile').classList.toggle('bad',bad);byId('mobile').textContent=title+' · '+body;mobile();byId('verdict').textContent=title;byId('reason').textContent=body;byId('rule').textContent=guide;
+ intervals([...bands,['Joint',direct?1:lo,direct?0:hi]]);
+ byId('legend').textContent='Each bar shows slopes allowed by one group. Joint gives their intersection. The ∞ symbol marks an open-ended range.'+(tab===2?' The 1.40 threshold was chosen after the calculation.':'');
+ return r
+}
+document.querySelectorAll('[data-tab]').forEach(b=>b.onclick=()=>choose(+b.dataset.tab));
+byId('reset').onclick=()=>choose(tab);
+byId('all').onclick=()=>{keep=new Set(rows.map(r=>r.id));renderRows();update()};
+byId('core').onclick=()=>{keep=new Set(core);renderRows();update()};
+byId('four').onclick=()=>{keep=new Set(core.slice(0,4));byId('scale').value=1;renderRows();update()};
+byId('scale').oninput=update;
+choose(0);
+</script></body></html>

@@ -14,6 +14,12 @@ history=json.loads(pathlib.Path("data/history.json").read_text())
 e=lambda s:html.escape(str(s),quote=True)
 # Research question, observed/proved pattern, verification scope, implementation detail.
 C={
+"bm-2026-12-26/shared-slope":(
+    "Determine how many original readings can expose inconsistent measurements or preserve a prediction interval.",
+    "With one shared slope, four readings can be required for conflict and six for precision. The general bounds are 2d + 2 and 4d + 2.",
+    "Conditional affine models. Checked 80 subsets, constructions in dimensions 1 through 10, 400 generated systems and two exploratory galaxy applications. No causal halo mechanism is established.",
+    "Research paper, interactive explorer, evidence ZIP and the same Python programs, CSV inputs, checksums and results as individual files."
+),
 'bm-2026-12-25':("Reconcile independent mathematical results, test joint receiver and inverse boundaries, and replay archived observations.","Preserve exact joint state, dependence and original reading identities; test where gravity or marginal summaries cannot identify hidden state.","49 scoped runs, seven pinned NOAA model replays, independent parallel research checks. No physical mechanism claimed.","Standalone proofs, programs, compact results, complete seven NOAA ledgers and protocols, machine-readable release manifest."),
 'bm-2026-12-24':("Test unknown boundaries in Passport, group and moment receivers, shared-law geometry and ideal inverse profiles.","Preserve dependence, joint evidence, deletion-resilient certificates and exact scope; marginal constraints can leave distinct outcomes.","48 scoped runs; seven pinned NOAA replays with hypothetical receiver conditions. Ideal spherical models are synthetic, not new physical evidence.","Standalone proofs, programs, raw outputs, seven full lossless ledgers and manifest."),
 'bm-2026-12-23':("Test exact Passport coding boundaries, shared drift and source constraints, persistent-law posterior bounds, and nested alert execution.","Distinguish shared versus separately fitted laws, and preserve joint compatibility and necessary receipt information.","47 scoped runs, four pinned NOAA replays with hypothetical drift and weights; ideal optical and toy transport controls are synthetic, not physical evidence.","Standalone proofs, programs, complete raw outputs, three lossless full NOAA archives and manifest."),

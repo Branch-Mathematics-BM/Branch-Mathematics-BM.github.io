@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<base href="/">
+<title>Four readings for a conflict, six for a prediction · Branch Mathematics</title>
+<meta name="description" content="Eleven derivations connect BM, GURF, Passport Mathematics and SHGD. Test the sharp evidence bounds interactively and reproduce a conditional example with 55 galaxies.">
+<meta name="theme-color" content="#071018">
+<link rel="canonical" href="https://branch-mathematics-bm.github.io/research/shared-slope-2026-12-26/">
+<link rel="stylesheet" href="/assets/styles.css?v=20261125">
+<style>
+@media(min-width:901px){.nav .brand{flex-shrink:0}.nav .navlinks{gap:2px}.nav .navlinks a{padding-inline:7px}}
+.study{max-width:1050px}
+.study .hero{padding:50px 0 24px}
+.study h1{font-size:clamp(2.35rem,5vw,4.5rem);max-width:21ch;text-wrap:balance;line-height:1.05}
+.study .hero p{max-width:70ch}
+.study .section{padding:25px 0}
+.study .section h2{font-size:clamp(1.6rem,3vw,2.2rem)}
+.study .counts{display:flex;align-items:center;gap:1.3rem;padding:1.2rem 1.4rem}
+.study .counts b{font-size:3.5rem;line-height:1;letter-spacing:-.05em;color:var(--accent2)}
+.study .counts strong{font-size:1.12rem}
+.study .counts p{margin-bottom:0}
+.study .map{list-style:none;padding:0;counter-reset:step}
+.study .map li{display:grid;grid-template-columns:2.2rem minmax(12rem,1fr) 2fr 3rem;gap:1rem;align-items:baseline;padding:13px 0;border-bottom:1px solid var(--line);color:#bed2de;counter-increment:step}
+.study .map li::before{content:counter(step,decimal-leading-zero);color:var(--accent2);font-weight:800}
+.study .map strong{color:var(--text)}
+.study .map a{white-space:nowrap;text-align:right}
+.study summary{cursor:pointer;font-weight:700;color:var(--accent)}
+.study .refs{display:flex;gap:.5rem 1.4rem;flex-wrap:wrap}
+.study p,.study li{max-width:90ch}
+.study .map li{max-width:none}
+.study .card h3{line-height:1.3}
+.study .small{color:#adc1d0}
+.study .btn{margin-top:0}
+.study .section:last-child{padding-bottom:50px}
+@media(max-width:720px){.study .hero{padding-top:30px}.study .counts{grid-column:1/-1}.study .map li{grid-template-columns:1.75rem 1fr 2.7rem;gap:.25rem .6rem}.study .map span{grid-column:2/4}.study .map a{grid-column:3;grid-row:1}.study .hero-actions .btn{width:100%;text-align:center}}
+</style>
+</head>
+<body>
+<div data-site-header></div>
+<main class="wrap study">
+<div class="breadcrumbs"><a href="/research.html">Research</a> / Shared slopes</div>
+<header class="hero">
+<div class="eyebrow">Research note · <time datetime="2026-12-26">26 December 2026</time></div>
+<h1>How many readings do you need?</h1>
+<p>Suppose several sensors share a slope, but each has its own zero point. Every three readings can agree while four contradict each other. To pin down both ends of a prediction, you may need six.</p>
+<div class="hero-actions">
+<a class="btn primary" href="/downloads/bm-2026-12-26/shared-slope/BM_GURF_PM_SHGD_2026-12-26_Explorer.html">Try the explorer</a>
+<a class="btn" href="/downloads/bm-2026-12-26/shared-slope/BM_GURF_PM_SHGD_2026-12-26.pdf">Read the paper · 12-page PDF</a>
+<a class="btn" href="/downloads/bm-2026-12-26/shared-slope/BM_GURF_PM_SHGD_2026-12-26_Evidence.zip" download>Download code and data · ZIP</a>
+</div>
+</header>
+<section class="section" aria-labelledby="bounds">
+<h2 id="bounds">Two questions, two evidence bounds</h2>
+<div class="grid">
+<div class="card wide counts"><b>4</b><div><strong>Can the readings fit?</strong><p>Two readings can set a minimum slope. A second pair can force the maximum below it.</p></div></div>
+<div class="card wide counts"><b>6</b><div><strong>How precise is the prediction?</strong><p>Two pairs can limit the slope while two further readings set the target group’s level.</p></div></div>
+</div>
+<p>These are sharp worst-case counts for one shared slope. With <i>d</i> shared linear coefficients, fixed inputs, a separate free baseline for each group and bounded measurement bands, at most <strong>2<i>d</i> + 2</strong> original readings expose a conflict. At most <strong>4<i>d</i> + 2</strong> preserve both endpoints of a finite prediction interval for one specified target. Both bounds can be attained when enough groups are available.</p>
+<details class="callout"><summary>Why can the prediction require more evidence?</summary>
+<p>To prove a conflict, compare the allowed baselines within each group. Each comparison uses two readings and restricts the shared coefficients. In one dimension the largest lower limit and smallest upper limit decide whether the ranges overlap.</p>
+<p>To preserve a prediction, first keep the target group's baseline. For one shared slope, three readings can be needed for the lower endpoint and three different readings for the upper endpoint. Remove any one of them in the six-reading example. A fit still exists, but the uncertainty grows.</p>
+<p><a href="/downloads/bm-2026-12-26/shared-slope/BM_GURF_PM_SHGD_2026-12-26.pdf#page=8">Read the general proof using Helly’s theorem</a> · <a href="/downloads/bm-2026-12-26/shared-slope/BM_GURF_PM_SHGD/results/all_subsets.csv">Inspect all 80 subsets of the two examples</a></p>
+</details>
+<p class="small">The argument builds on <a href="/downloads/bm-2026-12-19/shared_slope_separate_offsets_certificate_116/proof.md">Run 116</a> and <a href="/downloads/bm-2026-12-23/sharp_grouped_affine_helly_bound_288/proof.md">Run 288</a>. When the number of groups is fixed, Run 288 gives a tighter conflict bound in some cases. The frozen BM foundation and numbered theorem registry remain unchanged.</p>
+</section>
+<section class="section" aria-labelledby="connections">
+<h2 id="connections">Eleven derivations across four frameworks</h2>
+<p><a href="/branch-mathematics.html">Branch Mathematics (BM)</a> tracks the distinctions a task needs. The <a href="/gurf.html">General Unified Response Framework (GURF)</a> describes the responses compatible with a record. <a href="/passports.html">Passport Mathematics (PM)</a> specifies when a receiver may rely on a result. Singularity Halo Gravity Duality (SHGD) asks whether a central object or its history could account for an extended gravitational response.</p>
+<p class="small">Six pairs, four triples and one four-way result. Page links open the corresponding derivations in the paper.</p>
+<ol class="map">
+<li><strong>GURF + BM</strong><span>Which responses survive a change of representation?</span><a href="/downloads/bm-2026-12-26/shared-slope/BM_GURF_PM_SHGD_2026-12-26.pdf#page=2" aria-label="GURF + BM, PDF page 2">p. 2</a></li>
+<li><strong>GURF + PM</strong><span>What is the smallest guaranteed error?</span><a href="/downloads/bm-2026-12-26/shared-slope/BM_GURF_PM_SHGD_2026-12-26.pdf#page=2" aria-label="GURF + PM, PDF page 2">p. 2</a></li>
+<li><strong>GURF + SHGD</strong><span>Which sources can produce the same circular acceleration?</span><a href="/downloads/bm-2026-12-26/shared-slope/BM_GURF_PM_SHGD_2026-12-26.pdf#page=3" aria-label="GURF + SHGD, PDF page 3">p. 3</a></li>
+<li><strong>BM + PM</strong><span>Can two accepted reports describe a single state?</span><a href="/downloads/bm-2026-12-26/shared-slope/BM_GURF_PM_SHGD_2026-12-26.pdf#page=2" aria-label="BM + PM, PDF page 2">p. 2</a></li>
+<li><strong>BM + SHGD</strong><span>Can radial shape be separated from source strength?</span><a href="/downloads/bm-2026-12-26/shared-slope/BM_GURF_PM_SHGD_2026-12-26.pdf#page=3" aria-label="BM + SHGD, PDF page 3">p. 3</a></li>
+<li><strong>SHGD + PM</strong><span>What independent evidence would test a source law?</span><a href="/downloads/bm-2026-12-26/shared-slope/BM_GURF_PM_SHGD_2026-12-26.pdf#page=3" aria-label="SHGD + PM, PDF page 3">p. 3</a></li>
+<li><strong>GURF + BM + PM</strong><span>How many additional messages meet a tolerance?</span><a href="/downloads/bm-2026-12-26/shared-slope/BM_GURF_PM_SHGD_2026-12-26.pdf#page=4" aria-label="GURF + BM + PM, PDF page 4">p. 4</a></li>
+<li><strong>GURF + PM + SHGD</strong><span>How far can two uncertain readings predict?</span><a href="/downloads/bm-2026-12-26/shared-slope/BM_GURF_PM_SHGD_2026-12-26.pdf#page=4" aria-label="GURF + PM + SHGD, PDF page 4">p. 4</a></li>
+<li><strong>GURF + BM + SHGD</strong><span>Which departures from a power law can be detected?</span><a href="/downloads/bm-2026-12-26/shared-slope/BM_GURF_PM_SHGD_2026-12-26.pdf#page=5" aria-label="GURF + BM + SHGD, PDF page 5">p. 5</a></li>
+<li><strong>BM + PM + SHGD</strong><span>When can four readings expose a conflict?</span><a href="/downloads/bm-2026-12-26/shared-slope/BM_GURF_PM_SHGD_2026-12-26.pdf#page=5" aria-label="BM + PM + SHGD, PDF page 5">p. 5</a></li>
+<li><strong>All four</strong><span>Which readings preserve a prediction and its range of use?</span><a href="/downloads/bm-2026-12-26/shared-slope/BM_GURF_PM_SHGD_2026-12-26.pdf#page=6" aria-label="All four, PDF page 6">p. 6</a></li>
+</ol>
+</section>
+<section class="section" aria-labelledby="applications">
+<h2 id="applications">Two galaxy tests</h2>
+<div class="grid">
+<article class="card wide">
+<span class="status conditional">Conditional fit</span>
+<h3>Six rows set both limits in a 55-galaxy table</h3>
+<p>For a hypothetical central mass of ten billion solar masses, six rows preserve the entire modeled interval from <a href="https://arxiv.org/pdf/2105.10508#page=3">Marasco et al., Table 1</a>. Removing any one widens the interval. Removing any other single row leaves it unchanged.</p>
+<p>This uses a nonnegative shared slope, four measurement-method baselines and the globular-cluster baseline for the prediction. The model fails when the reported uncertainties are treated as hard limits. The six-row example doubles those limits on both axes.</p>
+<p><a href="/downloads/bm-2026-12-26/shared-slope/BM_GURF_PM_SHGD_2026-12-26.pdf#page=9">Read the assumptions</a> · <a href="/downloads/bm-2026-12-26/shared-slope/BM_GURF_PM_SHGD/results/precision_deletions.csv">Check every deletion</a></p>
+</article>
+<article class="card wide">
+<span class="status open">Exploratory fit</span>
+<h3>Does the extra pull follow 1/r?</h3>
+<p>In 25 of 29 previously studied <a href="https://arxiv.org/abs/1606.09251">SPARC</a> galaxies, the squared-speed residual rises from the measured point nearest the radial midpoint to the outermost point. A strict 1/r residual acceleration would make that quantity constant.</p>
+<p>Allowing a shared exponent improves the descriptive fit. Changing the first radius also changes the best exponent. Each galaxy has a freely fitted amplitude, so this comparison cannot identify what produced the response.</p>
+<p><a href="/downloads/bm-2026-12-26/shared-slope/BM_GURF_PM_SHGD_2026-12-26.pdf#page=11">Read the radial test</a> · <a href="/downloads/bm-2026-12-26/shared-slope/BM_GURF_PM_SHGD/results/radial_summary.csv">Compare radius choices</a></p>
+</article>
+</div>
+<p class="callout warn"><strong>Scope.</strong> The evidence bounds are mathematical results under the stated assumptions. The galaxy tests do not establish SHGD, identify the physical origin of a halo or validate an independent forecast.</p>
+</section>
+<section class="section" aria-labelledby="replay">
+<h2 id="replay">Reproduce the checks</h2>
+<p>The archive includes the inputs, Python scripts, exact examples and computed tables. Run the programs in the order shown in the <a href="/downloads/bm-2026-12-26/shared-slope/BM_GURF_PM_SHGD/README.md">reproduction guide</a>. The independent linear program checks examples with one through ten shared coefficients and 400 additional generated systems.</p>
+<div class="refs"><a href="/downloads/bm-2026-12-26/shared-slope/BM_GURF_PM_SHGD_2026-12-26_Evidence.zip" download>Complete evidence ZIP</a><a href="/downloads/bm-2026-12-26/shared-slope/BM_GURF_PM_SHGD/model.py">Analytic calculation</a><a href="/downloads/bm-2026-12-26/shared-slope/BM_GURF_PM_SHGD/verify.py">Independent verification</a><a href="/data.html#collection-bm-2026-12-26-shared-slope">Raw data catalog</a></div>
+</section>
+</main>
+<div data-site-footer></div>
+<script src="/assets/site.js?v=20261226"></script>
+</body></html>
