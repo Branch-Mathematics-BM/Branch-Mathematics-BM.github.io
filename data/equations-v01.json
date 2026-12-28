@@ -1,0 +1,276 @@
+{
+  "type": "registry",
+  "schema": "bm-reference-0.1",
+  "catalog": [
+    {
+      "id": "BM-REF-013",
+      "name": "Tree realization",
+      "formula": "Real(N)= {x: x_out=phi_b(x_in), inputs∈D_b, for every interaction b}",
+      "domain": "typed network; actual native equations and admissible domains",
+      "meaning": "all interactions must hold in one joint assignment",
+      "example": "FOIL four product nodes feed sum; Boolean x=1-x cannot close",
+      "failure": "a cyclic network may have zero or multiple realizations",
+      "source": "Frozen V1 §2 architecture and native-sector integrity"
+    },
+    {
+      "id": "BM-REF-014",
+      "name": "Root and lawful graft",
+      "formula": "D=D_E∩E^{-1}(A_P); G_{E,P}(x)=E(x) iff x∈D and ker(E|D)⊆ker(T|D) for the declared global export contract",
+      "domain": "declared deterministic export domain; receiver admission A_P includes all stated authorization/evidence gates; global admitted domain D fixed before evaluating",
+      "meaning": "export accepted only if defined, authorized and sufficient for declared task",
+      "example": "volume-only export can answer volume but cannot recover cylinder radius",
+      "failure": "type alone or numerical sufficiency alone is not lawful admission; check provenance/authority separately",
+      "source": "Frozen V1 §2; PM receiver contract; additive finite specialization"
+    },
+    {
+      "id": "BM-REF-015",
+      "name": "Seed initialization and quotient update",
+      "formula": "s0=q(x0); s_{t+1}=f_bar_a(s_t); output=D(s_t)",
+      "domain": "deterministic finite stable quotient; all future receiver tasks/transition availability retained",
+      "meaning": "initial state plus descended rules supports a complete declared future execution",
+      "example": "store the class of both stock counts, then withdraw via reduced lookup",
+      "failure": "if receipt loses available-operation distinction it is not a sufficient Seed for that task",
+      "source": "Frozen V1 §§4–5,9; Seed remains a named candidate structure except scoped native theorem"
+    },
+    {
+      "id": "BM-REF-016",
+      "name": "Tree degree stability across lawful rebranching",
+      "formula": "B(x,t)=Σ(v_i^0+Σt_j u_ij)x^i; C_k(t) coefficients from ALG-REF-003; deg_x T≤2 for all t iff C_3..C_6 vanish at 0, ±e_i, e_i+e_j",
+      "domain": "real affine coefficient family; fixed quadratic outer rule, parameter t ranges R^p or a set with interior (probe polynomial outside range allowed symbolically)",
+      "meaning": "distinguish exact cancellation of currently coupled branches from cancellation stable throughout the declared change family",
+      "example": "shared cubic perturbation preserves (B1−B2)^2, independent cubic increments do not",
+      "failure": "testing one baseline or a coordinate-only scan misses mixed terms; restrictive nonlinear parameter domain changes test",
+      "source": "polynomial identity theorem and unisolvent quadratic test; additive BM degree contract"
+    },
+    {
+      "id": "BM-REF-001",
+      "name": "Exact receiver recovery",
+      "formula": "T=D∘R iff ker R⊆ker T",
+      "domain": "sets; total deterministic maps; D lives on realized R(X)",
+      "meaning": "same receipt must give same requested answer",
+      "example": "R(a,b)=a+b can recover the total but not a",
+      "failure": "same sum from (1,2),(2,1), distinct a",
+      "source": "Frozen V1 §3; classical factorization"
+    },
+    {
+      "id": "BM-REF-002",
+      "name": "Joint task obligations",
+      "formula": "E_Q=∩_{T∈Q} ker T",
+      "domain": "set-indexed task family",
+      "meaning": "merge only when all required answers agree",
+      "example": "sum and first component together recover both inputs",
+      "failure": "sum only cannot recover component",
+      "source": "Frozen V1 §3"
+    },
+    {
+      "id": "BM-REF-003",
+      "name": "Autonomous update",
+      "formula": "R∘f=f_bar∘R iff ker R⊆ker(R∘f)",
+      "domain": "total deterministic transition; tagged applicability for partial f",
+      "meaning": "update receipt without re-reading native state",
+      "example": "count increment when no saturation uses current count",
+      "failure": "equal sums, decrement allowed on only one state",
+      "source": "Frozen V1 §5"
+    },
+    {
+      "id": "BM-REF-004",
+      "name": "Exactification",
+      "formula": "E*=∩_{w∈A*}(f_w×f_w)^{-1}(E_Q∩ker R_legacy)",
+      "domain": "finite deterministic alphabet, all legal continuation words, including empty word; tagged partial failures",
+      "meaning": "coarsest future-safe equivalence",
+      "example": "two stock bins with same total but different withdrawal histories",
+      "failure": "current output partition need not be stable",
+      "source": "Frozen V1 §4; classical state minimization"
+    },
+    {
+      "id": "BM-REF-005",
+      "name": "Minimum width",
+      "formula": "N=|X/E*|; b_min=ceil(log_2 N); ell_min=ceil(log_q N)",
+      "domain": "nonempty finite quotient, arbitrary fixed-length injective labels, q≥2; no mandated redundancy or regularity",
+      "meaning": "choose minimum symbol count from distinguishable behavior",
+      "example": "4, 5, 9 classes need 2, 3, 4 bits",
+      "failure": "5 classes cannot fit 4 binary codes; error correction may increase width",
+      "source": "V1 exactification + elementary pigeonhole"
+    },
+    {
+      "id": "BM-REF-006",
+      "name": "Additional memory given known visible code",
+      "formula": "A_min=max_{r∈R(X)} |{[x]_{E*}:R(x)=r}|; b=ceil(log_2 A_min)",
+      "domain": "finite state, initializer can see native x, visible R known; E* includes legacy output",
+      "meaning": "reuse auxiliary labels across visible fibres",
+      "example": "visible total 2 with three stock allocations needs 2 extra bits",
+      "failure": "extra memory initialized from R alone cannot recover a missing distinction",
+      "source": "Frozen V1 §9"
+    },
+    {
+      "id": "BM-REF-007",
+      "name": "Partial operation",
+      "formula": "T_tilde(x)=T(x) for x∈D_T, else ⊥",
+      "domain": "partial task/transition, definedness retained",
+      "meaning": "unavailable is different from numeric zero",
+      "example": "slope vertical undefined; flow withdrawal not allowed",
+      "failure": "zero slope is horizontal, not vertical",
+      "source": "Frozen V1 §§3,5"
+    },
+    {
+      "id": "BM-REF-008",
+      "name": "Changing contract descent",
+      "formula": "E_v⊆(f×f)^(-1)(E_w)",
+      "domain": "typed transitions between finite or arbitrary carriers; preserve definedness",
+      "meaning": "current class must map to one next-contract class",
+      "example": "expiry of an old requirement can merge classes",
+      "failure": "later demanding first bin after storing only total",
+      "source": "Frozen V1 §5"
+    },
+    {
+      "id": "BM-REF-009",
+      "name": "Dimension/refinement width",
+      "formula": "N_new=Σ_{C∈X/E_old} r_C; b_new=ceil(log_2 N_new)",
+      "domain": "new state space projects surjectively to old, retains every old behavior; r_C counts new classes mapping to C",
+      "meaning": "new dimension costs only when it creates a new required distinction",
+      "example": "two independent 3-valued coordinates, each needed =>9 classes=>4 bits",
+      "failure": "without retaining old task new quotient need not refine old",
+      "source": "V1 §4 + counting; additive result"
+    },
+    {
+      "id": "BM-REF-010",
+      "name": "Branch-local interface",
+      "formula": "x_i~x_i′ iff B(x_i,c_-i)=B(x_i′,c_-i) for all lawful Cartesian contexts",
+      "domain": "independent Cartesian contexts; all local receiver behavior declared",
+      "meaning": "each branch must be substitutable independently",
+      "example": "parity of two bits needs one centralized bit but two local bits",
+      "failure": "correlated contexts may allow smaller interface",
+      "source": "Frozen V1 §§6,9"
+    },
+    {
+      "id": "BM-REF-011",
+      "name": "Unrestricted approximate scalar recovery",
+      "formula": "e_min=max_r (max T(fibre_r)-min T(fibre_r))/2",
+      "domain": "finite nonempty fibres, scalar real output, absolute worst-case error, unrestricted decoder",
+      "meaning": "optimal decoder midpoint; half-range unavoidable",
+      "example": "same receipt with possible values 2,6 => output 4, max error 2",
+      "failure": "constrained decoder or vector norms change optimum",
+      "source": "V1 §7; classical Chebyshev radius"
+    },
+    {
+      "id": "BM-REF-012",
+      "name": "Error-resilient binary width",
+      "formula": "b_min=min{b:A_2(b,d)≥N}; d=2t+e+1 for t errors and e known erasures",
+      "domain": "fixed binary block code, every listed corruption allowed, arbitrary codebook; A_2 maximum code size",
+      "meaning": "memory alone not enough; codewords must have disjoint receive sets",
+      "example": "2-bit width for 4 classes cannot correct 1 flipped bit; 5 bits can",
+      "failure": "plain ceil(log2 N) omits error model",
+      "source": "classical Hamming-distance criterion; additive BM placement"
+    },
+    {
+      "id": "ALG-REF-001",
+      "name": "FOIL",
+      "formula": "(a+b)(c+d)=ac+ad+bc+bd",
+      "domain": "ring distributivity; preserve multiplication order in noncommutative rings",
+      "meaning": "four products combined by addition",
+      "example": "(x+2)(x+3)=x²+5x+6",
+      "failure": "retaining only value at x=0 loses coefficients",
+      "source": "classical distributivity"
+    },
+    {
+      "id": "ALG-REF-002",
+      "name": "Polynomial product",
+      "formula": "c_k=Σ_{i+j=k} a_i b_j",
+      "domain": "univariate polynomials with commuting indeterminate over ring; retain coefficient multiplication order",
+      "meaning": "each output coefficient has all contributing products",
+      "example": "[2,1]*[3,1]=[6,5,1]",
+      "failure": "different degrees or leading cancellation must be retained",
+      "source": "classical convolution"
+    },
+    {
+      "id": "ALG-REF-003",
+      "name": "Quadratic Tree on cubic Branches",
+      "formula": "C_k=Σ_{i+j=k}v_i^T A v_j+b^T v_k+c·1_{k=0}; degree≤2 iff C_3=C_4=C_5=C_6=0",
+      "domain": "real B(x)=Σ_{i=0}^3 v_i x^i; symmetric A; v_k=0 for k>3; x ranges an interval",
+      "meaning": "degree of actual composition, not merely maximum of branch degrees",
+      "example": "B=(x³+x,x³); A=[[1,-1],[-1,1]]; T=x²",
+      "failure": "A=I and any nonzero v3 yields degree six",
+      "source": "classical polynomial expansion; exact BM tree contract"
+    },
+    {
+      "id": "ALG-REF-004",
+      "name": "Polynomial observation requirement",
+      "formula": "P(x)=Σ_j P(x_j)Π_{i≠j}(x-x_i)/(x_j-x_i)",
+      "domain": "field, degree≤d, d+1 distinct abscissae",
+      "meaning": "full polynomial behavior determined by d+1 samples",
+      "example": "quadratic needs three distinct points",
+      "failure": "two points admit the difference k(x-x1)(x-x2)",
+      "source": "classical Lagrange interpolation"
+    },
+    {
+      "id": "GEO-REF-001",
+      "name": "Inner product and Euclidean norm",
+      "formula": "u·v=Σu_i v_i; ||u||²=u·u",
+      "domain": "real Euclidean vectors, same dimension, compatible units",
+      "meaning": "signed interaction and squared length",
+      "example": "(3,4)·(3,4)=25",
+      "failure": "different units require metric/scaling; non-Euclidean metric differs",
+      "source": "classical Euclidean inner product"
+    },
+    {
+      "id": "GEO-REF-002",
+      "name": "Pythagoras with exact applicability",
+      "formula": "||u+v||²=||u||²+||v||²+2u·v; equality without cross-term iff u·v=0",
+      "domain": "real inner-product space; positive lengths for triangle",
+      "meaning": "right triangle formula applies only after orthogonality check",
+      "example": "u=(3,0),v=(0,4), c=5",
+      "failure": "u=v=(1,0), c²=4 not 2",
+      "source": "Euclid Elements I.47; inner product extension"
+    },
+    {
+      "id": "GEO-REF-003",
+      "name": "Euclidean distance",
+      "formula": "d(p,q)=sqrt(Σ(q_i-p_i)²)",
+      "domain": "real Euclidean space, orthonormal coordinate system, common length units",
+      "meaning": "distance independent of coordinate translation",
+      "example": "(1,2) to (4,6) gives 5",
+      "failure": "oblique coordinates require metric/cross terms",
+      "source": "classical Euclidean metric"
+    },
+    {
+      "id": "GEO-REF-004",
+      "name": "Slope and implicit line",
+      "formula": "m=Δy/Δx (Δx≠0); (x-x0)Δy=(y-y0)Δx",
+      "domain": "distinct points in real affine plane; slope chart only where Δx≠0",
+      "meaning": "implicit line handles vertical orientation",
+      "example": "(1,1),(1,5) => x=1; slope undefined",
+      "failure": "coincident points do not define a unique line",
+      "source": "classical analytic geometry"
+    },
+    {
+      "id": "GEO-REF-005",
+      "name": "Square and circle",
+      "formula": "square A=a²,P=4a; circle A=πr²,C=2πr",
+      "domain": "nonnegative lengths in Euclidean plane, same length units; perimeter of zero shape degenerates",
+      "meaning": "size derived from shape and radius; units area vs length",
+      "example": "r=2 gives A=4π,C=4π",
+      "failure": "equal numerical value does not equate unlike dimensions",
+      "source": "classical Euclidean geometry"
+    },
+    {
+      "id": "GEO-REF-006",
+      "name": "Right circular cylinder",
+      "formula": "V=πr²h; S_closed=2πr(r+h)",
+      "domain": "r,h>0; constant cross section perpendicular to axis; closed ends for S",
+      "meaning": "volume from cross-sectional area times height; surface adds two discs to unrolled rectangle",
+      "example": "r=2,h=12 and r=4,h=3 both V=48π,S=56π",
+      "failure": "V and S together need not determine r,h; open ends or varying radius change formula",
+      "source": "classical volume by Cavalieri/integration, area by development"
+    },
+    {
+      "id": "GEO-REF-007",
+      "name": "Variable circular cross section / conical frustum",
+      "formula": "V=π∫_0^h r(z)^2 dz; linear r gives V=πh(a²+ab+b²)/3",
+      "domain": "r(z)≥0, integrable square; frustum uses linear radius and perpendicular circular cross sections",
+      "meaning": "shape-specific volume; preserve mean of squared radius, not square of mean",
+      "example": "a=1,b=3,h=3 gives V=13π, average radius shortcut 12π",
+      "failure": "equal mean radius does not determine volume when variance differs",
+      "source": "classical integration; exact receiver distinction"
+    }
+  ]
+}

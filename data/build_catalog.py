@@ -14,6 +14,8 @@ history=json.loads(pathlib.Path("data/history.json").read_text())
 e=lambda s:html.escape(str(s),quote=True)
 # Research question, observed/proved pattern, verification scope, implementation detail.
 C={
+    "bm-2026-12-28":("Derive the equations actually forced by structural and native response contracts; test unknown boundaries.","Exact widths, mixed-degree Trees, algebraic common-law Roots, labelled repair and conditional inverse stress/geometry.","48 scoped verified runs; pure mathematics and conditional conventional physics, no new physical law or observational confirmation.","Proof, original source and compact output, full lossless raw replays and machine-readable manifest."),
+    "equation-handbook":("Provide a human construction reference and machine-readable equation registries while preserving each prior edition.","469 references separate BM structural contracts from standard equations.","46 cumulative checked editions; original representative equation overview retained byte-for-byte. No claim of universal mathematical completion.","Static handbook editions, exact JSON registries, links to proofs, source programs, and raw outputs."),
     "bm-2026-12-27":("Derive and independently verify response, access and mathematical model boundaries without assuming physical hypotheses.","Exact receipts, limiting ratio hierarchies, conditional force geometry and optical recovery discriminate compatible states and specified access limits.","49 scoped verified runs, including all four framework combinations and regulated finite operator cases. No new physical law or empirical SHGD validation.","Proofs, original runnable programs and original compact outputs, lossless full replays, numeric control repeats where necessary and run manifest."),
     "bm-2026-12-26":("Derive and adversarially test the four mathematical frameworks independently and in compatible combinations; compare shared response models and retain executable evidence.","Joint constraints, stable receipts, and independent evidence gates reveal distinctions missed by marginal summaries; conventional flat-speed comparisons remain stronger on the retrospective aggregate.","49 scoped verified runs, including four pinned NOAA replays, two retrospective SPARC comparisons and independently matched report evidence. No new gravity mechanism demonstrated.","Proofs, runnable programs, original compact results, losslessly compressed full traces where available, protocols and run manifest."),
 "bm-2026-12-26/shared-slope":(
@@ -68,6 +70,7 @@ C["bm-2026-12-18"]=("Test which receiver answers survive ambiguous links, constr
 C["bm-2026-12-18"]=("Test which receiver answers survive ambiguous links, constrained laws, and incomplete observations.", "Equivalence can fail under a law switch, joint receipt, or alternate interpretation of missing data.", "47 scoped runs: 44 mathematical/synthetic programs and 3 NOAA archive programs; no new physics or field validation.", "Standalone proof, source and exact stdout; two compressed per-window records and a machine-readable run manifest.")
 C["archive-bundles"]=("Provide original release bundles without extracting or rewriting their contents.",None,None,"Public repository downloads.")
 def group(p):
+    if p=="equations.html" or p.startswith("equations-") or p.startswith("data/equations-v"):return "equation-handbook"
     x=p.split("/")
     if x[0]=="downloads":
         if len(x)==2:return "archive-bundles"
@@ -95,7 +98,7 @@ for rawrow in raw.split(b"\0"):
     if not rawrow:continue
     left, pathb=rawrow.split(b"\t",1); mode, typ, blob=left.decode().split(); p=pathb.decode()
     if typ!="blob" or mode not in {"100644","100755"}:continue
-    if not (p.startswith(roots) or p in runtime or p in support):continue
+    if not (p.startswith(roots) or p in runtime or p in support or p=="equations.html" or p.startswith("equations-") or p.startswith("data/equations-v")):continue
     if any(x.startswith(".") for x in p.split("/")):continue
     file=git("cat-file","blob",blob); uri=quote(p,safe="/")
     rows.append(dict(path=p,collection=group(p),kind=kind(p),format=pathlib.PurePosixPath(p).suffix.lstrip("."),bytes=len(file),

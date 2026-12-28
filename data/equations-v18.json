@@ -1,0 +1,2008 @@
+{
+  "type": "registry",
+  "schema": "bm-reference-1.0",
+  "catalog": [
+    {
+      "id": "BM-REF-013",
+      "name": "Tree realization",
+      "formula": "Real(N)= {x: x_out=phi_b(x_in), inputs∈D_b, for every interaction b}",
+      "domain": "typed network; actual native equations and admissible domains",
+      "meaning": "all interactions must hold in one joint assignment",
+      "example": "FOIL four product nodes feed sum; Boolean x=1-x cannot close",
+      "failure": "a cyclic network may have zero or multiple realizations",
+      "source": "Frozen V1 §2 architecture and native-sector integrity"
+    },
+    {
+      "id": "BM-REF-014",
+      "name": "Root and lawful graft",
+      "formula": "D=D_E∩E^{-1}(A_P); G_{E,P}(x)=E(x) iff x∈D and ker(E|D)⊆ker(T|D) for the declared global export contract",
+      "domain": "declared deterministic export domain; receiver admission A_P includes all stated authorization/evidence gates; global admitted domain D fixed before evaluating",
+      "meaning": "export accepted only if defined, authorized and sufficient for declared task",
+      "example": "volume-only export can answer volume but cannot recover cylinder radius",
+      "failure": "type alone or numerical sufficiency alone is not lawful admission; check provenance/authority separately",
+      "source": "Frozen V1 §2; PM receiver contract; additive finite specialization"
+    },
+    {
+      "id": "BM-REF-015",
+      "name": "Seed initialization and quotient update",
+      "formula": "s0=q(x0); s_{t+1}=f_bar_a(s_t); output=D(s_t)",
+      "domain": "deterministic finite stable quotient; all future receiver tasks/transition availability retained",
+      "meaning": "initial state plus descended rules supports a complete declared future execution",
+      "example": "store the class of both stock counts, then withdraw via reduced lookup",
+      "failure": "if receipt loses available-operation distinction it is not a sufficient Seed for that task",
+      "source": "Frozen V1 §§4–5,9; Seed remains a named candidate structure except scoped native theorem"
+    },
+    {
+      "id": "BM-REF-016",
+      "name": "Tree degree stability across lawful rebranching",
+      "formula": "B(x,t)=Σ(v_i^0+Σt_j u_ij)x^i; C_k(t) coefficients from ALG-REF-003; deg_x T≤2 for all t iff C_3..C_6 vanish at 0, ±e_i, e_i+e_j",
+      "domain": "real affine coefficient family; fixed quadratic outer rule, parameter t ranges R^p or a set with interior (probe polynomial outside range allowed symbolically)",
+      "meaning": "distinguish exact cancellation of currently coupled branches from cancellation stable throughout the declared change family",
+      "example": "shared cubic perturbation preserves (B1−B2)^2, independent cubic increments do not",
+      "failure": "testing one baseline or a coordinate-only scan misses mixed terms; restrictive nonlinear parameter domain changes test",
+      "source": "polynomial identity theorem and unisolvent quadratic test; additive BM degree contract"
+    },
+    {
+      "id": "BM-REF-001",
+      "name": "Exact receiver recovery",
+      "formula": "T=D∘R iff ker R⊆ker T",
+      "domain": "sets; total deterministic maps; D lives on realized R(X)",
+      "meaning": "same receipt must give same requested answer",
+      "example": "R(a,b)=a+b can recover the total but not a",
+      "failure": "same sum from (1,2),(2,1), distinct a",
+      "source": "Frozen V1 §3; classical factorization"
+    },
+    {
+      "id": "BM-REF-002",
+      "name": "Joint task obligations",
+      "formula": "E_Q=∩_{T∈Q} ker T",
+      "domain": "set-indexed task family",
+      "meaning": "merge only when all required answers agree",
+      "example": "sum and first component together recover both inputs",
+      "failure": "sum only cannot recover component",
+      "source": "Frozen V1 §3"
+    },
+    {
+      "id": "BM-REF-003",
+      "name": "Autonomous update",
+      "formula": "R∘f=f_bar∘R iff ker R⊆ker(R∘f)",
+      "domain": "total deterministic transition; tagged applicability for partial f",
+      "meaning": "update receipt without re-reading native state",
+      "example": "count increment when no saturation uses current count",
+      "failure": "equal sums, decrement allowed on only one state",
+      "source": "Frozen V1 §5"
+    },
+    {
+      "id": "BM-REF-004",
+      "name": "Exactification",
+      "formula": "E*=∩_{w∈A*}(f_w×f_w)^{-1}(E_Q∩ker R_legacy)",
+      "domain": "finite deterministic alphabet, all legal continuation words, including empty word; tagged partial failures",
+      "meaning": "coarsest future-safe equivalence",
+      "example": "two stock bins with same total but different withdrawal histories",
+      "failure": "current output partition need not be stable",
+      "source": "Frozen V1 §4; classical state minimization"
+    },
+    {
+      "id": "BM-REF-005",
+      "name": "Minimum width",
+      "formula": "N=|X/E*|; b_min=ceil(log_2 N); ell_min=ceil(log_q N)",
+      "domain": "nonempty finite quotient, arbitrary fixed-length injective labels, q≥2; no mandated redundancy or regularity",
+      "meaning": "choose minimum symbol count from distinguishable behavior",
+      "example": "4, 5, 9 classes need 2, 3, 4 bits",
+      "failure": "5 classes cannot fit 4 binary codes; error correction may increase width",
+      "source": "V1 exactification + elementary pigeonhole"
+    },
+    {
+      "id": "BM-REF-006",
+      "name": "Additional memory given known visible code",
+      "formula": "A_min=max_{r∈R(X)} |{[x]_{E*}:R(x)=r}|; b=ceil(log_2 A_min)",
+      "domain": "finite state, initializer can see native x, visible R known; E* includes legacy output",
+      "meaning": "reuse auxiliary labels across visible fibres",
+      "example": "visible total 2 with three stock allocations needs 2 extra bits",
+      "failure": "extra memory initialized from R alone cannot recover a missing distinction",
+      "source": "Frozen V1 §9"
+    },
+    {
+      "id": "BM-REF-007",
+      "name": "Partial operation",
+      "formula": "T_tilde(x)=T(x) for x∈D_T, else ⊥",
+      "domain": "partial task/transition, definedness retained",
+      "meaning": "unavailable is different from numeric zero",
+      "example": "slope vertical undefined; flow withdrawal not allowed",
+      "failure": "zero slope is horizontal, not vertical",
+      "source": "Frozen V1 §§3,5"
+    },
+    {
+      "id": "BM-REF-008",
+      "name": "Changing contract descent",
+      "formula": "E_v⊆(f×f)^(-1)(E_w)",
+      "domain": "typed transitions between finite or arbitrary carriers; preserve definedness",
+      "meaning": "current class must map to one next-contract class",
+      "example": "expiry of an old requirement can merge classes",
+      "failure": "later demanding first bin after storing only total",
+      "source": "Frozen V1 §5"
+    },
+    {
+      "id": "BM-REF-009",
+      "name": "Dimension/refinement width",
+      "formula": "N_new=Σ_{C∈X/E_old} r_C; b_new=ceil(log_2 N_new)",
+      "domain": "new state space projects surjectively to old, retains every old behavior; r_C counts new classes mapping to C",
+      "meaning": "new dimension costs only when it creates a new required distinction",
+      "example": "two independent 3-valued coordinates, each needed =>9 classes=>4 bits",
+      "failure": "without retaining old task new quotient need not refine old",
+      "source": "V1 §4 + counting; additive result"
+    },
+    {
+      "id": "BM-REF-010",
+      "name": "Branch-local interface",
+      "formula": "x_i~x_i′ iff B(x_i,c_-i)=B(x_i′,c_-i) for all lawful Cartesian contexts",
+      "domain": "independent Cartesian contexts; all local receiver behavior declared",
+      "meaning": "each branch must be substitutable independently",
+      "example": "parity of two bits needs one centralized bit but two local bits",
+      "failure": "correlated contexts may allow smaller interface",
+      "source": "Frozen V1 §§6,9"
+    },
+    {
+      "id": "BM-REF-011",
+      "name": "Unrestricted approximate scalar recovery",
+      "formula": "e_min=max_r (max T(fibre_r)-min T(fibre_r))/2",
+      "domain": "finite nonempty fibres, scalar real output, absolute worst-case error, unrestricted decoder",
+      "meaning": "optimal decoder midpoint; half-range unavoidable",
+      "example": "same receipt with possible values 2,6 => output 4, max error 2",
+      "failure": "constrained decoder or vector norms change optimum",
+      "source": "V1 §7; classical Chebyshev radius"
+    },
+    {
+      "id": "BM-REF-012",
+      "name": "Error-resilient binary width",
+      "formula": "b_min=min{b:A_2(b,d)≥N}; d=2t+e+1 for t errors and e known erasures",
+      "domain": "fixed binary block code, every listed corruption allowed, arbitrary codebook; A_2 maximum code size",
+      "meaning": "memory alone not enough; codewords must have disjoint receive sets",
+      "example": "2-bit width for 4 classes cannot correct 1 flipped bit; 5 bits can",
+      "failure": "plain ceil(log2 N) omits error model",
+      "source": "classical Hamming-distance criterion; additive BM placement"
+    },
+    {
+      "id": "ALG-REF-001",
+      "name": "FOIL",
+      "formula": "(a+b)(c+d)=ac+ad+bc+bd",
+      "domain": "ring distributivity; preserve multiplication order in noncommutative rings",
+      "meaning": "four products combined by addition",
+      "example": "(x+2)(x+3)=x²+5x+6",
+      "failure": "retaining only value at x=0 loses coefficients",
+      "source": "classical distributivity"
+    },
+    {
+      "id": "ALG-REF-002",
+      "name": "Polynomial product",
+      "formula": "c_k=Σ_{i+j=k} a_i b_j",
+      "domain": "univariate polynomials with commuting indeterminate over ring; retain coefficient multiplication order",
+      "meaning": "each output coefficient has all contributing products",
+      "example": "[2,1]*[3,1]=[6,5,1]",
+      "failure": "different degrees or leading cancellation must be retained",
+      "source": "classical convolution"
+    },
+    {
+      "id": "ALG-REF-003",
+      "name": "Quadratic Tree on cubic Branches",
+      "formula": "C_k=Σ_{i+j=k}v_i^T A v_j+b^T v_k+c·1_{k=0}; degree≤2 iff C_3=C_4=C_5=C_6=0",
+      "domain": "real B(x)=Σ_{i=0}^3 v_i x^i; symmetric A; v_k=0 for k>3; x ranges an interval",
+      "meaning": "degree of actual composition, not merely maximum of branch degrees",
+      "example": "B=(x³+x,x³); A=[[1,-1],[-1,1]]; T=x²",
+      "failure": "A=I and any nonzero v3 yields degree six",
+      "source": "classical polynomial expansion; exact BM tree contract"
+    },
+    {
+      "id": "ALG-REF-004",
+      "name": "Polynomial observation requirement",
+      "formula": "P(x)=Σ_j P(x_j)Π_{i≠j}(x-x_i)/(x_j-x_i)",
+      "domain": "field, degree≤d, d+1 distinct abscissae",
+      "meaning": "full polynomial behavior determined by d+1 samples",
+      "example": "quadratic needs three distinct points",
+      "failure": "two points admit the difference k(x-x1)(x-x2)",
+      "source": "classical Lagrange interpolation"
+    },
+    {
+      "id": "GEO-REF-001",
+      "name": "Inner product and Euclidean norm",
+      "formula": "u·v=Σu_i v_i; ||u||²=u·u",
+      "domain": "real Euclidean vectors, same dimension, compatible units",
+      "meaning": "signed interaction and squared length",
+      "example": "(3,4)·(3,4)=25",
+      "failure": "different units require metric/scaling; non-Euclidean metric differs",
+      "source": "classical Euclidean inner product"
+    },
+    {
+      "id": "GEO-REF-002",
+      "name": "Pythagoras with exact applicability",
+      "formula": "||u+v||²=||u||²+||v||²+2u·v; equality without cross-term iff u·v=0",
+      "domain": "real inner-product space; positive lengths for triangle",
+      "meaning": "right triangle formula applies only after orthogonality check",
+      "example": "u=(3,0),v=(0,4), c=5",
+      "failure": "u=v=(1,0), c²=4 not 2",
+      "source": "Euclid Elements I.47; inner product extension"
+    },
+    {
+      "id": "GEO-REF-003",
+      "name": "Euclidean distance",
+      "formula": "d(p,q)=sqrt(Σ(q_i-p_i)²)",
+      "domain": "real Euclidean space, orthonormal coordinate system, common length units",
+      "meaning": "distance independent of coordinate translation",
+      "example": "(1,2) to (4,6) gives 5",
+      "failure": "oblique coordinates require metric/cross terms",
+      "source": "classical Euclidean metric"
+    },
+    {
+      "id": "GEO-REF-004",
+      "name": "Slope and implicit line",
+      "formula": "m=Δy/Δx (Δx≠0); (x-x0)Δy=(y-y0)Δx",
+      "domain": "distinct points in real affine plane; slope chart only where Δx≠0",
+      "meaning": "implicit line handles vertical orientation",
+      "example": "(1,1),(1,5) => x=1; slope undefined",
+      "failure": "coincident points do not define a unique line",
+      "source": "classical analytic geometry"
+    },
+    {
+      "id": "GEO-REF-005",
+      "name": "Square and circle",
+      "formula": "square A=a²,P=4a; circle A=πr²,C=2πr",
+      "domain": "nonnegative lengths in Euclidean plane, same length units; perimeter of zero shape degenerates",
+      "meaning": "size derived from shape and radius; units area vs length",
+      "example": "r=2 gives A=4π,C=4π",
+      "failure": "equal numerical value does not equate unlike dimensions",
+      "source": "classical Euclidean geometry"
+    },
+    {
+      "id": "GEO-REF-006",
+      "name": "Right circular cylinder",
+      "formula": "V=πr²h; S_closed=2πr(r+h)",
+      "domain": "r,h>0; constant cross section perpendicular to axis; closed ends for S",
+      "meaning": "volume from cross-sectional area times height; surface adds two discs to unrolled rectangle",
+      "example": "r=2,h=12 and r=4,h=3 both V=48π,S=56π",
+      "failure": "V and S together need not determine r,h; open ends or varying radius change formula",
+      "source": "classical volume by Cavalieri/integration, area by development"
+    },
+    {
+      "id": "GEO-REF-007",
+      "name": "Variable circular cross section / conical frustum",
+      "formula": "V=π∫_0^h r(z)^2 dz; linear r gives V=πh(a²+ab+b²)/3",
+      "domain": "r(z)≥0, integrable square; frustum uses linear radius and perpendicular circular cross sections",
+      "meaning": "shape-specific volume; preserve mean of squared radius, not square of mean",
+      "example": "a=1,b=3,h=3 gives V=13π, average radius shortcut 12π",
+      "failure": "equal mean radius does not determine volume when variance differs",
+      "source": "classical integration; exact receiver distinction"
+    },
+    {
+      "id": "BM-REF-017",
+      "name": "Linear factorization and actual descended equations",
+      "formula": "C=DR iff ker R⊆ker C iff row C⊆row R; RA_a=F_aR ⇒ y'=F_ay+Rb_a",
+      "domain": "matrices over a field, full vector state, total known affine actions; y=Rx",
+      "meaning": "construct the decoder and update, not just a rank count",
+      "example": "For conserved total R=(1,0,1), matrix transfer gives RA=R, so reduced update is identity",
+      "failure": "state-dependent availability, unknown action or offset requires a revised contract; rank alone does not establish lawful admission",
+      "source": "Frozen V1 §§3–6; classical duality and linear factorization; exact scoped affine update"
+    },
+    {
+      "id": "BM-REF-018",
+      "name": "Future row-space and exact termination",
+      "formula": "V₀=row C; Vₖ₊₁=Vₖ+ΣₐVₖAₐ; V*=span{rows(CA_w)}; strict expansions≤n−rank C",
+      "domain": "finite collection of total declared linear/affine actions, full F^n, receiver knows the action word",
+      "meaning": "retain precisely the covectors needed by every allowed continuation",
+      "example": "C=e₁ᵀ,A=E₁₂,B=E₂₃; needed CA B=e₃ᵀ, missing from separate powers",
+      "failure": "different action words or restricted allowed words require a different receiver; separate-mode powers can undercount",
+      "source": "Frozen V1 exactification; classical observability and switched systems (Kalman 1963, Petreczky et al. 2013)"
+    },
+    {
+      "id": "BM-REF-019",
+      "name": "Minimum linear continuation dimension and finite code width",
+      "formula": "r=dim V*; min linear dim=r; F_q: N=q^r, b_min=ceil(log₂(q^r))",
+      "domain": "full finite-dimensional field-native carrier with all same-word outputs required, unrestricted finite code on finite field only",
+      "meaning": "rank forces dimension; cardinality forces bits",
+      "example": "Over F₂ rank 3 requires 3 bits; over F₃ rank 3 requires 5 bits",
+      "failure": "real coordinates do not imply bits; arbitrary noncontinuous real encoder dimension is not bounded by linear rank",
+      "source": "V1 §§4–6,9; observable quotient and rank-nullity; additive BM width placement"
+    },
+    {
+      "id": "BM-REF-020",
+      "name": "Additional dimensions given an initial legacy map",
+      "formula": "d=rank([R₀;R])−rank R₀=rank(R|ker R₀); F_q: extra labels=q^d",
+      "domain": "R basis of future row-space, given exact linear R₀x at initialization, only future task reconstruction required",
+      "meaning": "count new independent distinctions in each legacy completion fibre",
+      "example": "Given old stock coordinate m and output m+n, need n; when all old coordinates known use rank of new columns",
+      "failure": "if legacy R₀ must also evolve autonomously, extra may be larger; do not count irrelevant dimensions",
+      "source": "V1 receiver and memory; rank-nullity specialization (508 BM-REF-006/009)"
+    },
+    {
+      "id": "BM-REF-021",
+      "name": "Autonomous retained legacy equation",
+      "formula": "H*=closure(row[C;R₀],{Aₐ}); d_auto=dim H*−rank R₀≥d; equality iff span(row R₀,V*) invariant",
+      "domain": "same full affine state, exact legacy output R₀x retained and updated at every step",
+      "meaning": "an initially supplied value and a maintained value are different receiver obligations",
+      "example": "m+n conserved, known m; future m needs hidden transfer h, raising extra dimension from 1 to 2",
+      "failure": "externally refreshed or intermittent legacy values may change requirement",
+      "source": "V1 §§4–6,9; additive invariant-subspace legacy contract"
+    },
+    {
+      "id": "BM-REF-022",
+      "name": "Independent Branch receipt initialization",
+      "formula": "Pᵢ coordinate projection; rᵢ=dim(V*Pᵢ); initial local dimensions Σᵢrᵢ; F_q separate bits Σᵢceil(log₂(q^{rᵢ}))",
+      "domain": "full Cartesian block state, independently encoded local initial receipts, central receiver of all labels can reconstruct outputs for any word",
+      "meaning": "a cross-Branch total may need more local information than one central receipt",
+      "example": "m+n requires one central dimension but two independently stored initial coordinates m,n",
+      "failure": "initially sufficient local labels may not update; correlated state spaces or shared side information change lower bound",
+      "source": "V1 §9 Branch-local interface; additive linear block specialization"
+    },
+    {
+      "id": "BM-REF-023",
+      "name": "Autonomous independently encoded Branches",
+      "formula": "W*=closure(row C,{Aₐ}∪{Pᵢ}); min local dims Σᵢdim(W*Pᵢ)=dim W*; F_q each local needs q^{dim(W*Pᵢ)} labels",
+      "domain": "full Cartesian block state, product of independent local receipts, joint old labels available for exact update and output; projections enforce separability, not extra physical actions",
+      "meaning": "least simultaneous action-invariant and block-decomposable row-space",
+      "example": "(m',h',n')=(m+h,h,n−h); total conserved; central rank 1, initial local 2, autonomous local 3",
+      "failure": "autonomous using only each own label or prohibited cross-Branch communication is a stronger contract; static local span may fail dynamically",
+      "source": "V1 exactification/locality; additive simultaneous invariance proof, not historical novelty"
+    },
+    {
+      "id": "ALG-REF-005",
+      "name": "Matrix multiplication and composition order",
+      "formula": "(AB)ᵢⱼ=ΣₖAᵢₖBₖⱼ; (A∘B)x=ABx",
+      "domain": "compatible matrices over a field; column states",
+      "meaning": "columns and rows contract over the shared dimension; multiplication order tracks action order",
+      "example": "E₁₂E₂₃=E₁₃ but E₂₃E₁₂=0",
+      "failure": "incompatible dimensions undefined; AB need not equal BA",
+      "source": "classical matrix algebra"
+    },
+    {
+      "id": "ALG-REF-006",
+      "name": "Rank-nullity and affine linear fibres",
+      "formula": "dim ker M+rank M=n; M⁻¹(y)=x₀+ker M when y=Mx₀",
+      "domain": "finite-dimensional vector spaces over a field; only realizable y",
+      "meaning": "each independent row constraint reduces completion dimension by one",
+      "example": "sum of three coordinates leaves two free directions",
+      "failure": "unrealized y has empty fibre, not a vector space; nonlinear constraints need different tools",
+      "source": "classical linear algebra"
+    },
+    {
+      "id": "ALG-REF-007",
+      "name": "Cayley-Hamilton single-action stack",
+      "formula": "χ_A(A)=0; span{CAᵏ:k≥0}=row stack(C,CA,…,CA^{n−1})",
+      "domain": "one square n×n matrix A over a field, compatible C",
+      "meaning": "powers past n−1 add no independent rows for one fixed action",
+      "example": "2×2 matrix obeys its quadratic characteristic polynomial",
+      "failure": "separate characteristic polynomials do not remove mixed words of several matrices",
+      "source": "classical Cayley-Hamilton theorem and Kalman observability"
+    },
+    {
+      "id": "ALG-REF-008",
+      "name": "Block affine composition",
+      "formula": "x'₁=A₁₁x₁+A₁₂x₂+b₁; x'₂=A₂₁x₁+A₂₂x₂+b₂",
+      "domain": "two compatible coordinate blocks in an affine state update",
+      "meaning": "off-diagonal maps can expose previously hidden coordinates",
+      "example": "transfer h changes both m and n with opposite signs",
+      "failure": "independent block labels do not establish independent dynamics; dimensions, units and admissibility must match",
+      "source": "classical block matrix multiplication"
+    },
+    {
+      "id": "BM-REF-024",
+      "name": "Smooth receiver descent",
+      "formula": "T=D∘R ⇔ T constant on each R-fibre; with connected fibres, ⇔ ker dRₓ ⊆ ker dTₓ everywhere",
+      "domain": "surjective smooth submersion R:M→N; smooth task T",
+      "meaning": "hidden tangent directions cannot change the task; globally check entire fibres",
+      "example": "R=(u²+v²,z), away from axis: −v T_u+u T_v=0 is the exact gate",
+      "failure": "x² on nonzero real x loses sign despite full derivative rank; R=x³,T=x² has a nonsmooth decoder",
+      "source": "Classical smooth quotient (Lee Ch. 4, Thm. 4.30); BM-REF-001 in smooth setting"
+    },
+    {
+      "id": "BM-REF-025",
+      "name": "Local minimum smooth dimension",
+      "formula": "rank dHₓ ≤ rank dRₓ ≤ dim N; constant-rank H of rank r admits locally r coordinates",
+      "domain": "H joint smooth task, H=D∘R; attainment under local constant rank",
+      "meaning": "independent differential directions force local dimension",
+      "example": "circle identity task has rank 1; a local angular coordinate suffices",
+      "failure": "global single real coordinate fails on a circle; carrier dimension ≠ globally valid real coordinates",
+      "source": "Classical constant-rank theorem and chain rule; BM receiver specialization"
+    },
+    {
+      "id": "BM-REF-026",
+      "name": "Smooth autonomous action",
+      "formula": "R∘f=F∘R ⇔ R∘f constant on R-fibres; connected submersion: ker dRₓ⊆ker d(R∘f)ₓ",
+      "domain": "smooth total action f:M→M and R as BM-REF-024",
+      "meaning": "each declared action must descend; current sufficiency does not guarantee future execution",
+      "example": "R=(x,y+xz); f=(x+1,y−z,z) yields F=(x+1,s)",
+      "failure": "f=(x+1,y,z) needs hidden z for s'=s+z; guards separate",
+      "source": "BM-REF-003 specialization using classical smooth descent"
+    },
+    {
+      "id": "BM-REF-027",
+      "name": "Exact continuous-time projection",
+      "formula": "dRₓ Xₓ=Y_{R(x)} ⇔ local flows commute with R on common existence times",
+      "domain": "smooth vector fields and smooth submersion; Y exists if left side fibre constant",
+      "meaning": "projected velocity must be a receiver-only task",
+      "example": "xdot=1,ydot=−z,zdot=0 gives (xdot,sdot)=(1,0) for s=y+xz",
+      "failure": "different hidden velocities defeat autonomous flow; not a global existence claim",
+      "source": "Standard related vector fields and ODE uniqueness; BM continuation"
+    },
+    {
+      "id": "BM-REF-028",
+      "name": "Nonlinear polynomial receiver space",
+      "formula": "R=(x,s=y+xz); LT=T_z−xT_y=0 ⇔ T=D(x,s); deg≤d basis xⁱsʲ with i+2j≤d; dim=(m+1)(d+1−m), m=floor(d/2)",
+      "domain": "real full Cartesian domain; polynomial T for degree count, smooth T for derivative gate; y and xz comparable units",
+      "meaning": "weighted degree determines recoverable task-space basis",
+      "example": "d=2 supports 1,x,x²,s (four-dimensional task space); xz alone not recoverable",
+      "failure": "different R or constrained domain changes dimension; task-space dimension is not bit width",
+      "source": "Run510 explicit section, adapted coordinates and leading monomials"
+    },
+    {
+      "id": "BM-REF-029",
+      "name": "Degree cancellation under changing leading subspace",
+      "formula": "u∈U=im P: C₄=uᵀAu always zero ⇔ PᵀAP=0; given this, some C₃≠0 with unrestricted v ⇔ AP≠0",
+      "domain": "symmetric real A, homogeneous subspace of quadratic leading coefficients, unrestricted v for existence",
+      "meaning": "shared coefficient changes preserve quartic cancellation on isotropic subspace",
+      "example": "A=diag(1,−1), U=span(1,1), v=(1,0) yields cubic for nonzero u",
+      "failure": "if v∈U no cubic; independent open variation of u forces A=0; existence not uniform nonzero cubic",
+      "source": "Polarization of quadratic form; Run510 structural degree stability"
+    },
+    {
+      "id": "BM-REF-030",
+      "name": "Discrete versus continuous affine nonlinear reduction",
+      "formula": "s=y+xz; x'=ax+b,z'=kz+d,y'=ey+fx+gz+h: ak=e,bk+g=0. Vector field with same coefficients: a+k=e,b+g=0.",
+      "domain": "full R³; discrete action versus continuous derivatives",
+      "meaning": "actual execution law determines closure",
+      "example": "discrete s'=es+(ad+f)x+bd+h; continuous sdot=es+(f+d)x+h",
+      "failure": "multiplication and flow derivative not interchangeable; outside gates z needed",
+      "source": "Run510 substitution and product differentiation"
+    },
+    {
+      "id": "ALG-REF-009",
+      "name": "Quadratic Tree on quadratic Branches",
+      "formula": "B=ux²+vx+w, τ(y)=yᵀAy+bᵀy+c; C₄=uᵀAu, C₃=2uᵀAv, C₂=vᵀAv+2uᵀAw+bᵀu, C₁=2vᵀAw+bᵀv, C₀=wᵀAw+bᵀw+c. Exactly cubic ⇔ C₄=0,C₃≠0.",
+      "domain": "real scalar x, vector Branches degree≤2, symmetric quadratic outer form",
+      "meaning": "effective Tree degree follows coefficient cancellation",
+      "example": "(x²+x)²−(x²)²=2x³+x²",
+      "failure": "sum of squares gives degree four; linear Tree cannot exceed degree two",
+      "source": "Standard polynomial expansion; Run510 finite-difference replay"
+    },
+    {
+      "id": "ALG-REF-010",
+      "name": "Mixed-degree feasibility for quadratic forms",
+      "formula": "τ(B) cubic ⇒ A indefinite; any symmetric indefinite A admits some B of degree≤2 with cubic τ∘B. deg(f∘g)=deg(f)deg(g) for nonconstant scalar polynomials.",
+      "domain": "real symmetric A; existential vector composition; scalar composition over a field",
+      "meaning": "semidefinite outer quadratic cannot cancel quartic while retaining cubic",
+      "example": "A=diag(1,−1), B=(x²+x,x²); scalar square of quadratic has degree 4",
+      "failure": "indefinite does not guarantee cubic for fixed B; at least two effective coordinates",
+      "source": "Standard spectral decomposition and leading coefficient algebra; Run510 proof"
+    },
+    {
+      "id": "CALC-REF-001",
+      "name": "Differential and chain rule",
+      "formula": "dTₓ(h)=J_T(x)h; J(D∘R)(x)=J_D(R(x))J_R(x)",
+      "domain": "differentiable maps with compatible domains and coordinates",
+      "meaning": "compose differential through each native Branch in Tree order",
+      "example": "derivative of (x²+x)² is 2(x²+x)(2x+1)",
+      "failure": "nondifferentiable inputs excluded; Jacobians local",
+      "source": "Classical multivariable calculus"
+    },
+    {
+      "id": "CALC-REF-002",
+      "name": "Product and quotient rules",
+      "formula": "(uv)'=u'v+uv'; (u/v)'=(u'v−uv')/v²",
+      "domain": "differentiable scalar u,v; quotient only where v≠0",
+      "meaning": "differentiate native product and quotient without redefining arithmetic",
+      "example": "d(x/(1+x²))/dx=(1−x²)/(1+x²)²",
+      "failure": "denominator zero undefined; separate extension requires proof",
+      "source": "Classical differential calculus"
+    },
+    {
+      "id": "BM-REF-031",
+      "name": "Joint distance realization and forced dimension",
+      "formula": "D symmetric hollow; Gᵢⱼ=(Dᵢ₀+Dⱼ₀−Dᵢⱼ)/2; realizable in Rᵈ ⇔ G⪰0 and rank G≤d; min dimension rank G",
+      "domain": "labelled squared distances, real Euclidean carrier; coincident points allowed unless excluded",
+      "meaning": "all distances must satisfy one joint Gram representation",
+      "example": "four equally distant points have rank 3, cannot all lie in R² despite valid triangles",
+      "failure": "incomplete, noisy, unlabelled or non-Euclidean distance data need different contracts",
+      "source": "Schoenberg distance geometry; anchored Gram proof in Run511"
+    },
+    {
+      "id": "BM-REF-032",
+      "name": "Shape and orientation receiver",
+      "formula": "D(P)=D(Q) ⇔ Qᵢ=O Pᵢ+t, OᵀO=I; if affine rank=d, sign det of labelled independent d-tuple distinguishes two SO(d) classes; rank<d: one class",
+      "domain": "full labelled distance list in oriented Rᵈ, d≥1",
+      "meaning": "distances preserve shape, not absolute pose; retain sign only for orientation-sensitive tasks",
+      "example": "(0,0),(3,0),(0,±4): same distances, signed double area ±12",
+      "failure": "absolute position/rotation not fixed by sign; rank deficiency removes distinct proper-motion classes",
+      "source": "Gram-preserving isometry extension; Run511 receiver specialization"
+    },
+    {
+      "id": "BM-REF-033",
+      "name": "Exact anchor location fibre",
+      "formula": "vᵢ=aᵢ−a₀; vᵢ·p=(q₀+||vᵢ||²−qᵢ)/2, p∈S=span vᵢ; x=p+h, h∈S⊥, ||h||²=ρ=q₀−||p||²",
+      "domain": "known anchor positions, exact nonnegative squared readings, Euclidean domain; linear consistency required",
+      "meaning": "hidden fibre empty, singleton or sphere according to ρ and codimension k=d−dim S",
+      "example": "two anchors in plane typically leave two mirror positions; ρ=0 gives one",
+      "failure": "negative ρ, inconsistent anchor equations, or k=0 with ρ>0 make empty fibre",
+      "source": "Native squared-distance subtraction and orthogonal projection"
+    },
+    {
+      "id": "BM-REF-034",
+      "name": "Exact one-new-anchor squared range",
+      "formula": "w=a−a₀, c=q₀+||w||²−2w·p, L=2√ρ||w⊥||; q=c if L=0, q∈{c±L} if k=1 and L>0, q∈[c−L,c+L] if k≥2",
+      "domain": "nonempty BM-REF-033 fibre and one known prospective anchor",
+      "meaning": "hidden dimension determines interval versus isolated endpoints",
+      "example": "reference 0, q₀=4, new anchor 1 in R¹: only 1 or 9; in plane every value 1..9",
+      "failure": "an interval-only check admits false interior readings in codimension 1; no noise claim",
+      "source": "Cauchy–Schwarz and exact sphere attainability; Run511"
+    },
+    {
+      "id": "BM-REF-035",
+      "name": "Coupled prospective range receiver",
+      "formula": "W rows wᵢ⊥; t=(c−q)/2. feasible iff t∈im W, η=tᵀ(WWᵀ)^+t≤ρ, and η=ρ if rank W=k. New residual norm²=ρ−η.",
+      "domain": "nonempty exact location fibre, common hidden h, orthonormal hidden coordinates",
+      "meaning": "all new readings must admit one hidden completion; not independent scalar intervals",
+      "example": "unit circle; squared ranges 0 to (1,0) and 0 to (0,1) separately feasible, jointly impossible",
+      "failure": "rank-aware pseudoinverse needed; separate range gates can falsely accept joint profile",
+      "source": "Orthogonal least-norm solution and sphere constraint; Run511 derived joint receiver"
+    },
+    {
+      "id": "GEO-REF-008",
+      "name": "Cosine and sine laws",
+      "formula": "c²=a²+b²−2ab cos θ; a/sin A=b/sin B=c/sin C for nondegenerate Euclidean triangle",
+      "domain": "a,b>0 for angle definition, nondegenerate triangle for sine-law quotient",
+      "meaning": "sides and their angles derived from inner product and equal triangle areas",
+      "example": "3-4-5 triangle cos of right angle is 0",
+      "failure": "zero side or degenerate angle cannot use zero denominator",
+      "source": "Classical Euclidean trigonometry"
+    },
+    {
+      "id": "GEO-REF-009",
+      "name": "Determinant area and squared Heron identity",
+      "formula": "Δ=det[u,v]; area=|Δ|/2; 16 area²=2(AB+BC+CA)−A²−B²−C², A,B,C squared sides",
+      "domain": "plane triangle, oriented determinant requires an agreed oriented frame",
+      "meaning": "unsigned area fixed by lengths, sign needs orientation",
+      "example": "3-4-5 triangle area 6, signed double area ±12",
+      "failure": "invalid squared sides may yield negative right-hand side; zero area means dependence",
+      "source": "Classical determinant and Heron identities"
+    },
+    {
+      "id": "GEO-REF-010",
+      "name": "Gram volume",
+      "formula": "Volₖ²=det(VᵀV); simplex Volₖ=√det(VᵀV)/k!; full-dim signed parallelepiped volume det V",
+      "domain": "k≤d real Euclidean vectors; k-dimensional intrinsic volume; ordered oriented frame for sign",
+      "meaning": "Gram determinant measures actual independent geometric extent",
+      "example": "three orthogonal unit vectors have volume 1, tetrahedron volume 1/6",
+      "failure": "dependent vectors have zero k-volume; signed volume not recovered from Gram",
+      "source": "Classical Gram determinant and simplex volume"
+    },
+    {
+      "id": "BM-REF-036",
+      "name": "Stochastic word and evidence receipt",
+      "formula": "x_w=M_w p; ℓ_w=1ᵀx_w; posterior=x_w/ℓ_w only if ℓ_w>0; task c x_w/ℓ_w",
+      "domain": "finite hidden states, known actions, nonnegative M_{a,o}, Σ_o M column-stochastic",
+      "meaning": "preserve evidence and task masses before conditional normalization",
+      "example": "a word of zero likelihood gives undefined posterior, not a zero task",
+      "failure": "action order matters; unknown or drifting law not covered",
+      "source": "Classical HMM forward formula and typed receiver"
+    },
+    {
+      "id": "BM-REF-037",
+      "name": "Minimal stochastic linear continuation",
+      "formula": "V*=span row(C M_w)=least invariant closure; R M_{a,o}=F_{a,o}R, C=ER; r=dim V* minimum homogeneous linear dimension",
+      "domain": "C includes 1ᵀ and declared tasks; full cone of unnormalized masses; known finite matrices",
+      "meaning": "one joint continuation receipt preserves all word mass and likelihood tasks",
+      "example": "strict closure rounds ≤n−rank C; y'=F y yields native masses Ey",
+      "failure": "signed coefficient realization need not be a nonnegative Markov kernel; actual image domain matters",
+      "source": "Classical automata equivalence/PSR; BM receiver specialization"
+    },
+    {
+      "id": "BM-REF-038",
+      "name": "Normalized stochastic free coordinates",
+      "formula": "min free affine dimension r−1 on full prior simplex; y'=(F y)/(F y)₁ with first y coordinate=1 if next evidence positive",
+      "domain": "V* of BM-REF-037; normalized priors; preserve future likelihood and tasks; R first row 1ᵀ",
+      "meaning": "normalization removes a known constant coordinate, not accumulated evidence history",
+      "example": "rank r=3 needs two free normalized coordinates",
+      "failure": "if cumulative likelihood also needed keep its mass or use unnormalized receipt; zero denominator undefined",
+      "source": "Affine rank-nullity and normalized predictive representation"
+    },
+    {
+      "id": "BM-REF-039",
+      "name": "Predictive equality versus strong lumpability",
+      "formula": "R eᵢ=R eⱼ iff all declared word outputs equal; partition strongly lumpable iff Σ_{k∈B}M_{a,o}(k,i)=Σ_{k∈B}M_{a,o}(k,j) for every common-source class i,j and destination B",
+      "domain": "finite known stochastic matrices, partition refines current task values",
+      "meaning": "predictive equivalence may be weaker than autonomous aggregate probability update",
+      "example": "s,t prefix observation 0 then equivalent mixture; s goes to w, t to u/v; class sums differ",
+      "failure": "do not replace a predictive row quotient by an unjustified Markov class chain",
+      "source": "Run512 explicit five-state witness; conventional probabilistic automata and lumpability"
+    },
+    {
+      "id": "BM-REF-040",
+      "name": "Nonconstant conditional ratio exact affine width",
+      "formula": "q=c p/(l p), H=ker A∩ker 1ᵀ; nonconstant q: exact iff H⊆ker c∩ker l; min affine dimension rank([1ᵀ;l;c])−1",
+      "domain": "full prior simplex, l≥0, 0≤c≤l, c not proportional to l; receipt A p+b; retain undefined tag",
+      "meaning": "scalar conditional task may force two independent masses through any affine receipt",
+      "example": "l=(1,1,0), c=(1,0,0): exactly two affine coordinates, not one",
+      "failure": "arbitrary nonlinear static ratio encoding or restricted priors not covered",
+      "source": "Run512 cross-multiplication along interior fibre, exact grid replay"
+    },
+    {
+      "id": "BM-REF-041",
+      "name": "Constant conditional ratio and zero-face guard",
+      "formula": "c=k l; S={i:lᵢ>0}; exact status iff no h∈ker A∩ker 1ᵀ has h_S≥0 and some h_S>0; mixed support needs one affine coordinate, empty/full support zero",
+      "domain": "full simplex, affine receipt; l=0 always undefined, positive evidence ratio constant",
+      "meaning": "preserving defined status need not preserve numerical likelihood",
+      "example": "l=c=(1,1,0), A=(1,2,0) preserves guard but can lose actual mass",
+      "failure": "constant-ratio output alone cannot justify forgetting undefined status; more likelihood tasks change requirement",
+      "source": "Run512 zero-face cone proof"
+    },
+    {
+      "id": "PROB-REF-001",
+      "name": "Finite probability and inclusion-exclusion",
+      "formula": "pᵢ≥0, Σpᵢ=1; P(A)=Σ_{i∈A}pᵢ; P(A∪B)=P(A)+P(B)−P(A∩B); P(Aᶜ)=1−P(A)",
+      "domain": "finite sample space, normalized probability measure",
+      "meaning": "shared outcomes counted only once",
+      "example": "two overlapping events need their intersection subtracted",
+      "failure": "negative or unnormalized weights not probabilities",
+      "source": "Classical finite probability"
+    },
+    {
+      "id": "PROB-REF-002",
+      "name": "Conditioning, Bayes and total probability",
+      "formula": "P(A|B)=P(A∩B)/P(B); P(A|B)=P(B|A)P(A)/P(B); P(A)=Σⱼ P(A∩Bⱼ) on a partition",
+      "domain": "P(B)>0, Bayes reverse conditional P(A)>0; partition exhaustive disjoint",
+      "meaning": "conditional values require positive evidence; sum joint masses over strata",
+      "example": "zero-weight stratum contributes zero joint mass, not a defined conditional",
+      "failure": "conditioning on P(B)=0 undefined under finite formula",
+      "source": "Classical finite probability"
+    },
+    {
+      "id": "PROB-REF-003",
+      "name": "Expectation, variance and covariance",
+      "formula": "E[X]=Σxᵢpᵢ; Var X=E[X²]−E[X]²; Cov(X,Y)=E[XY]−E[X]E[Y]; Var(X+Y)=Var X+Var Y+2Cov(X,Y)",
+      "domain": "finite random variables and their actual joint law",
+      "meaning": "mean, variance and dependencies are different receiver tasks",
+      "example": "constant 1 vs fair {0,2}: same mean, variances 0 vs 1",
+      "failure": "zero covariance not independence; marginal means do not determine joint law",
+      "source": "Classical probability and statistics"
+    },
+    {
+      "id": "BM-REF-042",
+      "name": "Projective likelihood receiver",
+      "formula": "Postπ(x)=Postπ(y) for every positive prior ⇔ Lₓ=k Lᵧ, k>0",
+      "domain": "strictly positive likelihood family; declared parameter domain; proper finite positive normalizers",
+      "meaning": "posterior needs only the likelihood direction, not its scale",
+      "example": "Ordered 01 vs count 1 under two Bernoulli observation contracts: likelihood differs by factor 2",
+      "failure": "evidence or raw likelihood needs the scale; dependent future observations may need extra state",
+      "source": "Classical minimal sufficiency applied to BM-REF-001; Run 513"
+    },
+    {
+      "id": "BM-REF-043",
+      "name": "Bernoulli exact receipt width",
+      "formula": "L=pˢ(1−p)ⁿ⁻ˢ; b_min=ceil(log₂(n+1)) for fixed n; |classes|=(N+1)(N+2)/2 for 0≤n≤N",
+      "domain": "iid ordered binary words, p∈(0,1), parameter-independent length; exact unrestricted fixed binary code",
+      "meaning": "n and s are forced by likelihood ratio; if n known only count s needed",
+      "example": "n=3 needs 2 bits, n=4 needs 3, n=8 needs 4",
+      "failure": "unknown law, order tasks or error correction change the receipt; unbounded n has no finite fixed width",
+      "source": "Classical Bernoulli likelihood and BM-REF-006 finite class bound; Run 513"
+    },
+    {
+      "id": "BM-REF-044",
+      "name": "Gaussian model-dependent receipt",
+      "formula": "unknown μ,v: R=(n,S,Q); known v: R=(n,S); known μ: R=(n,Σ(xᵢ−μ)²)",
+      "domain": "iid Gaussian, parameter-independent length, unrestricted μ and/or v>0",
+      "meaning": "independent parameter terms force different retained statistics; fixed known n omitted",
+      "example": "[-1,1] and [0,0] share n,S but not Q",
+      "failure": "unknown sampling/selection law or dependent data not covered; unrestricted real data need infinite exact classes",
+      "source": "Classical likelihood ratio proof and BM receiver specialization; Run 513"
+    },
+    {
+      "id": "BM-REF-045",
+      "name": "Finite alphabet Gaussian class count",
+      "formula": "D₀={(0,0)}; Dₙ₊₁=∪ₐ∈A(Dₙ+(a,a²)); b_min=ceil(log₂|Dₙ|)",
+      "domain": "finite real alphabet A, fixed n; Gaussian likelihood evaluated at exact data values, not a truncated/quantized model unless separately justified",
+      "meaning": "last-symbol decomposition gives exact reachable sum/squares pairs",
+      "example": "A={−2,−1,0,1,2}, n=4 gives 63 classes, 6 bits",
+      "failure": "change alphabet/model or quantization mechanism and likelihood/class count may change",
+      "source": "Derived set recurrence and BM-REF-006; Run 513"
+    },
+    {
+      "id": "BM-REF-046",
+      "name": "Markov likelihood receipt and width",
+      "formula": "R=(c₀₀,c₀₁,c₁₀,c₁₁); fixed start and t transitions: |classes|=1+t(t+1)/2; unknown independent initial chance adds start and doubles classes",
+      "domain": "binary first-order homogeneous chain; independent positive transition parameters, exact fixed-length receiver",
+      "meaning": "switch count forces directed switches; loop allocation gives sharp count",
+      "example": "t=4: 11 classes, 4 bits with known start; iid n=5 has 6 classes, 3 bits",
+      "failure": "iid histogram merges incompatible ordered evidence; fixed or linked transition parameters can reduce classes",
+      "source": "Classical transition-count likelihood, derived counting proof and BM-REF-006; Run 513"
+    },
+    {
+      "id": "BM-REF-047",
+      "name": "Markov lawful concatenation",
+      "formula": "c(A·B)=c(A)+c(B)+e_(end A,start B); c₀₁−c₁₀=end−start",
+      "domain": "nonempty ordered chunks; empty identity; retain boundary symbols",
+      "meaning": "join adds exactly one missing transition, with associative combination",
+      "example": "0 and 1 as conditioned singleton histories both likelihood 1 but next 1 has a vs b",
+      "failure": "unordered chunk merge or missing boundary loses evidence; changed transition law requires versioning",
+      "source": "Derived edge decomposition, BM-REF-015/016 stable continuation; Run 513"
+    },
+    {
+      "id": "STAT-REF-001",
+      "name": "Sample mean and second moment",
+      "formula": "S=Σxᵢ, Q=Σxᵢ²; μ=S/n; M₂=Q−S²/n; v_desc=M₂/n; s²=M₂/(n−1)",
+      "domain": "real sample; mean/descriptive variance n>0, unbiased iid variance n≥2 with finite second moment",
+      "meaning": "sample state is additive; variance denominator depends on task",
+      "example": "[1,3] has mean 2, M₂=2, descriptive variance 1, unbiased estimate 2",
+      "failure": "n=0 undefined; n=1 unbiased undefined; dependence can invalidate unbiasedness",
+      "source": "Classical sample statistics, expansion and expectation proof; Run 513"
+    },
+    {
+      "id": "STAT-REF-002",
+      "name": "Exact pooled variance",
+      "formula": "μ=(n₁μ₁+n₂μ₂)/(n₁+n₂); M₂=M₂₁+M₂₂+n₁n₂(μ₁−μ₂)²/(n₁+n₂)",
+      "domain": "disjoint samples with positive counts; explicit empty identity",
+      "meaning": "within-chunk deviation sums vanish; between-chunk differences add",
+      "example": "[1] and [3]: both M₂=0, merged M₂=2",
+      "failure": "averaging local variances misses between-chunk term; numerical rounding separate",
+      "source": "Classical pooled moment identity; Run 513"
+    },
+    {
+      "id": "STAT-REF-003",
+      "name": "Gaussian log likelihood",
+      "formula": "log L=−n log(2πv)/2−(Q−2μS+nμ²)/(2v)",
+      "domain": "iid normal with mean μ, variance v>0",
+      "meaning": "expands squared residuals to sufficient coefficients",
+      "example": "[-1,1] has Q=2, S=0",
+      "failure": "non-Gaussian tails, truncation or informative sampling changes likelihood",
+      "source": "Classical Gaussian density product; Run 513"
+    },
+    {
+      "id": "STAT-REF-004",
+      "name": "Binary Markov likelihood",
+      "formula": "L=(1−a)^c₀₀ a^c₀₁ (1−b)^c₁₀ b^c₁₁; multiply h^start(1−h)^(1−start) if initial state random",
+      "domain": "a=P(1|0), b=P(1|1), h=P(start=1); independent parameters in (0,1)",
+      "meaning": "ordered transitions, not marginal frequency, determine conditional evidence",
+      "example": "0011 and 0101 have equal n and ones but distinct counts",
+      "failure": "unobserved states, higher-order memory and parameter changes require a different likelihood",
+      "source": "Classical Markov chain factorization; Run 513"
+    },
+    {
+      "id": "BM-REF-048",
+      "name": "Exact weighted block diffusion receiver",
+      "formula": "Rₖx=Σ_{i∈Gₖ}cᵢxᵢ/mₖ; RA=FR ⇔ Σ_{j∈Gₗ}wᵢⱼ/cᵢ constant over i∈Gₖ for each l≠k; F=diag(m)⁻¹L_coarse",
+      "domain": "fixed disjoint nonempty blocks of symmetric nonnegative network, positive capacities; A=C⁻¹L",
+      "meaning": "weighted outgoing rates must agree; then coarse conductance is total cross-edge weight",
+      "example": "capacities 1,2 and edge weights 1,2 to another block close exactly",
+      "failure": "weights 1,1 give unequal rates; h=eᵢ/cᵢ−eⱼ/cⱼ distinguishes futures; coarse average need not recover node heat or quadratic norm",
+      "source": "Native graph diffusion and BM-REF-025/028 invariant receiver; Run 514"
+    },
+    {
+      "id": "BM-REF-049",
+      "name": "Exact closure across nonzero sampled execution",
+      "formula": "ker R A-invariant ⇔ ker R invariant under I−hA ⇔ under (I+hA)⁻¹ ⇔ under exp(−tA), h,t>0",
+      "domain": "surjective linear R; A similar to real symmetric PSD matrix",
+      "meaning": "a nonzero sampled exact diffusion or Euler step cannot hide native linear mixing; interpolate A as polynomial of exp(−tA)",
+      "example": "block-average rate closure valid for all three evolutions",
+      "failure": "zero step hides mixing; general rotation exp(−2πA)=I can hide intermediate evolution; arbitrary nonlinear laws not covered",
+      "source": "Standard invariant subspace and spectral interpolation applied to BM continuation; Run 514"
+    },
+    {
+      "id": "BM-REF-050",
+      "name": "Independent numerical admission gates",
+      "formula": "Euler: 1ᵀCE=1ᵀC; E≥0 ⇔ h≤1/d; EᵀCE≼C ⇔ 2C−hL≽0 ⇔ h≤2/λmax",
+      "domain": "h≥0; C positive diagonal, symmetric nonnegative conductances; d=max dᵢ/cᵢ; zero graph all h",
+      "meaning": "conservation, positivity and norm contraction different receiver tasks",
+      "example": "triangle h=3/5: mass and contraction pass, positivity fails",
+      "failure": "conservation does not establish lawful nonnegative state; contraction does not guarantee accuracy; strict stability differs from nonexpansion",
+      "source": "Classical numerical stability and BM typed admissibility synthesis; Run 514"
+    },
+    {
+      "id": "BM-REF-051",
+      "name": "Accumulated numerical error receipt",
+      "formula": "||E_hᴺ−exp(−TA)||_C ≤ T h λmax²/2; ||U_hᴺ−exp(−TA)||_C ≤ T h λmax²; T=Nh",
+      "domain": "constant C,L; exact arithmetic, explicit hλmax≤2; backward any h≥0",
+      "meaning": "derive one-step spectral error then telescope nonexpansive propagation",
+      "example": "k=1,h=1, true e⁻¹; Euler 0 and backward 1/2 are stable yet inaccurate",
+      "failure": "time dependence, rounding or external sources need additional error bounds",
+      "source": "Classical first-order local errors, norm telescoping as receiver contract; Run 514"
+    },
+    {
+      "id": "BM-REF-052",
+      "name": "Positive-flow uniformization truncation",
+      "formula": "P=I−A/d; H_K=e⁻ᵈᵗ Σ_{k=0}^K(dt)^k P^k/k!; ||exp(−tA)−H_K||∞=1−e⁻ᵈᵗ Σ_{k=0}^K(dt)^k/k!",
+      "domain": "d≥max dᵢ/cᵢ>0, t≥0, integer K≥0, exact arithmetic",
+      "meaning": "nonnegative omitted terms have constant row sum equal to Poisson tail",
+      "example": "d=0 identity handled separately",
+      "failure": "partial sum loses exactly that fraction of constant and weighted total; renormalization is another approximation",
+      "source": "Classical uniformization and exact row-norm bound; BM error/evidence gate; Run 514"
+    },
+    {
+      "id": "DE-REF-001",
+      "name": "Closed network exchange",
+      "formula": "cᵢ xᵢ′=Σⱼwᵢⱼ(xⱼ−xᵢ); Cx′=−Lx; L=diag(dᵢ)−W",
+      "domain": "positive capacities, fixed symmetric nonnegative weights, closed graph",
+      "meaning": "each pair contributes opposite flux; units of w/c are inverse time",
+      "example": "two equal capacities joined by conductance g, difference decays at rate 2g/c",
+      "failure": "sources, boundaries or time-dependent coefficients change native law",
+      "source": "Classical finite graph diffusion; Run 514"
+    },
+    {
+      "id": "DE-REF-002",
+      "name": "Weighted conservation and dispersion",
+      "formula": "M=1ᵀCx; M′=0; V=xᵀCx; V′=−2Σ_{i<j}wᵢⱼ(xᵢ−xⱼ)²",
+      "domain": "same closed network; C constant",
+      "meaning": "weighted total conserved; quadratic norm dissipates, not necessarily physical thermodynamic energy",
+      "example": "connected graph tends to weighted mean; disconnected components retain separate means",
+      "failure": "non-symmetric flows or changing capacities require another proof",
+      "source": "Classical Laplacian energy identity; Run 514"
+    },
+    {
+      "id": "DE-REF-003",
+      "name": "Exact linear diffusion flow",
+      "formula": "x(t)=exp(−tA)x(0); exp(−tA)=e⁻ᵈᵗ Σ_{k≥0}(dt)^kP^k/k!, P=I−A/d",
+      "domain": "constant A=C⁻¹L, t≥0, d≥max dᵢ/cᵢ>0",
+      "meaning": "all terms have nonnegative coefficients and stochastic powers; preserves cone, weighted total and bounds",
+      "example": "no edges: identity; constant state unchanged",
+      "failure": "finite approximation is not the exact series; truncation and rounding matter",
+      "source": "Classical matrix exponential and uniformization; Run 514"
+    },
+    {
+      "id": "DE-REF-004",
+      "name": "Forward and backward Euler",
+      "formula": "x_next=(I−hA)x; or (C+hL)x_next=Cx; backward multipliers 1/(1+hλ)",
+      "domain": "constant network, h≥0; exact linear solve",
+      "meaning": "implicit step is positive and contractive for all h, explicit only under stated gates",
+      "example": "two-node diffusion with very large h: backward stable but loses temporal accuracy",
+      "failure": "solve errors or changed system can invalidate the result; stability not exactness",
+      "source": "Classical Euler methods; MIT 18.330 Ch. 5; Run 514"
+    },
+    {
+      "id": "DE-REF-005",
+      "name": "Scalar decay and local error",
+      "formula": "x′=−kx; z=kh≥0; 0≤e⁻ᶻ−(1−z)≤z²/2; 0≤1/(1+z)−e⁻ᶻ≤z²",
+      "domain": "constant decay rate k≥0, exact arithmetic",
+      "meaning": "Taylor integral and exponential inequalities bound the native factors",
+      "example": "z=1: explicit 0, exact e⁻¹, implicit 1/2",
+      "failure": "general oscillatory, nonlinear or growing systems need appropriate error proof",
+      "source": "Classical scalar ODE and one-step error bound; Run 514"
+    },
+    {
+      "id": "BM-REF-053",
+      "name": "Complete dimensionless orbit receipt",
+      "formula": "log x′=log x+Dᵀu; Πⱼ=exp(vⱼᵀlog x); Π(x)=Π(y) ⇔ log y−log x∈im Dᵀ",
+      "domain": "positive quantities, fixed rational dimension matrix D, v basis ker D, entire multiplicative unit group",
+      "meaning": "same dimensionless monomials exactly characterize changes of units; every invariant task factors through Π",
+      "example": "two lengths r,h: invariant h/r",
+      "failure": "unit-dependent quantities need reference scales; signed, zero or affine-unit inputs require separate treatment",
+      "source": "Buckingham Pi theorem, linear quotient and BM-REF-001; Run 515"
+    },
+    {
+      "id": "BM-REF-054",
+      "name": "Forced dimension of smooth unit-invariant receipt",
+      "formula": "r=rank D; dim ker D=n−r; rank dΠ=n−r ≤ dim receipt",
+      "domain": "full positive orthant, smooth exact receipt and decoder for all invariant coordinates",
+      "meaning": "independent dimensionless directions require n−r smooth coordinates, attained by Π",
+      "example": "3 lengths share one base dimension, two independent ratios",
+      "failure": "not a bit count; fewer for restricted task or domain; arbitrary discontinuous encoders excluded",
+      "source": "Standard rank theorem and BM-REF-025; Run 515"
+    },
+    {
+      "id": "BM-REF-055",
+      "name": "Dimensionful output feasibility and factorization",
+      "formula": "Da=d_y ⇒ f(x)=xᵃF(Π); d_y∉im D ⇒ f≡0 for equivariant scalar",
+      "domain": "declared full unit action, all dimensionful inputs and constants included, scalar output",
+      "meaning": "dimension vector outside span is a proof of impossibility for nonzero output; remaining F undetermined",
+      "example": "length only cannot predict time; add speed and get l/v times unknown invariant factor",
+      "failure": "dimensionally valid formula is not physical proof; hidden dimensional constants invalidate declared variable list",
+      "source": "Buckingham dimensional homogeneity and BM admissibility; Run 515"
+    },
+    {
+      "id": "BM-REF-056",
+      "name": "Unit-safe polynomial criterion",
+      "formula": "P=Σc_αx^α; P has dimension d_y ⇔ Dα=d_y for every nonzero collected term (dimensionless c); dimensionful c adds d_c",
+      "domain": "polynomial on open positive carrier; fixed dimensionless coefficients or explicitly typed coefficient variables",
+      "meaning": "all surviving monomials transform with same character; degree and dimension distinct",
+      "example": "x²+y² lawful for equal length inputs, x²+x invalid for dimensionful x without coefficient",
+      "failure": "zero polynomial vacuously passes all dimension tags; matching dimensions not enough for semantic addition",
+      "source": "Polynomial identity proof and typed BM Interaction; Run 515"
+    },
+    {
+      "id": "BM-REF-057",
+      "name": "Unit-safe quadratic Branches and cubic Tree",
+      "formula": "B₁=x²+ax; B₂=x²; T=B₁²−B₂²=2ax³+a²x²; [a]=[x] ⇒ [T]=[x]⁴",
+      "domain": "x positive length, a same-dimension nonzero physical coefficient fixed in experiment but transformed in unit conversions",
+      "meaning": "exact cubic in x despite fourth-power physical dimension under joint rescale",
+      "example": "x=3m,a=2m gives 144m⁴ = 14,400,000,000cm⁴",
+      "failure": "x²+x needs dimensionless x or a typed coefficient; changing a changes physical contract",
+      "source": "Run 510 degree proof with Run 515 unit-safe grading"
+    },
+    {
+      "id": "BM-REF-058",
+      "name": "Unit invariant does not establish physical similarity",
+      "formula": "f(x)=xᵃF(Π), same Π implies same normalized f only within same declared equivariant law",
+      "domain": "fixed governing law, variables, parameters and dimensionless boundary/initial data",
+      "meaning": "use unit normalization to compare candidate experiments, not to impose unproved physical response",
+      "example": "similarity of diffusion needs same dimensionless PDE and controls",
+      "failure": "unit conversion merely changes coordinates; different laws or hidden parameters can share dimensions",
+      "source": "Buckingham physical similarity conditions, BM source/admission separation; Run 515"
+    },
+    {
+      "id": "DIM-REF-001",
+      "name": "Quantity dimensions and multiplication",
+      "formula": "dim(xy)=d_x+d_y; dim(x/y)=d_x−d_y; dim(xᵖ)=p d_x",
+      "domain": "multiplicative units, lawful nonzero divisors and defined powers; vector of base exponents",
+      "meaning": "dimension vectors constrain native operations; sum needs same quantity type and dimension",
+      "example": "velocity L T⁻¹, acceleration L T⁻²",
+      "failure": "energy and torque share dimensions but distinct meanings; temperature Celsius offset not multiplicative absolute scale",
+      "source": "Classical SI dimensional analysis; NIST SP330 §2; Run 515"
+    },
+    {
+      "id": "DIM-REF-002",
+      "name": "Pendulum and geometry scaling",
+      "formula": "T=√(l/g)F(θ₀); V=r³F(h/r); ideal linear pendulum T=2π√(l/g); cylinder V=πr²h",
+      "domain": "declared variables and ideal native models; θ₀ dimensionless",
+      "meaning": "dimension law forces scales, native ODE or geometry forces function",
+      "example": "small-angle period scale and cylinder shape ratio",
+      "failure": "units alone neither derive 2π nor π times aspect ratio",
+      "source": "Classical Buckingham theorem, small-angle ODE, circular geometry; Run 515"
+    },
+    {
+      "id": "DIM-REF-003",
+      "name": "Passive RC nondimensionalization",
+      "formula": "[R C]=T; dq/dt=−q/(RC); τ=t/(RC), u=q/q₀ ⇒ du/dτ=−u",
+      "domain": "ideal passive RC discharge, R,C>0, q₀≠0",
+      "meaning": "product provides time scale; normalized native equation gives exponential",
+      "example": "q/q₀=e⁻ᵗ⁄ᴿᶜ",
+      "failure": "other components, leakage or sources alter equation; dimensions alone do not derive it",
+      "source": "Classical RC decay and change of variables; Run 515"
+    },
+    {
+      "id": "DIM-REF-004",
+      "name": "Diffusion nondimensionalization",
+      "formula": "τ=κt/L₀²; ξ=x/L₀; u=(T−T₀)/ΔT ⇒ u_τ=u_ξξ",
+      "domain": "one-dimensional constant diffusivity κ>0; L₀,ΔT>0; heat equation and transformed boundary/initial data",
+      "meaning": "native chain rule separates dimensional scales from normalized dynamics",
+      "example": "diffusion time scale L₀²/κ",
+      "failure": "changing diffusivity, boundary law or sources changes normalized system",
+      "source": "Classical diffusion scaling and chain rule; Run 515"
+    },
+    {
+      "id": "BM-REF-059",
+      "name": "Exact terminal command admission",
+      "formula": "H=C K_N; d=y−CA^N x₀; d∈im H ⇔ rank[H d]=rank H",
+      "domain": "fixed linear discrete law, exact real commands, terminal output Cx_N",
+      "meaning": "test whether requested target has any native writer; retain free response",
+      "example": "no actuator implies y=CA^N x₀",
+      "failure": "bounds, uncertainty and path constraints can restrict further",
+      "source": "Run 516; classical reachability as BM receiver condition"
+    },
+    {
+      "id": "BM-REF-060",
+      "name": "Minimum command receipt dimension",
+      "formula": "R^k/ker H; r=rank H; H=DR; im(HL)=im H ⇒ dim a≥r",
+      "domain": "unconstrained terminal contract, linear or smooth regular receipt/decoder",
+      "meaning": "equal H U means equal terminal output; r independent coordinates suffice",
+      "example": "one total across two independently commanded balances needs one coordinate",
+      "failure": "effort or intermediate outputs can refine receipts; rank is not bit width",
+      "source": "Run 516; BM quotient with classical rank-nullity"
+    },
+    {
+      "id": "BM-REF-061",
+      "name": "Horizon saturation and delayed output",
+      "formula": "S_N=span{B,AB,…,A^(N−1)B}; S_n=S_(n+1)",
+      "domain": "n-dimensional fixed A, unconstrained commands",
+      "meaning": "exact state span closure establishes no new directions",
+      "example": "three-cell shift B=e₃, C=e₁ᵀ: output ranks 0,0,1",
+      "failure": "flat output rank alone does not imply full-state closure; switched laws differ",
+      "source": "Run 516; Cayley–Hamilton and reachability"
+    },
+    {
+      "id": "BM-REF-062",
+      "name": "Weighted minimum effort receipt",
+      "formula": "U*=W⁻¹Hᵀ(HW⁻¹Hᵀ)^+ d; J*=dᵀ(HW⁻¹Hᵀ)^+ d",
+      "domain": "d reachable, W SPD, no hard limits",
+      "meaning": "unique least-cost command in terminal-equivalent class",
+      "example": "H=(1,1), W=[[2,1],[1,3]], d=1 gives (2/3,1/3)",
+      "failure": "infeasible d, singular cost or hard limits require new contract",
+      "source": "Run 516; classical weighted least norm"
+    },
+    {
+      "id": "BM-REF-063",
+      "name": "Joint bounded target gate",
+      "formula": "|zᵀd|≤Σᵢ bᵢ|zᵀhᵢ| for all z",
+      "domain": "continuous independent symmetric bounds |Uᵢ|≤bᵢ",
+      "meaning": "violated direction proves no joint command can meet target",
+      "example": "h₁=(1,1), h₂=(1,−1), b=(1,1), d=(2,2): z=(1,1) fails",
+      "failure": "coordinate-only tests lose joint constraints; coupled or discrete inputs differ",
+      "source": "Run 516; classical zonotope support used for BM admission"
+    },
+    {
+      "id": "BM-REF-064",
+      "name": "Finite two-output gate",
+      "formula": "rank G=2: z=(-gᵢ₂,gᵢ₁) for nonzero gᵢ; rank 1: span and longitudinal support; rank 0: d=0",
+      "domain": "two outputs, G columns gᵢ=bᵢhᵢ",
+      "meaning": "derive finite exact directional test from polygon edges",
+      "example": "zero bounds delete generators; a segment requires its line",
+      "failure": "span H ignores zero limits; higher dimensions need facet normals",
+      "source": "Run 516; classical zonotope halfspace conversion"
+    },
+    {
+      "id": "BM-REF-065",
+      "name": "Clipping failure certificate",
+      "formula": "U*ᵀW(U_clip−U*)<0 if changed ⇒ H U_clip≠d",
+      "domain": "feasible unconstrained minimum, W positive diagonal, clipping into intervals containing zero",
+      "meaning": "clipping is not an exact target solver",
+      "example": "H=(1,1), d=3, bounds (1,2): (1.5,1.5) clips to (1,1.5), feasible (1,2)",
+      "failure": "non-diagonal W or intervals away from zero not covered",
+      "source": "Run 516; direct orthogonality proof"
+    },
+    {
+      "id": "CTRL-REF-001",
+      "name": "Native discrete linear trajectory",
+      "formula": "x_(k+1)=Ax_k+Bu_k; x_N=A^N x₀+Σ_(j=0)^(N−1) A^(N−1−j)Bu_j",
+      "domain": "fixed linear matrices, time step, exact commands",
+      "meaning": "terminal state from ordered native interactions",
+      "example": "free baseline contributes A^N x₀",
+      "failure": "changing laws or nonlinear action require native chronological composition",
+      "source": "Classical discrete state-space dynamics; Run 516"
+    },
+    {
+      "id": "CTRL-REF-002",
+      "name": "Left-null feasibility witness",
+      "formula": "im H=(ker Hᵀ)⊥; zᵀH=0, zᵀd≠0 ⇒ no solution",
+      "domain": "real finite linear equation",
+      "meaning": "exact impossibility certificate",
+      "example": "target outside one-dimensional output line",
+      "failure": "does not certify bound feasibility within line",
+      "source": "Classical linear algebra; Run 516"
+    },
+    {
+      "id": "CTRL-REF-003",
+      "name": "Weighted orthogonal decomposition",
+      "formula": "(U*+v)ᵀW(U*+v)=U*ᵀWU*+vᵀWv for v∈ker H",
+      "domain": "feasible displacement, W SPD, W-orthogonal minimum",
+      "meaning": "strict increase for nonzero kernel perturbation proves uniqueness",
+      "example": "Euclidean norm for W=I",
+      "failure": "semidefinite W can allow nonunique minima",
+      "source": "Classical inner-product projection; Run 516"
+    },
+    {
+      "id": "CTRL-REF-004",
+      "name": "Zonotope support",
+      "formula": "Z=Σᵢ[−gᵢ,gᵢ]; s_Z(z)=Σᵢ|zᵀgᵢ|",
+      "domain": "continuous independent box inputs, linear image",
+      "meaning": "exact compact convex set of outputs",
+      "example": "two independent signed generators make a parallelogram",
+      "failure": "discrete command images may have holes",
+      "source": "Classical convexity; Althoff 2010 and Althoff–Frehse 2016; Run 516"
+    },
+    {
+      "id": "BM-REF-066",
+      "name": "Affordable survivor family",
+      "formula": "k(U)=min{Σ c_j: ⋃M_j=U}; J_b={U:k(U)≤b}",
+      "domain": "finite fixed masks, all available, nonnegative additive costs",
+      "meaning": "derive affordable future tests from native union law",
+      "example": "cost-one AB and CD create empty survivor at budget two",
+      "failure": "reopening or state-dependent action cost breaks union reduction",
+      "source": "Run 517; ordinary finite set unions and budget"
+    },
+    {
+      "id": "BM-REF-067",
+      "name": "Cost-bounded exact signature",
+      "formula": "R_b(S)=(1{S∖U≠∅}: U∈J_b)",
+      "domain": "fixed named pending set and known budget",
+      "meaning": "preserve every affordable future Boolean terminal output, exactly",
+      "example": "all-close-only requires just one red/green bit",
+      "failure": "more obligations or budgets require refined signatures",
+      "source": "Run 517; finite continuation quotient"
+    },
+    {
+      "id": "BM-REF-068",
+      "name": "Forced bit width by affordable futures",
+      "formula": "N_b=|im R_b|; width=ceil(log₂N_b); b≤b′ ⇒ N_b≤N_b′",
+      "domain": "fixed binary code, known budget, no error correction requirement",
+      "meaning": "class count forces width, not number of names",
+      "example": "four masks AB,AC,BD,CD give 2,10,16 classes at budgets 0,1,2",
+      "failure": "zero-cost actions may distinguish at zero budget; unknown budget adds state",
+      "source": "Run 517; ordinary finite coding bound"
+    },
+    {
+      "id": "BM-REF-069",
+      "name": "Budgeted continuation law",
+      "formula": "R_b(S)=R_b(T) ⇒ R_(b−c)(S∖M)=R_(b−c)(T∖M) for c≤b",
+      "domain": "common permitted mask, same cost, known budget",
+      "meaning": "lawful reduced update derived by prefixing words",
+      "example": "spend one unit to close AB, then query remaining budget",
+      "failure": "if actual available future exceeds declared budget, equivalence may fail",
+      "source": "Run 517; prefix closure with additive budget"
+    },
+    {
+      "id": "BM-REF-070",
+      "name": "Sharp distinguishing cost",
+      "formula": "D(S,T)=min(min_{i∈S∖T} K_i(T), min_{i∈T∖S} K_i(S)); equivalence ⇔ D>b",
+      "domain": "K_i(T) min mask cover of T avoiding i, min empty=∞",
+      "meaning": "a distinguishing word must empty one state while preserving a witness",
+      "example": "protected A remains while masks cover all other names",
+      "failure": "general weighted set cover can be NP-hard; no universal fast solver",
+      "source": "Run 517; exact protected-cover theorem"
+    },
+    {
+      "id": "BM-REF-071",
+      "name": "Full separation threshold",
+      "formula": "b*=max_i k(F∖{i}); N_b=2^n iff b≥b* (finite b)",
+      "domain": "all subsets of n named items eligible states",
+      "meaning": "singleton survivors necessary and sufficient to recover all memberships",
+      "example": "cost-one four-mask example b*=2; remove AB: b*=∞",
+      "failure": "n-bit width may already be forced before all 2^n states separate",
+      "source": "Run 517; exact singleton witness"
+    },
+    {
+      "id": "BM-REF-072",
+      "name": "Maximal canonical receipt",
+      "formula": "cl_b(S)=⋂{U∈J_b:S⊆U}; empty intersection=F; R_b(S)=R_b(T) ⇔ cl_b(S)=cl_b(T)",
+      "domain": "same family J_b, fixed known budget",
+      "meaning": "unique greatest representative; extensive, idempotent and monotone",
+      "example": "all-close-only any nonempty S maps to F",
+      "failure": "does not recover original raw names; other queries need finer receipt",
+      "source": "Run 517; classical closure-operator synthesis"
+    },
+    {
+      "id": "BM-REF-073",
+      "name": "Compositional union receipt",
+      "formula": "R_b(S∪T)=R_b(S)∨R_b(T); cl_b(S∪T)=cl_b(cl_b(S)∪cl_b(T))",
+      "domain": "shared native masks and budget; union of mathematical states",
+      "meaning": "merge receipts without decoding raw name lists",
+      "example": "two red states merge red",
+      "failure": "intersection and counts do not generally factor through this receipt",
+      "source": "Run 517; OR-preserving quotient"
+    },
+    {
+      "id": "FIN-REF-001",
+      "name": "Protected weighted cover DP",
+      "formula": "d₀(∅)=0; d_new(U)=min(d_old(U), min_{V∪M=U}(d_old(V)+c(M)))",
+      "domain": "finite actions used at most once, nonnegative costs; exclude protected name",
+      "meaning": "compute exact cover costs from reachable union states",
+      "example": "cover T with minimum sum while preserving i",
+      "failure": "general weighted set cover is NP-hard; negative cycles or changing costs alter model",
+      "source": "Classical set-cover DP; Karp 1972 and Run 517"
+    },
+    {
+      "id": "FIN-REF-002",
+      "name": "Pair-state shortest cost",
+      "formula": "D(S,T)=0 if Y(S)≠Y(T); else min over strict M of [c(M)+D(S∖M,T∖M)]",
+      "domain": "monotone removal and nonnegative cost; min empty=∞",
+      "meaning": "acyclic literal pair recurrence independently verifies cover theorem",
+      "example": "self loops can be ignored with nonnegative costs",
+      "failure": "reopening yields cycles requiring a general path algorithm",
+      "source": "Classical shortest path; Dijkstra 1959 and Run 517"
+    },
+    {
+      "id": "FIN-REF-003",
+      "name": "Reverse distinguishability triangle",
+      "formula": "D(S,T)≥min(D(S,V),D(V,T))",
+      "domain": "same output, common actions and nonnegative budget; ∞ allowed",
+      "meaning": "transitive threshold equivalence and nested partitions",
+      "example": "if neither pair with V separates within budget, S,T cannot either",
+      "failure": "D is not a metric; D(S,S)=∞",
+      "source": "Elementary Boolean testing; Run 517"
+    },
+    {
+      "id": "BM-REF-074",
+      "name": "Complete directional stress receipt",
+      "formula": "q(w)=wᵀM w; M_ii=q(e_i); 2M_ij=q(e_i+e_j)−q(e_i)−q(e_j)",
+      "domain": "real symmetric 3×3 response in fixed basis; unnormalized directions; N known to unscale physical stress",
+      "meaning": "six readings recover all directional quadratic responses; preserve metric and coupling contract",
+      "example": "three axis readings of I and I+2(E₁₂+E₂₁) identical; opposite NEC",
+      "failure": "does not recover N, ∇N, or global field law from M alone",
+      "source": "Run 518; classical polarization and BM receiver equivalence"
+    },
+    {
+      "id": "BM-REF-075",
+      "name": "Forced directional coordinates",
+      "formula": "dim Sym(3)=6; rank L=6 iff ker L={0}",
+      "domain": "unrestricted symmetric matrices; fixed linear readings",
+      "meaning": "six independent real channels necessary for arbitrary stress reconstruction and exact all-direction NEC decisions",
+      "example": "if Q≠0 lies in ker L, choose ±Q with negative direction; same reading as zero",
+      "failure": "known symmetries may reduce dimensions; no bit claim for continuous unquantized values",
+      "source": "Run 518; rank-nullity and local lapse-jet realization"
+    },
+    {
+      "id": "GR-REF-001",
+      "name": "Static clock-only metric and connection",
+      "formula": "ds²=−N²(dx⁰)²+Σ(dxⁱ)²; Γ⁰_0i=N_i/N; Γⁱ_00=N N_i",
+      "domain": "C² N>0, x⁰=ct, flat Cartesian space, static zero shift",
+      "meaning": "gradient controls connection; nonzero connection does not alone imply curvature",
+      "example": "N=a+b·x positive on a patch gives locally flat Rindler geometry",
+      "failure": "nonflat space, nonzero shift and other metric contracts differ",
+      "source": "Classical GR; Run 518"
+    },
+    {
+      "id": "GR-REF-002",
+      "name": "Exact lapse curvature",
+      "formula": "H=Hess N; L=tr H; R₀₀=N L; R_ij=−H_ij/N; R=−2L/N; G₀₀=G₀i=0; G_ij=(Lδ_ij−H_ij)/N; Kretschmann=4||H||²_F/N²",
+      "domain": "same metric and Riemann convention",
+      "meaning": "second derivatives, not just clock gradient, govern curvature; zero normal energy density in Einstein equations",
+      "example": "N=1−a/r, harmonic away from r=0 but Hessian nonzero",
+      "failure": "not a constraint for arbitrary metric theories or spatial geometry",
+      "source": "Classical tensor calculation and independently executed Run 518"
+    },
+    {
+      "id": "GR-REF-003",
+      "name": "Vacuum and dominant energy boundary",
+      "formula": "ρ=0; DEC ⇒ |p_i|≤ρ ⇒ H=0; vacuum ⇒ H=0; N=a+b·x",
+      "domain": "Einstein equations, Λ=0, static flat zero-shift ansatz; connected domain",
+      "meaning": "no nontrivial isolated vacuum or DEC clock-only field in this ansatz",
+      "example": "asymptotic N→1 across entire exterior forces N=1",
+      "failure": "does not exclude modified coupling or nonzero shift",
+      "source": "Run 518; Einstein and type-I DEC"
+    },
+    {
+      "id": "GR-REF-004",
+      "name": "Exact local null-energy gate",
+      "formula": "M=L I−H; NEC ⇔ M ⪰ 0 ⇔ every pair of Hessian eigenvalues sums ≥0",
+      "domain": "all null directions; Einstein stress tensor, κ>0",
+      "meaning": "PSD criterion tests stress in every direction, not just trace or axes",
+      "example": "H=I gives M=2I, NEC passes although DEC fails",
+      "failure": "finite directional samples alone need reconstruction or certified PSD",
+      "source": "Run 518; classical spectral and null contraction"
+    },
+    {
+      "id": "GR-REF-005",
+      "name": "Asymptotic planar obstruction",
+      "formula": "Δ_P N=wᵀM w≥0; 2πR m′_P(R)=∫disk Δ_P N; N→1 ⇒ N|P=1",
+      "domain": "entire two-plane outside compact excluded source, C² positive N, NEC everywhere there",
+      "meaning": "any exterior point outside convex hull of excluded compact set lies on such a plane and is flat",
+      "example": "if positive planar Laplacian anywhere, circular mean diverges logarithmically",
+      "failure": "planes meeting excluded region, non-isolated boundary, other metrics or energy violations not covered",
+      "source": "Run 518; classical planar divergence and harmonic maximum principle"
+    },
+    {
+      "id": "GR-REF-006",
+      "name": "Spherical lapse stress gate",
+      "formula": "κN p_r=2N′/r; κN p_t=N″+N′/r; NEC ⇔ N′≥0 and (rN′)′≥0",
+      "domain": "r>0, static spherical clock-only geometry",
+      "meaning": "radial and tangential pressures impose independent conditions",
+      "example": "N=1−a/r^p (a,p>0) has positive radial but negative tangential stress",
+      "failure": "not spherical metrics with B≠1 or shift",
+      "source": "Run 518; standard radial Hessian"
+    },
+    {
+      "id": "GR-REF-007",
+      "name": "Finite-shell slope bound",
+      "formula": "N(R)−N(r)≥rN′(r) ln(R/r)",
+      "domain": "NEC throughout finite shell R≥r>0; N positive",
+      "meaning": "an outward slope forces a minimum logarithmic increase",
+      "example": "N=a+b ln r with b≥0 saturates on finite positive shell",
+      "failure": "positive slope cannot persist at bounded asymptotic N; shell matching requires separate checks",
+      "source": "Run 518; integrate monotone rN′"
+    },
+    {
+      "id": "GR-REF-008",
+      "name": "Clock, slow body and light are separate tests",
+      "formula": "ν_r/ν_e=N_e/N_r; a_initial=−c²∇ln N; α_clock≈2GM/(bc²), α_GR≈4GM/(bc²)",
+      "domain": "static universal metric coupling, weak isolated point-mass leading bending, same Newtonian mass",
+      "meaning": "clock/slow-body fit cannot repair missing spatial light response",
+      "example": "Cassini γ−1=(2.1±2.3)×10⁻⁵ versus γ=0 for the clock-only ansatz",
+      "failure": "nonzero shift/other spatial metric changes comparison; weak factor not exact at strong bending",
+      "source": "Classical GR/PPN; Bertotti–Iess–Tortora 2003 and Run 518"
+    },
+    {
+      "id": "BM-REF-076",
+      "name": "Metric completion and target sufficiency",
+      "formula": "R(A,b)=(A, normalization, exterior); R(A,b_D)=R(A,b_R), α(A,b_D)>α(A,b_R)",
+      "domain": "fixed synthetic spherical band, common exterior, DEC and turning ray in band",
+      "meaning": "even a full clock and rotation receipt is not sufficient for exact bending; missing response remains constrained",
+      "example": "cluster and sharp DEC profiles share A but give different α",
+      "failure": "not an argument that all b are allowed; a new physical source law may reduce the completion set",
+      "source": "Run 519; BM receiver equivalence, native GR transfer"
+    },
+    {
+      "id": "GR-REF-009",
+      "name": "Circular speed and static redshift",
+      "formula": "v_c²/c²=rA′/(2A); ν_r/ν_e=√(A_e/A_r)",
+      "domain": "static spherical metric in areal radius, universal metric coupling",
+      "meaning": "two responses fix A up to time normalization, not radial potential b",
+      "example": "A=(r/R)^(2β)/(1+2β) gives constant v_c/c=√β",
+      "failure": "not generic rotating or nonstatic metrics",
+      "source": "Classical geodesic equations; Run 519"
+    },
+    {
+      "id": "GR-REF-010",
+      "name": "Flat-slice shift recovery",
+      "formula": "b=1/B; N²=A/b; u²/c²=A(1/b−1)",
+      "domain": "static A,b>0; real stationary radial flat slicing requires b≤1; local smooth square root",
+      "meaning": "coordinate shift and static clock rate √A are distinct",
+      "example": "Schwarzschild A=b gives N=1, |u|=c√(2M/r) in geometric mass units",
+      "failure": "at b=1 smooth continuation needs care; shift not physical flow",
+      "source": "Classical coordinate pullback; Run 519"
+    },
+    {
+      "id": "GR-REF-011",
+      "name": "Spherical Einstein stress on a flat rotation band",
+      "formula": "s=rb′; 8πr²(ρ,p_r,p_t)=(1−b−s,(1+2β)b−1,β²b+(1+β)s/2)",
+      "domain": "G=c=1, Λ=0, A∝r^(2β), 0<β<1",
+      "meaning": "local density and two pressures involve the independent radial potential and slope",
+      "example": "b=1/(1+2β) gives p_r=0 and p_t=βρ/2",
+      "failure": "different A, non-Einstein coupling or nonspherical geometry require new equations",
+      "source": "Classical Einstein tensor; Run 519"
+    },
+    {
+      "id": "GR-REF-012",
+      "name": "Full dominant energy gate",
+      "formula": "s≤min(2βb,2−2(1+β)b,2[1−(1−β²)b]/(1−β),2[1−(1+β²)b]/(3+β))",
+      "domain": "static type-I stress, same band and units",
+      "meaning": "equivalent to ρ≥|p_r| and ρ≥|p_t|; enforces tangential as well as radial constraints",
+      "example": "unit lapse b=A satisfies radial NEC but violates tangential DEC near R",
+      "failure": "radial NEC alone is weaker; ordinary matter realizability is separate",
+      "source": "Run 519; direct Einstein stress inequalities"
+    },
+    {
+      "id": "GR-REF-013",
+      "name": "Active slope and comparison envelope",
+      "formula": "F(b)=min(2βb,2[1−(1+β²)b]/(3+β)); db_D/dln r=F(b_D); b_D(R)=b_R; b≥b_D",
+      "domain": "0<b_D≤b_R=1/(1+2β), common boundary, DEC",
+      "meaning": "two active bounds suffice below b_R; scalar backward comparison gives exact pointwise minimum even if other profiles exceed b_R",
+      "example": "outer segment saturates p_t=ρ, inner p_r=−ρ",
+      "failure": "no claim that a specified matter model can attain the envelope",
+      "source": "Run 519; conditional scalar inequality proof"
+    },
+    {
+      "id": "GR-REF-014",
+      "name": "Exact two-piece DEC frontier",
+      "formula": "d=1/(1+β²); k=2(1+β²)/(3+β); b_*=b_R/(1+β); r_*/R=[(2−β)(1+β)/(3+β)]^(1/k); b_D=d+(b_R−d)(r/R)^(−k) for r≥r_*; b_D=b_*(r/r_*)^(2β) for r≤r_*",
+      "domain": "same synthetic band and common vacuum exterior",
+      "meaning": "constructive sharp boundary; continuous matching at the crossover",
+      "example": "r_*/R→(2/3)^(3/2) as β→0+; b_D>A for r<R",
+      "failure": "not a complete regular core, stable source, or general gravity law",
+      "source": "Run 519; integrate active affine slopes"
+    },
+    {
+      "id": "GR-REF-015",
+      "name": "Spherical timelike junction",
+      "formula": "K_tt=−√b A′/2; K_θθ=R√b; K_φφ=R√b sin²θ",
+      "domain": "constant areal radius timelike matching surface, common outward normal",
+      "meaning": "A,A′,b matching suffices for continuous induced metric and extrinsic curvature",
+      "example": "M=βR/(1+2β) gives matching b_R and A′ at R",
+      "failure": "jump in extrinsic curvature needs separate surface stress; no assertion about unspecified inner core",
+      "source": "Classical junction conditions; Run 519"
+    },
+    {
+      "id": "GR-REF-016",
+      "name": "Sharp DEC light-bending ceiling",
+      "formula": "h=r₀/√A(r₀); α=2∫[h√(A/b)/(r²√(1−Ah²/r²))]dr−π (r₀ to ∞); α≤α[A,b_D]",
+      "domain": "fixed full A, same Schwarzschild exterior, ray turns in band, DEC",
+      "meaning": "positive kernel increases as b decreases; maximum attained by b_D",
+      "example": "V=200 km/s, r₀/R=.1: cluster 2.70731e−6 rad, DEC max 4.90744e−6, unit lapse 5.04669e−6",
+      "failure": "unit lapse fails DEC near outer edge; fixed circular speed alone without full A and exterior insufficient",
+      "source": "Classical null geodesics and conditional Run 519 proof"
+    },
+    {
+      "id": "BM-REF-077",
+      "name": "Reachable observable quotient",
+      "formula": "U=span{A_p X₀}; V=span row(C A_s); K=U∩ann V; Q=U/K; r=rank(V_basis U_basis)",
+      "domain": "total known linear actions, declared initial set and common continuations",
+      "meaning": "removes only native differences invisible to every lawful future; rank minimal for full reachable span",
+      "example": "reachable F₃³, observable rank 2 when E12 and E23 act and C=e₂ᵀ",
+      "failure": "actual reachable set may occupy fewer classes than full quotient",
+      "source": "Run 520; classical reachable/observable reduction"
+    },
+    {
+      "id": "BM-REF-078",
+      "name": "Universal Branch order gate",
+      "formula": "D_ij=A_j A_i−A_i A_j; V D_ij U=0 ⇔ receiver invariance under all declared adjacent swaps ij↔ji",
+      "domain": "all prefix and suffix words allowed, fixed linear task, declared independent pairs",
+      "meaning": "native actions need not commute if commutator lies in invisible reachable subspace",
+      "example": "E12 and E23 do not commute but C=e₂ᵀ never sees their commutator with only those actions",
+      "failure": "current-only C or initial-only U₀ gate may fail; authorization separate",
+      "source": "Run 520; bilinear contraction plus trace equivalence"
+    },
+    {
+      "id": "BM-REF-079",
+      "name": "Finite order-failure witness",
+      "formula": "C A_s D_ij A_p x≠0; |p|≤a, |s|≤b, a≤n−dim U₀, b≤n−rank C",
+      "domain": "nonzero spans, closure bases generated by actual word vectors",
+      "meaning": "find a literal initial state and actual short contexts exposing the failed swap",
+      "example": "E12,E23 with suffix E21 expose an output missed by C=e₂ᵀ",
+      "failure": "new primitive actions or outputs require closure recomputation; zero start trivial",
+      "source": "Run 520; reachable and observable span stabilization"
+    },
+    {
+      "id": "BM-REF-080",
+      "name": "Exact dependency-cut spaces",
+      "formula": "U_∅=span X₀; U_T=Σ_{e max T} A_e U_(T\\{e}); V_E=row C; V_S=Σ_{e enabled} V_(S∪{e}) A_e",
+      "domain": "finite event poset, each event once, dependency ideal known, final linear receiver",
+      "meaning": "construct prefix and suffix spaces using only schedules lawful at that cut",
+      "example": "a required final reset kills prior distinctions in its suffix space",
+      "failure": "state-dependent guards or resource conflicts require additional native state",
+      "source": "Run 520; prefix/suffix decomposition"
+    },
+    {
+      "id": "BM-REF-081",
+      "name": "Context-tight fixed-DAG order gate",
+      "formula": "T=S∪{i,j}; V_T D_ij U_S=0 for all simultaneously enabled i,j and ideals S",
+      "domain": "finite dependency graph, universal final equality over all its linear extensions and initial states",
+      "meaning": "necessary and sufficient for final response independent of legal schedule",
+      "example": "A′,B′ may not commute globally, but a required final reset P′ makes both final outputs 1",
+      "failure": "a universal word gate is stronger than needed; extra intermediate outputs may fail",
+      "source": "Run 520; adjacent incomparable swaps and exact cut spans"
+    },
+    {
+      "id": "BM-REF-082",
+      "name": "Cut-wise autonomous receipt",
+      "formula": "K_S=U_S∩ann V_S; A_e K_S⊆K_T; Q_S→Q_T; r_S=rank(V_S_basis U_S_basis)",
+      "domain": "ideal S known, T=S∪{e}, e enabled, known total linear actions",
+      "meaning": "changing receipt dimensions can update lawfully across declared dependency cuts",
+      "example": "two pre-reset states share one terminal-response class",
+      "failure": "cut identity and provenance are separate obligations; no global same-dimension assertion",
+      "source": "Run 520; kernel descent"
+    },
+    {
+      "id": "BM-REF-083",
+      "name": "Actual cut code width",
+      "formula": "N_S=|R_S(Z_S)|; bits_S=ceil(log₂ N_S); full F_q span ⇒ N_S=q^r_S",
+      "domain": "actual finite reachable state set Z_S, known cut and declared suffix task",
+      "meaning": "code count comes from realized classes, not ambient dimension",
+      "example": "three actual classes require 2 bits although full rank-two F₃ quotient requires 4 bits",
+      "failure": "unknown cut requires additional distinctions; continuous unquantized domain has no finite bit guarantee",
+      "source": "Run 520; exact receiver equivalence and finite class counting"
+    },
+    {
+      "id": "BM-REF-084",
+      "name": "Order-sensitive task expansion",
+      "formula": "I_safe={ (i,j): V D_ij U=0 }; larger U or V can only remove safe pairs",
+      "domain": "same native pair laws, expanded initial states, actions or requested outputs",
+      "meaning": "declared mathematical independence is dependent on the receiver and context",
+      "example": "adding E21 suffix makes previously hidden E12/E23 order observable",
+      "failure": "a changed law or restricted permission contract is not only a span expansion",
+      "source": "Run 520; monotonicity of annihilation"
+    },
+    {
+      "id": "ALG-REF-011",
+      "name": "Native matrix commutator",
+      "formula": "[A,B]=AB−BA; AB=BA ⇔ [A,B]=0",
+      "domain": "square linear actions on a common native vector space",
+      "meaning": "composition order can change state; exact matrix multiplication remains native",
+      "example": "E12 E23=E13 but E23 E12=0",
+      "failure": "linear algebra statement, not automatic equivalence of partial actions",
+      "source": "Classical algebra; Run 520"
+    },
+    {
+      "id": "ALG-REF-012",
+      "name": "Affine action lift",
+      "formula": "(x,1)↦[[A,b],[0,1]](x,1)=(Ax+b,1)",
+      "domain": "known affine actions, homogeneous extra coordinate",
+      "meaning": "affine offsets must participate in order tests",
+      "example": "x↦2x and x↦x+1 differ by 1 in reverse order",
+      "failure": "actual states lie on last-coordinate-one affine slice; do not infer full-space bit counts",
+      "source": "Classical homogeneous coordinates; Run 520"
+    },
+    {
+      "id": "ALG-REF-013",
+      "name": "Trace and linear-extension swaps",
+      "formula": "w∼w′ generated by adjacent independent-letter swaps; linear extensions connected by adjacent incomparable swaps",
+      "domain": "fixed independence relation or finite poset",
+      "meaning": "order-equivalent words may be reparameterized without changing a certified invariant",
+      "example": "all letters independent ⇒ multiset counts characterize trace; no all-permutation claim otherwise",
+      "failure": "equal output need not imply same trace; resource guards require separate laws",
+      "source": "Classical trace theory and posets; Run 520"
+    },
+    {
+      "id": "BM-REF-085",
+      "name": "Outcome-labelled order gate",
+      "formula": "D_xy=M_(b,y)M_(a,x)−M_(a,x)M_(b,y); V D_xy U=0 for every x,y",
+      "domain": "finite stochastic instruments; same event identities; all declared labelled prefix/suffix contexts",
+      "meaning": "joint outcome and future receiver law invariant exactly when all contractions vanish",
+      "example": "stochastic totals may commute while individual outcome matrices do not",
+      "failure": "adaptive policy, state-dependent authorization and chronological transcript need separate contracts",
+      "source": "Run 521; Run 520 extended to native substochastic maps"
+    },
+    {
+      "id": "BM-REF-086",
+      "name": "Partial outcome retention gate",
+      "formula": "both hidden: V[T_b,T_a]U=0; a retained: V[T_b,M_(a,x)]U=0; b retained: V[M_(b,y),T_a]U=0",
+      "domain": "same fully labelled contexts U,V; hidden labels summed at tested pair",
+      "meaning": "retaining different labels imposes distinct equations; full implies each partial but not converse",
+      "example": "three-state doubly stochastic example passes both single gates yet fails joint with probe",
+      "failure": "all-hidden mass-only contexts trivial, not same as pair hidden within labelled history",
+      "source": "Run 521; distributivity and exact receiver equivalence"
+    },
+    {
+      "id": "BM-REF-087",
+      "name": "Unseen binary order interaction",
+      "formula": "g00=v[T_b,T_a]u; g10=v[T_b,H_a]u; g01=v[H_b,T_a]u; g11=v[H_b,H_a]u; d_xy=(g00+(-1)^xg10+(-1)^yg01+(-1)^(x+y)g11)/4",
+      "domain": "binary outcomes; H_a=M_(a,0)−M_(a,1), analogous H_b",
+      "meaning": "both singles can pass while joint fails solely in the interaction contrast",
+      "example": "equal and independent fair-bit joint differ while both single outcomes are fair",
+      "failure": "signed contrasts are not probabilities; retain mass and normalize only when positive",
+      "source": "Run 521; binary character transform of commutator"
+    },
+    {
+      "id": "BM-REF-088",
+      "name": "Exact finite stochastic order witness",
+      "formula": "C M_s D_xy M_p p≠0; |p|≤n−dim U₀; |s|≤n−rank C",
+      "domain": "nonzero reachable/observable spaces of finite known labelled maps, actual initial generators",
+      "meaning": "a finite literal event sequence demonstrates a failed scope",
+      "example": "probe state 2 after two zero outcomes exposes probability difference −1/36",
+      "failure": "if evidence mass zero, do not assign a posterior; restricted actions need contextual gate",
+      "source": "Run 521; invariant span construction"
+    },
+    {
+      "id": "BM-REF-089",
+      "name": "Forced joint-table linear coordinates",
+      "formula": "d=(m−1)(n−1)",
+      "domain": "positive fixed compatible row and column marginals, full table fibre",
+      "meaning": "exact number of additional scalar linear coordinates; top-left block is sufficient",
+      "example": "3×4 table with fixed marginals needs six extra linear coordinates",
+      "failure": "zero marginal rows/cols removed; restricted and boundary fibres may need fewer; not bits",
+      "source": "Run 521; rank-nullity and rectangular difference basis"
+    },
+    {
+      "id": "BM-REF-090",
+      "name": "Forced missing interaction dimensions",
+      "formula": "D(k,r)=2^k−Σ_{j=0}^r binom(k,j)",
+      "domain": "k binary variables, all marginals up to order r known, nonempty strictly positive fibre",
+      "meaning": "remaining high-order character contrasts are precisely the independent missing linear coordinates",
+      "example": "four binary variables: singles leave11, pairs leave5, triples leave1",
+      "failure": "not a universal finite bit count or proof arbitrary physical correlations exist",
+      "source": "Run 521; exact character marginal rank"
+    },
+    {
+      "id": "PROB-REF-004",
+      "name": "Native outcome marginalization",
+      "formula": "T_a=Σ_x M_(a,x); p_w=M_last⋯M_first p; ℓ_w=1ᵀp_w",
+      "domain": "finite stochastic instrument; total action column-stochastic",
+      "meaning": "unobserved outcomes summed by distributivity, retained labels preserve joint mass",
+      "example": "sum the event labels to obtain the unobserved state response",
+      "failure": "conditional posterior p_w/ℓ_w undefined for ℓ_w=0; ordered policy may change legality",
+      "source": "Classical finite probability; Run 521"
+    },
+    {
+      "id": "PROB-REF-005",
+      "name": "Binary probability total variation",
+      "formula": "TV(P,Q)=½Σ_xy |P_xy−Q_xy|; equal row/col marginals ⇒ TV=2|P₀₀−Q₀₀|",
+      "domain": "normalized 2×2 probability tables with identical marginals",
+      "meaning": "one missing interaction controls the exact distinguishability of distributions",
+      "example": "equal versus independent fair bits yields TV=1/2",
+      "failure": "common mass and normalization must be checked for conditional tables",
+      "source": "Classical total variation; Run 521"
+    },
+    {
+      "id": "PROB-REF-006",
+      "name": "Exact binary marginal completion interval",
+      "formula": "max(0,a+b−1)≤p₀₀≤min(a,b); max TV=2[min(a,b)−max(0,a+b−1)]",
+      "domain": "normalized binary table with row-0 and col-0 masses a,b",
+      "meaning": "nonnegative table exists exactly within interval; both endpoints attained",
+      "example": "a=b=1/2 allows disjoint equal-bit and unequal-bit distributions",
+      "failure": "additional known dependencies can shrink interval",
+      "source": "Classical Fréchet bound; Run 521"
+    },
+    {
+      "id": "PROB-REF-007",
+      "name": "Joint table rectangle basis",
+      "formula": "E_ij−E_i,n−E_m,j+E_m,n for i<m,j<n",
+      "domain": "m×n real table with fixed row and column sums",
+      "meaning": "basis of all margin-preserving differences, rank (m−1)(n−1)",
+      "example": "adding an opposite-corner rectangle changes joint but no marginals",
+      "failure": "arbitrary signed perturbations must stay nonnegative for probability tables",
+      "source": "Classical table algebra; Run 521"
+    },
+    {
+      "id": "PROB-REF-008",
+      "name": "Binary character probability inversion",
+      "formula": "m_S=Σ_x P(x)(−1)^(Σ_{i∈S}x_i); P(x)=2^(−k)Σ_S m_S χ_S(x)",
+      "domain": "k binary variables, m_empty=1, all joint masses",
+      "meaning": "marginal on J keeps exactly coefficients S⊆J; invert orthogonal character basis",
+      "example": "pair parity is m_{1,2}; singles do not determine it",
+      "failure": "arbitrary contrast vector may fail probability nonnegativity",
+      "source": "Classical Walsh character identity; Run 521"
+    },
+    {
+      "id": "PROB-REF-009",
+      "name": "All proper marginals can hide the full interaction",
+      "formula": "P_even(x)=2^(1−k)1_{parity even}; P_odd(x)=2^(1−k)1_{parity odd}; TV=1",
+      "domain": "k≥2 unrestricted binary variables",
+      "meaning": "all proper marginals equal but full distributions disjoint",
+      "example": "four-bit parity distributions agree on every triple",
+      "failure": "native law or other evidence can exclude either distribution",
+      "source": "Classical parity construction; Run 521"
+    },
+    {
+      "id": "BM-REF-091",
+      "name": "Spectral receiver carrier",
+      "formula": "λ_cond=(min(E_(0,1),E_(1,0))−E₀)/4; Δ_phys/c_K=E_(0,1)−E₀",
+      "domain": "actual one-square SU(2) ground and one-link conditional full Haar space versus physical class-function space",
+      "meaning": "same vacuum does not imply same first excited sector; receiver domain and normalization must be preserved",
+      "example": "β=100: conditional λ≈7.41926; radial physical gap divided by4≈12.7806",
+      "failure": "not general multi-link gap, gauge-constrained star or continuum physics",
+      "source": "Run 522; native compact spectral decomposition"
+    },
+    {
+      "id": "BM-REF-092",
+      "name": "Continuous parameter certificate",
+      "formula": "Δ(b)≥L_b and |Δ(β)−Δ(b)|≤K|β−b| ⇒ Δ(β)≥L_b−K|β−b|",
+      "domain": "certified point interval lower bound and proved Lipschitz constant on declared parameter domain",
+      "meaning": "finite grid can certify a continuous range if adjacent valid intervals cover it",
+      "example": "203 intervals cover [8,10000], each sector ordering margin positive",
+      "failure": "numeric samples without a proved Lipschitz bound do not certify between samples",
+      "source": "Run 522; min–max perturbation and exact interval coverage"
+    },
+    {
+      "id": "SPEC-REF-001",
+      "name": "Unitary weighted ground transform",
+      "formula": "L_W=−Δ+∇W·∇, W=−2log f; f L_W f⁻¹=−Δ+Δf/f=(H−E₀)/4",
+      "domain": "positive smooth f solving actual one-square Hf=E₀f, unit SU(2) link, full conditional functions",
+      "meaning": "conditional Dirichlet spectrum is a shifted scaled full Schrödinger spectrum",
+      "example": "β=0 f constant, unit S³ first nonzero eigenvalue3",
+      "failure": "non-ground ansatz, different metric or conditioning requires a new transform",
+      "source": "Classical ground transform; Run 522"
+    },
+    {
+      "id": "SPEC-REF-002",
+      "name": "S³ angular decomposition",
+      "formula": "Δ=∂θ²+2cotθ∂θ+csc²θ Δ_S²; H_l=−4d²/dθ²+4l(l+1)csc²θ−4−βcosθ",
+      "domain": "unit sphere, u=sinθ g, spherical harmonic −Δ_S²Y=l(l+1)Y, Friedrichs domain",
+      "meaning": "separates radial and angular modes without excluding excitations",
+      "example": "l=0 radial class, l=1 angular multiplicity3",
+      "failure": "singular endpoints require correct form domain; not arbitrary boundary choices",
+      "source": "Classical spherical Laplacian; Run 522"
+    },
+    {
+      "id": "SPEC-REF-003",
+      "name": "Exact Gegenbauer Jacobi coefficients",
+      "formula": "d_(l,j)=4(l+j)(l+j+2); t_(l,j)²=β²(j+1)(j+2l+2)/[4(j+l+1)(j+l+2)]",
+      "domain": "central potential on S³, normalized sin^lθ Gegenbauer basis",
+      "meaning": "irrational offdiagonals enter exact inertia only through rational squares",
+      "example": "l=0 t²=β²/4, l=1 j=0 t²=β²/6",
+      "failure": "other group, geometry or potential has different coefficients",
+      "source": "Classical Gegenbauer recurrence; Run 522"
+    },
+    {
+      "id": "SPEC-REF-004",
+      "name": "Lowest possible angular sector",
+      "formula": "E_(l,0)≥E_(1,0)+4[l(l+1)−2] for l≥1; E_first=min(E_(0,1),E_(1,0))",
+      "domain": "central smooth potential, positive radial ground, unit S³",
+      "meaning": "centrifugal potential makes l=1 the lowest nonradial candidate",
+      "example": "at β=0 radial j1 and l1 j0 tie at12",
+      "failure": "ordering between radial and l1 remains separate; not true for noncentral potential",
+      "source": "Run 522; standard min–max"
+    },
+    {
+      "id": "SPEC-REF-005",
+      "name": "Small-coupling angular ordering",
+      "formula": "s(12)≥β²/48−β²/[4(20−β)]≥0 (0<β≤8); E_(0,1)≥12>E_(1,0)",
+      "domain": "actual radial Jacobi and l1 compression, one-square normalization",
+      "meaning": "strict conditional angular sector ordering by Schur elimination and min–max",
+      "example": "β=1 conditional gap≈3.00312; not radial value",
+      "failure": "beyond β=8 this inequality alone no longer proves order",
+      "source": "Run 522; exact Schur inertia"
+    },
+    {
+      "id": "SPEC-REF-006",
+      "name": "Infinite-tail spectral receipt",
+      "formula": "m_n(E)=1/[d_n−E−t_n²m_(n+1)(E)]; (d_M−E)⁻¹≤m_M≤(d_M−E−|β|)⁻¹",
+      "domain": "positive omitted tail, bounded potential norm≤|β|, E below tail floor",
+      "meaning": "finite head inertia after outward Schur correction bounds true infinite-sector eigenvalues",
+      "example": "rational endpoint recurrence yields exact intervals even with square-root couplings",
+      "failure": "tail not positive needs a different inertia decomposition; finite eigenvalues alone insufficient",
+      "source": "Classical Schur complement; Run 522"
+    },
+    {
+      "id": "SPEC-REF-007",
+      "name": "Bounded perturbation and spectral ordering",
+      "formula": "|E_j(β)−E_j(b)|≤|β−b|; |Δ_s(β)−Δ_s(b)|≤2|β−b|; Δ_s=E_(0,1)−E_(1,0)",
+      "domain": "same self-adjoint compact-resolvent operator family with bounded cos potential",
+      "meaning": "exact positive point differences certify intervals, not just samples",
+      "example": "proved l1 first for 0<|β|≤10000 combining analytic and exact interval evidence",
+      "failure": "beyond 10000 ordering not established here; no continuum limit conclusion",
+      "source": "Classical min–max Lipschitz; Run 522"
+    },
+    {
+      "id": "BM-REF-093",
+      "name": "Minimal exact polynomial linear executor",
+      "formula": "V₀=span{T_j}; V_(k+1)=V_k+Σ_a P_a V_k; V*=span{T_j∘f_w}; r_linear=dim V*",
+      "domain": "whole real affine state space; total labelled polynomial actions, all finite words, fixed homogeneous linear updates and readout",
+      "meaning": "finite linear executor iff future polynomial degrees are uniformly bounded; a basis of V* supplies every update matrix",
+      "example": "x→x², T=x: independent powers x^(2^k) make r infinite, but one nonlinear coordinate works",
+      "failure": "restricted domains can identify polynomials; arbitrary nonlinear execution and approximate features are different contracts",
+      "source": "Run 523; classical Koopman invariant-space method, arXiv:1510.03007"
+    },
+    {
+      "id": "BM-REF-094",
+      "name": "Free constant and affine executor",
+      "formula": "r_affine=dim span(V*,1)−1",
+      "domain": "same exact action set; affine updates and output readout permitted; known constant 1 not stored",
+      "meaning": "augment by invariant constant, then remove it from paid coordinate count",
+      "example": "when dim V*=17 and 1∈V*, keep 16 nonconstant features",
+      "failure": "does not count bits or minimum arbitrary nonlinear coordinates",
+      "source": "Run 523; affine invariant space"
+    },
+    {
+      "id": "BM-REF-095",
+      "name": "Exact triangular Tree feature count",
+      "formula": "w₀=1, w_j=d_j w_(j−1), W=w_n; r=1+# {α∈N^n: Σ_(i<n) w_iα_i≤W}",
+      "domain": "x₀←x₀+1, x_j←x_j+x_(j−1)^(d_j), all words, output x_n; positive integer d_j, characteristic zero or finite-field characteristic>W",
+      "meaning": "each weighted monomial is both sufficient and forced in any homogeneous linear feature span",
+      "example": "d=(2,3): weights (1,2,6), 17 features; d=(2,3,2): 67",
+      "failure": "dropping actions or restricting state changes closure; small characteristic may collapse coefficients",
+      "source": "Run 523; exact Vandermonde extraction proof"
+    },
+    {
+      "id": "BM-REF-096",
+      "name": "Quadratic and cubic Branch executor",
+      "formula": "g_ij=x^i y^j; X:g′_ij=Σ_(k=0)^i binom(i,k)g_kj; Y:g′_ij=Σ_(l=0)^j binom(j,l)g_(i+dl,j−l); Z:z′=z+g_(0,e)",
+      "domain": "three native variables; X:x←x+1, Y:y←y+x^d, Z:z←z+y^e; i+dj≤de, z unchanged under X,Y, g unchanged under Z",
+      "meaning": "explicit exact linear matrices, not fitted coefficients; r=1+(e+1)(1+de/2)",
+      "example": "d=2,e=3, (x,y,z)=(2,1,0) gives z=1000 in XYZ order, 1 in ZXY order",
+      "failure": "rounding, missing interactions, or changed laws need separate verification; r is not state dimension",
+      "source": "Run 523; binomial substitutions and exact rank"
+    },
+    {
+      "id": "BM-REF-097",
+      "name": "Native state, finite code and lifted feature counts",
+      "formula": "E*=identity; n_smooth=n+1; b=min{k∈N:2^k≥q^(n+1)}",
+      "domain": "triangular chain above; smooth receipt/update/readout contract for real dimension; finite field char>W for code",
+      "meaning": "future outputs recover every state coordinate; native nonlinear execution needs only n+1 coordinates, unrestricted finite code depends on class count",
+      "example": "d=(2,3), q=101: 20 bits; 3 native field symbols; 17 homogeneous linear features",
+      "failure": "no unconstrained real set-encoding lower bound or linear bit-execution guarantee",
+      "source": "Run 523; continuation recovery plus Jacobian rank and code counting"
+    },
+    {
+      "id": "POLY-REF-001",
+      "name": "Polynomial pullback",
+      "formula": "P_a g=g∘f_a; P_a(gh)=(P_a g)(P_a h); P_a(cg+h)=cP_a g+P_a h",
+      "domain": "polynomial map and functions on specified domain",
+      "meaning": "substitution is linear on observable functions even when the state action is nonlinear",
+      "example": "P_x→x²(x+1)=x²+1",
+      "failure": "chronological word order matters; pullbacks compose in reverse order of state maps",
+      "source": "Standard composition and classical Koopman operator; Run 523"
+    },
+    {
+      "id": "POLY-REF-002",
+      "name": "Weighted monomial bound and counting",
+      "formula": "deg_w(x^α)=w·α; deg_w f_(a,i)≤w_i ⇒ P_a P_D⊆P_D; L_j(D)=Σ_(0≤k≤D/w_(j−1)) L_(j−1)(D−kw_(j−1))",
+      "domain": "positive integer weights; P_D spans weight≤D, L₀(D)=1 for D≥0, all L_j(D)=0 if D<0",
+      "meaning": "sufficient finite invariant space, exact basis-size recurrence; actual task span may be smaller",
+      "example": "F=(y+x²,x−(y+x²)²) is an involution even though positive coordinate weight bound is impossible",
+      "failure": "weight feasibility is not necessary; no physical unit conclusion from degree weights",
+      "source": "Standard weighted polynomials, monomial count; Run 523"
+    },
+    {
+      "id": "POLY-REF-003",
+      "name": "Polynomial Lie-derivative closure",
+      "formula": "Lg=Σ_i F_i ∂_i g; deg_w F_i≤w_i ⇒ L P_D⊆P_D; Lg=Ag ⇒ g(x(t))=exp(tA)g(x(0))",
+      "domain": "polynomial ODE and native solution interval; finite basis g of invariant function space",
+      "meaning": "exact linear differential executor on those observables while native flow exists",
+      "example": "dy/dt=x², dx/dt=0: (y,x²)′=(x²,0)",
+      "failure": "not a proof of global native existence or closure after changing vector field",
+      "source": "Standard chain rule and linear ODE; Run 523"
+    },
+    {
+      "id": "BM-REF-098",
+      "name": "Prime-field monomial continuation graph",
+      "formula": "S=Reach(e_n); A₀:a₀→a₀−l; A_j:a_j→a_j−l,a_(j−1)→ρ_p(a_(j−1)+d_j l); r=|S|",
+      "domain": "F_p, p prime; total triangular unit shears; 0≤l≤a_j≤p−1; output x_n; all other exponents unchanged",
+      "meaning": "reduced monomial reachability is exactly the minimum homogeneous linear feature span; highest changed exponent decreases",
+      "example": "x_n gives x_(n−1)^ρ_p(d_n) by one transfer; all reachable monomials are independent",
+      "failure": "not arbitrary extension fields, partial actions, or unrelated polynomial networks",
+      "source": "Run 524; reduced polynomial basis and Vandermonde"
+    },
+    {
+      "id": "BM-REF-099",
+      "name": "Sharp affine threshold for triangular chains",
+      "formula": "r≥n+2; r=n+2 ⇔ ρ_p(d_j)=1 for every j; r_affine=r−1",
+      "domain": "prime-field graph from BM-REF-098; free invariant constant allowed for affine execution",
+      "meaning": "all native symbols and 1 are forced in the word span; an effective nonlinear shear adds another independent monomial",
+      "example": "F₂: every positive degree collapses to 1; three-state chain has r=4 homogeneous, 3 affine",
+      "failure": "native nonlinear state size is still n+1; no bit-matrix or authentication guarantee",
+      "source": "Run 524; coordinate extraction and native affine closure"
+    },
+    {
+      "id": "BM-REF-100",
+      "name": "Exact two-stage finite-field degree frontier",
+      "formula": "a=ρ_p(d), b=ρ_p(e); m_k=min(p−1,a(b−k)); t=min(b,floor((p−1)/a)); r=1+(b+1)+a t(t+1)/2+(b−t)(p−1)",
+      "domain": "prime-field X:x←x+1, Y:y←y+x^d, Z:z←z+y^e, output z",
+      "meaning": "forces the exact feature count by the reachable monomials x^i y^k, 0≤i≤m_k; 4≤r≤2+p(p−1), sharp",
+      "example": "d=2,e=3: r=4,5,15,17 for p=2,3,5,7; matches real formula iff de≤p−1",
+      "failure": "do not use characteristic-zero degree count after wrap; changes to declared actions change the task",
+      "source": "Run 524; cap recurrence and induction"
+    },
+    {
+      "id": "BM-REF-101",
+      "name": "Prime-field continuation classes and bit width",
+      "formula": "E*=identity; N=p^(n+1); b_min=min{k:2^k≥N}",
+      "domain": "prime-field triangular chain, every word observed; reduced degrees unrestricted positive integers",
+      "meaning": "full state coordinates are recoverable; required binary width counts states, not polynomial features",
+      "example": "F₂ chains of 2,3,4 native symbols force 2,3,4 bits; F₅ three symbols force 7 bits",
+      "failure": "F₄ unit-shift x↦x+1,y↦y+x³ has 12 rather than 16 classes; all four shifts restore 16",
+      "source": "Run 524; exact extraction plus finite-set coding"
+    },
+    {
+      "id": "POLY-REF-004",
+      "name": "Reduced polynomial functions on a prime field",
+      "formula": "ρ_p(0)=0; ρ_p(k>0)=1+((k−1) mod(p−1)); x^k=x^ρ_p(k) on F_p",
+      "domain": "p prime; nonzero powers at zero remain zero; reduced exponents 0..p−1",
+      "meaning": "p^m reduced monomials form the function basis on F_p^m; a positive multiple of p−1 never reduces to 0",
+      "example": "F₅ x^6=x² but x⁴ not equal to 1 at zero",
+      "failure": "formal polynomial equality differs; the shift interpolation below requires the full prime-field range",
+      "source": "Standard finite-field arithmetic and polynomial root bound; Run 524"
+    },
+    {
+      "id": "POLY-REF-005",
+      "name": "Exact translation extraction",
+      "formula": "g(k)=Σ_(l=0)^b binom(b,l) k^l h_l; b<p ⇒ h_l recovered from g(k) for k∈F_p",
+      "domain": "prime field; all p unit-shift repetitions available; binom(b,l) nonzero",
+      "meaning": "Vandermonde isolates each monomial successor, even after exponent reduction",
+      "example": "y² under y←y+k x in F₃ gives y²,xy,x² individually in the invariant span",
+      "failure": "for extension-field unit shifts only prime subfield translations may be available; degree≥p can zero binomial factors",
+      "source": "Standard Vandermonde interpolation; Run 524"
+    },
+    {
+      "id": "BM-REF-102",
+      "name": "One-channel ideal spherical force receiver",
+      "formula": "C/L=F(β); F′(β)=(γ−3)/[1−(γ−1)β/γ]²; C determined by L alone iff γ=3",
+      "domain": "steady spherical scale-free tracer, γ>1, constant β<min(1,γ/2), logarithmic potential, pinned boundary",
+      "meaning": "exact force recovery requires every admissible anisotropy on a receipt to yield the same force",
+      "example": "γ=4,L=100: β=0 gives C=400; β=1/2 gives C=480",
+      "failure": "not a general galaxy mass estimator; unknown anisotropy can mimic changed force",
+      "source": "Run 525; standard Jeans plus receiver-fibre criterion"
+    },
+    {
+      "id": "BM-REF-103",
+      "name": "Sharp conditional force range",
+      "formula": "A=2γ/(γ−1); Z=0 if γ≤2, else γ(γ−2); C/L∈(min(A,Z),max(A,Z)) if γ≠3; C/L=3 if γ=3",
+      "domain": "same model; no independent bound on β beyond β<min(1,γ/2)",
+      "meaning": "every interior value is possible via a positive equilibrium; endpoints excluded except the constant case",
+      "example": "γ=4: 8/3<C/L<8; a measured closed β interval maps to its endpoint extrema",
+      "failure": "do not admit radial or divergent equilibrium endpoints; no noisy survey inference",
+      "source": "Run 525; exact derivative and endpoint limits"
+    },
+    {
+      "id": "BM-REF-104",
+      "name": "Measurement pair rank and force reconstruction",
+      "formula": "u_i=s−k_i b; b=(u_i−u_j)/(k_j−k_i); s=u_i+k_i b; C=γs−2b",
+      "domain": "k_L=(γ−1)/γ,k_P=1/γ,k_Q=1; distinct slopes; known-distance velocities",
+      "meaning": "L+Q and P+Q always recover; L+P degenerates at γ=2; Q alone suffices at γ=2",
+      "example": "γ=4,L=100,Q=80 gives s=160,b=80,C=480",
+      "failure": "small determinant means conditioning risk; rank is not a noise guarantee",
+      "source": "Run 525; exact linear inversion"
+    },
+    {
+      "id": "BM-REF-105",
+      "name": "Joint projected velocity admission",
+      "formula": "q=Q/L; 0<q<γ/(γ−1), with q>(2−γ)/(3−γ) if γ<2; P=(γ−1)L−(γ−2)Q",
+      "domain": "positive physical squared velocities; declared Jeans family, γ>1",
+      "meaning": "necessary and sufficient admissibility of all three exact channels; excludes positive but mutually incompatible values",
+      "example": "γ=4,L=100,Q=80 requires P=140; Q=150 is inadmissible",
+      "failure": "do not substitute independent positivity or noisy equality for a joint error model",
+      "source": "Run 525; strict equilibrium cone and projection rank"
+    },
+    {
+      "id": "ASTRO-REF-001",
+      "name": "Steady spherical Jeans equation and scale-free solution",
+      "formula": "(νs)′+2βνs/r=−ν C/r; ν∝r^−γ; s=C/(γ−2β)",
+      "domain": "steady collisionless spherical nonrotating tracer, β<1, γ>2β, νs r^(2β)→0 at infinity, Φ=C ln(r/r0)",
+      "meaning": "radial second moment balances gravitational acceleration and anisotropy",
+      "example": "C=400,γ=4,β=0 gives s=100 (km/s)²",
+      "failure": "without outer boundary homogeneous solution persists; not time-dependent or nonspherical dynamics",
+      "source": "Standard Jeans; Cappellari arXiv:1504.05533v3 §2; Run 525"
+    },
+    {
+      "id": "ASTRO-REF-002",
+      "name": "Positive scale-free equilibrium distribution",
+      "formula": "f(E,J)=A J^(−2β) exp[−(γ−2β)E/C]; t=(1−β)s",
+      "domain": "A>0, C>0, β<1, γ>2β; specific energy E and angular momentum magnitude J in central log potential",
+      "meaning": "proves positive local phase-space realization and finite local second moments",
+      "example": "β=1/2 gives tangential variance s/2 for each component",
+      "failure": "not global finite mass, stability or self-consistency; J=0 may be integrably singular",
+      "source": "Standard stationary collisionless distribution construction; Run 525"
+    },
+    {
+      "id": "ASTRO-REF-003",
+      "name": "Projection geometry for spherical tracer",
+      "formula": "⟨R²/r²⟩=(γ−1)/γ; L=s−(γ−1)b/γ; P=s−b/γ; Q=s−b",
+      "domain": "R>0, γ>1, b=βs, ν-weighted LOS average, known distance",
+      "meaning": "rotated covariance and integration recover three projected velocity squared moments",
+      "example": "γ=4,s=160,b=80 gives L=100,P=140,Q=80",
+      "failure": "general radial profiles need actual line-of-sight integration; proper-motion conversion requires distance",
+      "source": "Standard spherical projection, Cappellari arXiv:1504.05533v3; Run 525"
+    },
+    {
+      "id": "ASTRO-REF-004",
+      "name": "Newtonian spherical force and projected trace",
+      "formula": "g_in=C/r; M(<r)=Cr/G_N; C=L+P+Q+(γ−3)s",
+      "domain": "log potential; mass equivalence additionally assumes spherical Newtonian gravity",
+      "meaning": "inferred acceleration is distinct from source mass under an alternative field law",
+      "example": "γ=3 gives C=3L=L+P+Q; at a given r Newtonian mass is Cr/G_N",
+      "failure": "not a finite-mass halo, not a general half-light estimator or SHGD validation",
+      "source": "Standard force law and covariance trace; comparison Wolf et al. arXiv:0908.2995v6; Run 525"
+    }
+  ],
+  "editions": [
+    {
+      "edition": "0.1",
+      "run": 508,
+      "eq": 27
+    },
+    {
+      "edition": "0.2",
+      "run": 509,
+      "eq": 38
+    },
+    {
+      "edition": "0.3",
+      "run": 510,
+      "eq": 49
+    },
+    {
+      "edition": "0.4",
+      "run": 511,
+      "eq": 57
+    },
+    {
+      "edition": "0.5",
+      "run": 512,
+      "eq": 66
+    },
+    {
+      "edition": "0.6",
+      "run": 513,
+      "eq": 76
+    },
+    {
+      "edition": "0.7",
+      "run": 514,
+      "eq": 86
+    },
+    {
+      "edition": "0.8",
+      "run": 515,
+      "eq": 96
+    },
+    {
+      "edition": "0.9",
+      "run": 516,
+      "eq": 107
+    },
+    {
+      "edition": "1.0",
+      "run": 517,
+      "eq": 118
+    },
+    {
+      "edition": "1.1",
+      "run": 518,
+      "eq": 128
+    },
+    {
+      "edition": "1.2",
+      "run": 519,
+      "eq": 137
+    },
+    {
+      "edition": "1.3",
+      "run": 520,
+      "eq": 148
+    },
+    {
+      "edition": "1.4",
+      "run": 521,
+      "eq": 160
+    },
+    {
+      "edition": "1.5",
+      "run": 522,
+      "eq": 169
+    },
+    {
+      "edition": "1.6",
+      "run": 523,
+      "eq": 177
+    },
+    {
+      "edition": "1.7",
+      "run": 524,
+      "eq": 183
+    },
+    {
+      "edition": "1.8",
+      "run": 525,
+      "eq": 191
+    }
+  ]
+}
