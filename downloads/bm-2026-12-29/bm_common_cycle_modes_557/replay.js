@@ -1,0 +1,19 @@
+"use strict";
+// Run 557: exact common-weight cyclic mode replay (synthetic).
+const rows=[],counts={assertions:0,families:0,properSubsets:0,modePD:0,dualTerms:0,boxFamilies:0,boxVertices:0,boxPass:0,boxFailedWorst:0,zeroBoxVertices:0};
+function ok(v){counts.assertions++;if(!v)throw Error("assert "+counts.assertions);}
+function det(A){A=A.map(r=>r.map(BigInt));let p=1n,sg=1n;for(let j=0;j<A.length-1;j++){if(A[j][j]===0n){let i=j+1;while(i<A.length&&A[i][j]===0n)i++;if(i===A.length)return 0n;[A[j],A[i]]=[A[i],A[j]];sg=-sg;}let v=A[j][j];for(let i=j+1;i<A.length;i++)for(let k=j+1;k<A.length;k++){let z=A[i][k]*v-A[i][j]*A[j][k];if(z%p)throw Error("Bareiss");A[i][k]=z/p;}for(let i=j+1;i<A.length;i++)A[i][j]=0n;p=v;}return sg*A.at(-1).at(-1);}
+function matrix(a,k,w,D){let n=a.length,A=Array.from({length:n},(_,i)=>Array.from({length:n},(_,j)=>i===j?2n*BigInt(D)*BigInt(a[i])*BigInt(w[i]):0n));for(let i=0;i<n;i++){let p=(i+n-1)%n;A[i][p]=A[p][i]=-BigInt(k[i])*BigInt(w[i]);}return A;}
+function pd(A){let m=A.map((_,i)=>det(A.slice(0,i+1).map(r=>r.slice(0,i+1))));return {pass:m.every(v=>v>0n),minors:m.map(String)};}
+for(let n=3;n<=6;n++)for(const K of [2,3]){let D=4**n,all=(1<<n)-1;counts.families++;for(let mask=1;mask<all;mask++){let high=Array.from({length:n},(_,i)=>!!(mask&(1<<i))),p=high.indexOf(false),m=high.filter(Boolean).length,e=high.map(b=>b?-1:0);e[p]=m;let W=[0];for(let i=1;i<n;i++)W[i]=W[i-1]+e[i];let min=Math.min(...W),w=W.map(v=>16**(v-min));for(let i=0;i<n;i++){let prev=(i+n-1)%n;ok(e[i]>=0?w[i]===w[prev]*16**e[i]:w[i]*16**(-e[i])===w[prev]);}
+let certs=[];for(let i=0;i<n;i++)if(high[i]){let k=Array.from({length:n},(_,j)=>j===i?K*D:1),a=Array(n).fill(1),z=pd(matrix(a,k,w,D));ok(z.pass);counts.modePD++;certs.push({mode:i,...z});}
+counts.properSubsets++;rows.push({kind:"properSubset",n,K,D,mask,w,certs});}
+let dual=[];for(let i=0;i<n;i++){let prev=(i+n-1)%n,k=Array.from({length:n},(_,j)=>j===i?K*D:1),coef=[];for(let j=0;j<n;j++){let w=Array.from({length:n},(_,v)=>+(v===j)),A=matrix(Array(n).fill(1),k,w,D),q=A[i][i]+A[prev][prev]+2n*A[i][prev];let expected=2n*BigInt(D)*BigInt((j===i?1-K:0)+(j===prev?1:0));ok(q===expected);coef.push(q.toString());counts.dualTerms++;}dual.push(coef);}let sum=Array.from({length:n},(_,j)=>dual.reduce((s,r)=>s+BigInt(r[j]),0n));ok(sum.every(x=>x===2n*BigInt(D)*(2n-BigInt(K))&&x<=0n));rows.push({kind:"fullConflictDual",n,K,D,dual,sum:sum.map(String)});}
+for(let n=3;n<=6;n++)for(let family=0;family<2;family++)for(let gnum=2;gnum<=5;gnum++){let D=24,a0=Array.from({length:n},(_,i)=>(1+(i+family)%3)**2),v=Array.from({length:n},(_,i)=>1+(2*i+family)%3),w=v.map(x=>x*x),K=a0.map((x,i)=>gnum*6*Math.sqrt(x*a0[(i+n-1)%n])*v[(i+n-1)%n]/v[i]);ok(K.every(Number.isInteger));let P=K.reduce((s,x)=>s*BigInt(x),1n),Q=a0.reduce((s,x)=>s*BigInt(x*D),1n);ok((P<Q)===(gnum<4));ok((P===Q)===(gnum===4));counts.boxFamilies++;
+const worst=pd(matrix(a0,K,w,D));ok(worst.pass===(gnum<4));if(!worst.pass)counts.boxFailedWorst++;rows.push({kind:"worstBox",n,family,gnum,D,a0,K,w,...worst});
+if(gnum<4)for(let mask=0;mask<2**(2*n);mask++){let a=a0.map((x,i)=>x+((mask>>i)&1)*(i+1)),k=K.map((x,i)=>((mask>>(n+i))&1)?x:-x),z=pd(matrix(a,k,w,D));ok(z.pass);counts.boxVertices++;counts.boxPass++;rows.push({kind:"boxVertex",n,family,gnum,mask,...z});}
+}
+for(let n=3;n<=6;n++){let D=16**n,a=Array(n).fill(1),K=Array.from({length:n},(_,i)=>i===0?0:D*4),w=Array.from({length:n},(_,i)=>256**(n-1-i)); // t=4/16=1/4 on edges i>0
+for(let mask=0;mask<2**n;mask++){let k=K.map((x,i)=>(mask&(1<<i))?x:-x),z=pd(matrix(a,k,w,D));ok(z.pass);counts.zeroBoxVertices++;rows.push({kind:"zeroBoxVertex",n,mask,D,a,k,w,...z});}}
+const summary={run:557,counts,rows:rows.length,scope:"Exact integer energy matrices and finite synthetic construction/box corners; Helly and dual proofs are general within declared common diagonal storage class."};
+console.log(JSON.stringify(process.argv.includes("--full")?{summary,rows}:summary));
