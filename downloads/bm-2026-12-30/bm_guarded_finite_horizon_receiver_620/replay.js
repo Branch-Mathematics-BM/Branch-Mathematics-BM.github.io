@@ -1,0 +1,38 @@
+"use strict";
+const abs=x=>x<0n?-x:x,gcd=(a,b)=>b?gcd(b,a%b):abs(a),eq=(a,b)=>JSON.stringify(a)===JSON.stringify(b),key=(j,b)=>j+":"+b,sort=a=>[...new Set(a)].sort((x,y)=>x-y);
+let counts={assertions:0,systems:0,stages:0,emptyStages:0,forwardChecks:0,nativeHankel:0,suffixColumns:0,updateRows:0,updateValues:0,guardRows:0,quotientChecks:0,thresholdFamilies:0,thresholdRows:0,thresholdWitnesses:0,conditionalChecks:0},records=[],thresholds=[];
+function ck(x,m){counts.assertions++;if(!x)throw Error(m)}
+function norm(a){let g=a.reduce(gcd,0n);if(g)a=a.map(x=>x/g);let f=a.find(x=>x!==0n);return f<0n?a.map(x=>-x):a}
+function addBasis(e,row){let a=row.map(BigInt);for(let [p,v] of e)if(a[p])a=norm(a.map((x,j)=>v[p]*x-a[p]*v[j]));let p=a.findIndex(x=>x!==0n);if(p<0)return false;e.push([p,norm(a)]);e.sort((a,b)=>a[0]-b[0]);return true}
+function basis(rows){let e=[],b=[];for(let r of rows)if(addBasis(e,r))b.push(r);return b}
+function rank(rows){return basis(rows).length}
+function Q(n,d=1n){n=BigInt(n);d=BigInt(d);if(!d)throw Error("zero");if(d<0n){d=-d;n=-n}let g=gcd(n,d);return[n/g,d/g]}
+const minus=(a,b)=>Q(a[0]*b[1]-b[0]*a[1],a[1]*b[1]),mul=(a,b)=>Q(a[0]*b[0],a[1]*b[1]),div=(a,b)=>Q(a[0]*b[1],a[1]*b[0]),plus=(a,b)=>Q(a[0]*b[1]+b[0]*a[1],a[1]*b[1]);
+function coefficients(B,row){let k=B.length,M=row.map((v,i)=>B.map(b=>Q(b[i])).concat([Q(v)]));let p=0;for(let j=0;j<k;j++){let a=M.findIndex((r,i)=>i>=p&&r[j][0]!==0n);if(a<0)throw Error("basis dependent");[M[p],M[a]]=[M[a],M[p]];let d=M[p][j];M[p]=M[p].map(x=>div(x,d));for(let i=0;i<M.length;i++)if(i!==p&&M[i][j][0]){let f=M[i][j];M[i]=M[i].map((x,l)=>minus(x,mul(f,M[p][l])))}p++}for(let i=k;i<M.length;i++)ck(M[i][k][0]===0n,"row not spanned");let c=M.slice(0,k).map(r=>r[k]);for(let i=0;i<row.length;i++){let v=c.reduce((s,x,j)=>plus(s,mul(x,Q(B[j][i]))),Q(0));ck(v[0]===BigInt(row[i])*v[1],"coordinate equality");counts.updateValues++}counts.updateRows++;return c.map(x=>x.map(String))}
+function step(x,a){let ok;switch(a.kind){case "reset":ok=true;break;case "shift":ok=x>=a.lo&&x<=a.hi&&Math.abs(x+a.v)<=6;break;case "square":ok=x>=a.lo&&x<=a.hi&&Math.abs(x*x+a.v)<=6;break;case "reflect":ok=x>=a.lo&&x<=a.hi;break;case "test":ok=x>=a.lo&&x<=a.hi;break;default:throw Error("kind")}if(!ok)return[0,x];switch(a.kind){case "reset":return[1,a.v];case "shift":return[1,x+a.v];case "square":return[1,x*x+a.v];case "reflect":return[1,-x];case "test":return[1,x]}}
+function H(x,j,i){switch(i%4){case 0:return x;case 1:return x*x;case 2:return x*x+(j%2)*x;case 3:return x>=0?1:0}}
+function system(i){let N=2+i%3,B=i%4,init=i%3===0?[-3,-1,0,2,3]:[i%5-2],actions=[{kind:"reset",v:-2+i%2,c:0},{kind:"reset",v:2-i%3,c:0},{kind:"shift",v:i%2?1:-1,lo:-3+i%3,hi:3,c:i%2},{kind:"square",v:-1-(i%2),lo:-2,hi:2-i%2,c:1},{kind:"reflect",lo:i%3-1,hi:6,c:0},{kind:"test",lo:i%5-2,hi:6,c:i%3===0?1:0}];return{N,B,init,actions,i}}
+function legal(s,b){return s.actions.map((a,k)=>[a,k]).filter(([a,k])=>a.c<=b)}
+function run(s){let {N,B,init,actions,i}=s,X={},paths={},V={},r=[];for(let j=0;j<=N;j++)for(let b=0;b<=B;b++){X[key(j,b)]=[];paths[key(j,b)]=[]}X[key(0,B)]=init;paths[key(0,B)]=init.map(x=>({x0:x,w:[],x}));
+for(let j=0;j<N;j++)for(let b=0;b<=B;b++)for(let x of X[key(j,b)])for(let[a,k]of legal(s,b)){let t=key(j+1,b-a.c),[status,y]=step(x,a);X[t]=sort(X[t].concat(y))}
+for(let j=0;j<N;j++)for(let b=0;b<=B;b++)for(let p of paths[key(j,b)])for(let [a,k] of legal(s,b)){let t=key(j+1,b-a.c),[status,y]=step(p.x,a);paths[t].push({x0:p.x0,w:p.w.concat(k),x:y})}
+for(let j=N;j>=0;j--)for(let b=0;b<=B;b++){let id=key(j,b),x=X[id],xx=sort(paths[id].map(p=>p.x));ck(eq(x,xx),"forward native prefixes");counts.forwardChecks++;if(!x.length){counts.emptyStages++;continue}counts.stages++;
+let rows=[x.map(()=>1),x.map(z=>H(z,j,i))],labels=["1","H"],links=[];
+if(j<N)for(let [a,k] of legal(s,b)){let t=key(j+1,b-a.c),y=x.map(z=>step(z,a)),xt=X[t];rows.push(y.map(z=>z[0]));labels.push("status:"+k);counts.guardRows++;let P=V[t];ck(!!P,"target reachable");for(let l=0;l<P.length;l++){rows.push(y.map(z=>P[l][xt.indexOf(z[1])]));labels.push("pull:"+k+":"+l)}links.push({k,t,y})}
+let basisRows=basis(rows);V[id]=basisRows;ck(eq(basisRows[0],x.map(()=>1)),"constant basis");let direct=[x.map(()=>1)],tasks=[{w:[],type:"constant"}];
+function walk(w,left){let endj=j+w.length;function trace(z){let status=0;for(let k of w){let v=step(z,actions[k]);status=v[0];z=v[1]}return[z,status]}
+direct.push(x.map(z=>H(trace(z)[0],endj,i)));tasks.push({w,type:"H"});if(w.length){direct.push(x.map(z=>trace(z)[1]));tasks.push({w,type:"status"})}if(endj<N)for(let [a,k] of legal(s,left))walk(w.concat(k),left-a.c)}
+walk([],b);let D=basis(direct);ck(D.length===basisRows.length&&rank(D.concat(basisRows))===D.length,"native Hankel span");counts.nativeHankel++;counts.suffixColumns+=direct.length;
+let read=coefficients(basisRows,rows[1]),updates=[];for(let {k,t,y} of links){let a=actions[k],xt=X[t],R=V[t];let status=coefficients(basisRows,y.map(z=>z[0]));let F=R.map(row=>coefficients(basisRows,y.map(z=>row[xt.indexOf(z[1])])));updates.push({k,t,status,F})}
+let signatures=direct[0].map((_,l)=>direct.map(row=>row[l])),quot=signatures.map(JSON.stringify),basisSig=x.map((_,l)=>JSON.stringify(basisRows.map(row=>row[l])));for(let a=0;a<x.length;a++)for(let c=0;c<x.length;c++){ck((quot[a]===quot[c])===(basisSig[a]===basisSig[c]),"deterministic equivalence");counts.quotientChecks++}
+r.push({j,b,x,prefixCount:paths[id].length,basis:basisRows,rank:basisRows.length,k:basisRows.length-1,distinct:new Set(quot).size,read,updates,directTasks:tasks,directRows:direct})}
+return{s,stages:r}}
+for(let i=0;i<48;i++){records.push(run(system(i)));counts.systems++}
+function cuts(X,U){return U.map(u=>X.map(x=>Number(x>=u)))}
+for(let n=1;n<=16;n++){let X=Array.from({length:n},(_,i)=>2*i),all=Array.from({length:n+2},(_,i)=>2*i-1);for(let mask=0;mask<1<<Math.min(n+2,8);mask++){let U=all.filter((u,i)=>i<8?mask&(1<<i):(mask+i)%3===0);let R=cuts(X,U),distinct=new Set(U.map(u=>X.filter(x=>x<u).length).filter(k=>k>0&&k<n)),r=rank([X.map(()=>1),...R]);ck(r===1+distinct.size,"threshold cut rank");counts.thresholdFamilies++;counts.thresholdRows+=R.length;let sig=X.map((_,i)=>R.map(row=>row[i]).join(""));ck(new Set(sig).size===r,"threshold distinct classes");thresholds.push({X,U,rank:r,classes:new Set(sig).size})}let R=cuts(X,all);ck(rank([X.map(()=>1),...R])===n,"full threshold rank");for(let k=0;k<n-1;k++){let u=X[k]+1,v=R.find((r,i)=>all[i]===u);ck(v[k]===0&&v[k+1]===1,"separating threshold");counts.thresholdWitnesses++}}
+// On a scalar reachable interval, arbitrary n points yield n independent status/constant functions. Finite probe samples may miss an untested interior cut.
+let X=[0,1,2],probe=[0,2],u=1,pr=cuts(X,probe),newRow=cuts(X,[u])[0];ck(rank([X.map(()=>1),...pr,newRow])>rank([X.map(()=>1),...pr]),"missing cut");
+let Y=[-2,-1,1,2],C=Y.map(()=>1),G=Y.map(x=>Number(x>=0)),F=Y.map(x=>x>=0?-x:x),global=rank([C,Y,G,F]),conditional=rank([C,Y,G]);ck(global===4&&conditional===3,"conditional contrast rank");for(let i=0;i<Y.length;i++){ck(F[i]===(G[i]?-Y[i]:Y[i]),"conditional native update");counts.conditionalChecks++}
+let example={threshold:{X,probe,u,pr,newRow,rankBefore:rank([X.map(()=>1),...pr]),rankAfter:rank([X.map(()=>1),...pr,newRow])},conditional:{Y,G,F,globalAffineCoordinates:global-1,statusConditionalCoordinates:conditional-1}};
+let full=process.argv.includes("--full");console.log(JSON.stringify({run:620,counts,records:full?records:records.slice(0,1).map(r=>({...r,stages:r.stages.slice(0,2)})),thresholds:full?thresholds:thresholds.slice(0,8),example}));
+
